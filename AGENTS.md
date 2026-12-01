@@ -7,11 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Pierson Fantasy — Project Context
 
 ## What this is
-A dual-purpose fantasy sports app (Next.js 15, App Router, TypeScript) covering:
+A dual-purpose fantasy sports app (Next.js 16, App Router, TypeScript) covering:
 - Fantasy Football (Premier League) — rosters, waivers, transfer funds, live scoring, auto-substitution
 - Survivor fantasy league (separate module)
 
-Stack: Next.js 15 + TypeScript, Prisma (`prisma/schema.prisma`, Postgres) + Supabase, Clerk auth,
+Stack: Next.js 16 + TypeScript, Prisma 7 (`prisma/schema.prisma`, Postgres) + Supabase, Clerk auth,
 Vercel Blob storage (`app/api/upload/route.ts`), Sportmonks API (football data), Vercel hosting,
 GitHub Actions running Python scripts for scheduled jobs (`.github/workflows/api-usage-rollup.yml`,
 `pregameweek-sync.yml`, `process-scoring.yml`, `waiver-processor.yml`).
@@ -138,4 +138,3 @@ retention cutoff, a latent inconsistency worth fixing if touching that file.
   Worth extracting a shared component if touching admin modal code.
 - Two generated Prisma client directories exist (`generated/prisma` and `app/generated/prisma`)
   — check which one is actually imported before assuming both are current.
-- Next.js 16 migration is planned but not started.
