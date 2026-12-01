@@ -86,6 +86,7 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
   // Step 3 — Eliminated
   const [eliminatedId, setEliminatedId] = useState<string>('')
   const [savingVotes, setSavingVotes] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
 
   // Derived state from advantages
   const immunePlayers = useMemo(() => {
@@ -187,6 +188,7 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
 
   const handleSaveVotes = useCallback(async (tribalId: string) => {
     setSavingVotes(true)
+    setActionError(null)
     try {
       const flatVotes: { voterId: string; votedForId: string; isRevoked: boolean }[] = []
 
@@ -201,22 +203,20 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
         })
       })
 
-      const res = await fetch('/api/admin/survivor/tribal/save-votes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          tribalCouncilId: tribalId,
-          votes: flatVotes,
-          eliminatedId: eliminatedId || null,
-          advantages,
-        })
+      const result = await postJson('/api/admin/survivor/tribal/save-votes', {
+        tribalCouncilId: tribalId,
+        votes: flatVotes,
+        eliminatedId: eliminatedId || null,
+        advantages,
       })
+      
+      if (!result.ok) {
+        setActionError(result.error)
+        return
+      }
 
-      if (!res.ok) throw new Error('Failed to save votes')
       closeTribal()
       router.refresh()
-    } catch {
-      // handle error
     } finally {
       setSavingVotes(false)
     }
@@ -224,29 +224,27 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
 
   const handleCreateTribal = useCallback(async () => {
     setFormLoading(true)
-    try {
-      const res = await fetch('/api/admin/survivor/tribal/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          episodeId: episode.id,
-          order: episode.tribalCouncils.length + 1,
-          isFiremaking,
-          isFinalTribal,
-          notes: notes || null,
-        })
-      })
-      if (!res.ok) throw new Error('Failed to create tribal council')
-      setShowAdd(false)
-      setIsFiremaking(false)
-      setIsFinalTribal(false)
-      setNotes('')
-      router.refresh()
-    } catch {
-      // handle error
-    } finally {
-      setFormLoading(false)
+    setActionError(null)
+    
+    const result = await postJson('/api/admin/survivor/tribal/create', {
+      episodeId: episode.id,
+      order: episode.tribalCouncils.length + 1,
+      isFiremaking,
+      isFinalTribal,
+      notes: notes || null,
+    })
+    setFormLoading(false)
+    
+    if (!result.ok) {
+      setActionError(result.error)
+      return
     }
+
+    setShowAdd(false)
+    setIsFiremaking(false)
+    setIsFinalTribal(false)
+    setNotes('')
+    router.refresh()
   }, [episode.id, episode.tribalCouncils.length, isFiremaking, isFinalTribal, notes, router])
 
   const handleDeleteTribal = useCallback((tribal: TribalCouncil) => {
@@ -254,7 +252,7 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
       title: 'Delete tribal council',
       message: 'Delete this tribal council? All votes will be removed.',
       action: () => postJson('/api/admin/survivor/tribal/delete', {
-        tribalId: tribal.id,
+        tribalCouncilId: tribal.id,
       })
     })
   }, [askConfirm])
@@ -692,6 +690,8 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
                       </select>
                     </div>
 
+                    {actionError && <p className="text-sm text-red-400 mt-4">{actionError}</p>}
+
                     <div className="flex gap-3">
                       <button
                         onClick={() => setStep('votes')}
@@ -753,6 +753,7 @@ export default function TribalCouncilTab({ episode, contestants }: Props) {
                 />
               </div>
             </div>
+            {actionError && <p className="text-sm text-red-400 mt-4">{actionError}</p>}
             <div className="flex gap-3 justify-end mt-6">
               <button
                 onClick={() => setShowAdd(false)}

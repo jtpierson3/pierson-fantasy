@@ -135,6 +135,7 @@ export default function ChallengesTab({ episode, contestants, challengeLibrary }
   const [formError, setFormError] = useState<string | null>(null)
   const [formLoading, setFormLoading] = useState(false)
   const { ask: askConfirm, dialogProps: confirmDialogProps } = useConfirmAction()
+  const [actionError, setActionError] = useState<string | null>(null)
 
   // Team setup
   const [useExistingTribes, setUseExistingTribes] = useState(true)
@@ -170,23 +171,21 @@ export default function ChallengesTab({ episode, contestants, challengeLibrary }
 
   const handleSaveSitOuts = useCallback(async (challenge: Challenge) => {
     setSavingSitOuts(challenge.id)
-    try {
-      const res = await fetch('/api/admin/survivor/challenges/set-sitouts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          challengeId: challenge.id,
-          contestantIds: Array.from(selectedSitOutIds[challenge.id] ?? [])
-        })
-      })
-      if(!res.ok) throw new Error('Failed to save sit-outs')
-      setSelectedSitOutIds(prev => ({ ...prev, [challenge.id]: new Set() }))
-      router.refresh()
-    } catch {
-      //handle error
-    } finally {
-      setSavingSitOuts(null)
+    setActionError(null)
+    
+    const result = await postJson('/api/admin/survivor/challenges/set-sitouts', {
+      challengeId: challenge.id,
+      contestantIds: Array.from(selectedSitOutIds[challenge.id] ?? []),
+    })
+    setSavingSitOuts(null)
+
+    if (!result.ok) {
+      setActionError(result.error)
+      return
     }
+
+    setSelectedSitOutIds(prev => ({ ...prev, [challenge.id]: new Set() }))
+    router.refresh()
   }, [selectedSitOutIds, router])
 
   const handleCreateChallenge = useCallback(async () => {
@@ -256,6 +255,7 @@ export default function ChallengesTab({ episode, contestants, challengeLibrary }
 
   const handleSaveWinners = useCallback(async (challenge: Challenge) => {
     setSavingWinners(challenge.id)
+    setActionError(null)
     try {
       const isSpecificParticipants = useAllParticipants[challenge.id] === false
       const participantIds = isSpecificParticipants
@@ -275,17 +275,15 @@ export default function ChallengesTab({ episode, contestants, challengeLibrary }
             runnerUpTeamId: selectedRunnerUpTeamId || null
           }
 
-      const res = await fetch('/api/admin/survivor/challenges/set-winners', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      })
-      if (!res.ok) throw new Error('Failed to save winners')
+      const result = await postJson('/api/admin/survivor/challenges/set-winners', body)
+      if (!result.ok) {
+        setActionError(result.error)
+        return
+      }
+
       setSelectedWinnerIds(new Set())
       setSelectedWinnerTeamId('')
       router.refresh()
-    } catch {
-      // handle error
     } finally {
       setSavingWinners(null)
     }
@@ -325,6 +323,8 @@ export default function ChallengesTab({ episode, contestants, challengeLibrary }
           + Add Challenge
         </button>
       </div>
+
+      {actionError && <p className="text-sm text-red-400 mb-4">{actionError}</p>}
 
       {episode.challenges.length === 0 && (
         <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center">

@@ -3,6 +3,7 @@
 import { useState, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { postJson } from '@/lib/clientApi'
 
 type Contestant = {
   id: string
@@ -143,19 +144,14 @@ export default function ScoringTab({ episode, contestants, scoringEvents }: Prop
 
   const handleDeleteStat = useCallback(async (statId: string) => {
     setDeletingId(statId)
-    try {
-      const res = await fetch('/api/admin/survivor/stats/delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ statId })
-      })
-      if (!res.ok) throw new Error('Failed to delete')
-      router.refresh()
-    } catch {
-      // handle error
-    } finally {
-      setDeletingId(null)
+    setError(null)
+    const result = await postJson('/api/admin/survivor/stats/delete', { statId })
+    setDeletingId(null)
+    if (!result.ok) {
+      setError(result.error)
+      return
     }
+    router.refresh()
   }, [router])
 
   return (
