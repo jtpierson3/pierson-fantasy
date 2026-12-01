@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Prisma } from '@prisma/client'
+import { useAction } from '@/app/hooks/useAction'
+import { postJson } from '@/lib/clientApi'
 
 type SurvivorPlayer = {
   id: string
@@ -247,31 +249,20 @@ export default function LeagueDashboard({ league, userId, seasonContestants, act
   const [selectedContestantId, setSelectedContestantId] = useState<string>(
     currentPick?.contestantId ?? ''
   )
-  const [savingPick, setSavingPick] = useState(false)
+  const savePick = useAction()
   const [pickSaved, setPickSaved] = useState(false)
 
   const handleSavePick = async () => {
     if (!selectedContestantId || !nextEpisode) return
-    setSavingPick(true)
     setPickSaved(false)
-    try {
-      const res = await fetch('/api/survivor/picks/elimination', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          survivorLeagueId: leagueId,
-          episodeId: nextEpisode.id,
-          contestantId: selectedContestantId
-        })
+    const ok = await savePick.run(() =>
+      postJson('/api/survivor/picks/elimination', {
+        survivorLeagueId: leagueId,
+        episodeId: nextEpisode.id,
+        contestantId: selectedContestantId,
       })
-      if (!res.ok) throw new Error('Failed to save pick')
-      setPickSaved(true)
-      router.refresh()
-    } catch {
-      // Handle error please
-    } finally {
-      setSavingPick(false)
-    }
+    )
+    if (ok) setPickSaved(true)
   }
 
   return (
@@ -678,10 +669,10 @@ export default function LeagueDashboard({ league, userId, seasonContestants, act
                               </select>
                               <button
                                 onClick={handleSavePick}
-                                disabled={savingPick || !selectedContestantId}
+                                disabled={savePick.pending || !selectedContestantId}
                                 className="px-3 py-1.5 text-xs rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
                               >
-                                {savingPick ? 'Saving...' : pickSaved ? 'Saved!' : 'Save'}
+                                {savePick.pending ? 'Saving...' : pickSaved ? 'Saved!' : 'Save'}
                               </button>
                             </div>
                         </div>
@@ -692,6 +683,9 @@ export default function LeagueDashboard({ league, userId, seasonContestants, act
                   )}
                 </div>
               </div>
+              {savePick.error && (
+                <p className="text-xs text-red-600 mt-1">{savePick.error}</p>
+              )}
             </Link>
           ) : (
             <div></div>

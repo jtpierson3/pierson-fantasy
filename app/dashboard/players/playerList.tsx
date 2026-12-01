@@ -12,6 +12,8 @@ import { normalizeForSearch } from '@/lib/textNormalization'
 import type { PlayerListItem, PlayerListTeam } from '@/lib/playerTypes'
 import { getPositionShort, getPositionColor, POSITION_ID } from '@/lib/positions'
 import { MAX_NON_IR_ROSTER } from '@/lib/leagueRules'
+import { useAction } from '@/app/hooks/useAction'
+import { postJson } from '@/lib/clientApi'
 
 type MyTeamSummary = {
     id: string
@@ -85,7 +87,7 @@ export default function PlayerList({ players, teams, myFantasyTeam, ownerByPlaye
     // Adding Player Functionality
     const [addingPlayer, setAddingPlayer] = useState<PlayerListItem | null>(null)
     const [dropPlayerId, setDropPlayerId] = useState<string>('')
-    const [saving, setSaving] = useState(false)
+    const add = useAction()
     const router = useRouter()
 
     const myRosteredCount = myFantasyTeam?.players.filter(
@@ -114,28 +116,20 @@ export default function PlayerList({ players, teams, myFantasyTeam, ownerByPlaye
 
     const handleAddPlayer = async (player: PlayerListItem) => {
         if (!myFantasyTeam) return
-        setSaving(true)
-        try {
-            const res = await fetch('/api/fantasy/roster/add', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    fantasyTeamId: myFantasyTeam.id,
-                    playerId: player.id,
-                    dropPlayerId: dropPlayerId || null
-                }) 
-            })
-
-            if (!res.ok) throw new Error("Failed to add player")
-
-            setAddingPlayer(null)
-            setDropPlayerId('')
-            router.refresh()
-        } catch {
-            // handle error
-        } finally {
-            setSaving(false)
-        }
+        const ok = await add.run(
+            () => postJson('/api/fantasy/roster/add', {
+                fantasyTeamId: myFantasyTeam.id,
+                playerId: player.id,
+                dropPlayerId: dropPlayerId || null,
+            }),
+            {
+                onSuccess: () => {
+                    setAddingPlayer(null)
+                    setDropPlayerId('')
+                },
+            }
+        )
+        if (!ok && !atRosterLimit) setAddingPlayer(null)
     }
 
     // Waiver Claiming
@@ -187,6 +181,10 @@ export default function PlayerList({ players, teams, myFantasyTeam, ownerByPlaye
                     </button>
                 </div>
             </div>
+
+            {!atRosterLimit && add.error && (
+                <p className="mb-4 text-sm text-red-600">{add.error}</p>
+            )}
 
             {/* Filters */}
             <div className="flex flex-wrap gap-3 mb-6">
@@ -533,19 +531,21 @@ export default function PlayerList({ players, teams, myFantasyTeam, ownerByPlaye
                             ))}
                         </select>
 
+                        {add.error && <p className="text-sm text-red-600 mb-4">{add.error}</p>}
+
                         <div className="flex gap-3 justify-end">
                             <button
-                                onClick={() => { setAddingPlayer(null); setDropPlayerId('') }}
+                                onClick={() => { add.clearError(); setAddingPlayer(null); setDropPlayerId('') }}
                                 className="px-4 py-2 text-sm rounded-lg border broder-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={() => handleAddPlayer(addingPlayer)}
-                                disabled={saving || !dropPlayerId}
+                                disabled={add.pending || !dropPlayerId}
                                 className="px-4 py-2 text-sm rounded-lg bg-blue-700 text-white hover:bg-blue-600 transition-colors disabled:opacity-50 font-medium"
                             >
-                                {saving ? 'Adding...' : 'Confirm' }
+                                {add.pending ? 'Adding...' : 'Confirm' }
                             </button>
                         </div>
                     </div>
