@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import Sidebar from '@/app/components/sidebar'
+import Sidebar from '@/app/components/sidebar/Sidebar'
 import { prisma } from '@/lib/prisma'
 import React from 'react'
 

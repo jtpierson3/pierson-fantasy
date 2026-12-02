@@ -1,7 +1,7 @@
 import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
-import Sidebar from "../components/sidebar";
+import Sidebar from "../components/sidebar/Sidebar";
 
 export default async function DashboardLayout({
     children,

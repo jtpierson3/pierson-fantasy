@@ -1,0 +1,54 @@
+@reference "../../globals.css";
+
+.sidebar {
+    @apply flex h-full w-56 flex-col border-r border-line bg-surface;
+}
+
+.logoBar {
+    @apply border-b border-line px-4 py-5;
+}
+
+.logoMark {
+    @apply flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-content;
+}
+
+.brandName {
+    @apply text-sm font-medium text-content
+}
+
+.navigation {
+    @apply flex-1 space-y-0.5 overflow-y-auto p-2;
+}
+
+.footer {
+    @apply border-t border-line p-3;
+}
+
+.footerLabel {
+    @apply text-sm text-content-muted;
+}
+
+.section {
+    @apply mb-2;
+}
+
+.sectionHeading {
+    @apply px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-content-muted;
+}
+
+.link {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-content-muted
+        transition-colors hover:bg-surface-sunken hover:text-content;
+
+    &[aria-current='page'] {
+        @apply bg-accent font-medium text-accent-content hover:bg-accent-hover hover:text-accent-content;
+    }
+}
+
+.logoRow {
+    @apply flex items-center gap-2;
+}
+
+.footerRow {
+    @apply flex items-center gap-2.5 px-2 py-1.5;
+}

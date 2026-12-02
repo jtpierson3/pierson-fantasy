@@ -4,35 +4,35 @@
   --surface: #ffffff;
   --surface-raised: #f9fafb;
   --surface-sunken: #f3f4f6;
-  --border: #e5e7eb;
-  --text: #171717;
-  --text-muted: #6b7280;
+  --line: #e5e7eb;
+  --content: #171717;
+  --content-muted: #6b7280;
   --accent: #15803d;
   --accent-hover: #166534;
-  --accent-text: #ffffff;
+  --accent-content: #ffffff;
   --danger: #b91c1c;
   --danger-hover: #991b1b;
-  --danger-text: #ffffff;
+  --danger-content: #ffffff;
   --ring: #16a34a;
 
   /* Kept so existing code doesn't break */
   --background: var(--surface);
-  --foreground: var(--text);
+  --foreground: var(--content);
 }
 
 [data-theme="dark"] {
   --surface: #0a0a0a;
   --surface-raised: #1f2937;
   --surface-sunken: #111827;
-  --border: #374151;
-  --text: #ededed;
-  --text-muted: #9ca3af;
+  --line: #374151;
+  --content: #ededed;
+  --content-muted: #9ca3af;
   --accent: #16a34a;
   --accent-hover: #15803d;
-  --accent-text: #ffffff;
+  --accent-content: #ffffff;
   --danger: #dc2626;
   --danger-hover: #b91c1c;
-  --danger-text: #ffffff;
+  --danger-content: #ffffff;
   --ring: #4ade80;
 }
 
@@ -41,15 +41,15 @@
     --surface: #0a0a0a;
     --surface-raised: #1f2937;
     --surface-sunken: #111827;
-    --border: #374151;
-    --text: #ededed;
-    --text-muted: #9ca3af;
+    --line: #374151;
+    --content: #ededed;
+    --content-muted: #9ca3af;
     --accent: #16a34a;
     --accent-hover: #15803d;
-    --accent-text: #ffffff;
+    --accent-content: #ffffff;
     --danger: #dc2626;
     --danger-hover: #b91c1c;
-    --danger-text: #ffffff;
+    --danger-content: #ffffff;
     --ring: #4ade80;
   }
 }
@@ -58,15 +58,15 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);
-  --color-border: var(--border);
-  --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-content: var(--content);
+  --color-content-muted: var(--content-muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-text: var(--accent-text);
+  --color-accent-content: var(--accent-content);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
-  --color-danger-text: var(--danger-text);
+  --color-danger-content: var(--danger-content);
   --color-ring: var(--ring);
 
   --color-background: var(--background);

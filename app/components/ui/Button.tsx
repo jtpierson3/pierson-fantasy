@@ -9,11 +9,11 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                primary: 'bg-accent text-accent-text hover:bg-accent-hover',
+                primary: 'bg-accent text-accent-content hover:bg-accent-hover',
                 secondary:
-                    'border border-border bg-surface-raised text-text hover:bg-surface-sunken',
-                danger: 'bg-danger text-danger-text hover:bg-danger-hover',
-                ghost: 'text-text hover:bg-surface-sunken', 
+                    'border border-line bg-surface-raised text-content hover:bg-surface-sunken',
+                danger: 'bg-danger text-danger-content hover:bg-danger-hover',
+                ghost: 'text-content hover:bg-surface-sunken', 
             },
             size: {
                 sm: 'px-3 py-1 text-sm',
