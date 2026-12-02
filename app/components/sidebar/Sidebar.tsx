@@ -12,19 +12,19 @@ import {
 } from './SidebarNavigation'
 import styles from './Sidebar.module.css'
 
-type Props = {
+type SidebarProps = {
     hasFootball: boolean
     hasSurvivor: boolean
 }
 
-export default function Sidebar({hasFootball, hasSurvivor }: Props) {
+export default function Sidebar({hasFootball, hasSurvivor }: SidebarProps) {
     const pathname = usePathname()
 
     const renderLink = ( item: SidebarNavigationItem ) => (
         <SidebarLink key={item.href} {...item} isActive={pathname === item.href} />
     )
 
-    return(
+    return (
         <aside className={styles.sidebar}>
             { /* Logo */ }
             <div className={styles.logoBar}>

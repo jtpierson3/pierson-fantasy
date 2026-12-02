@@ -12,8 +12,12 @@
     @apply flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-content;
 }
 
+.logoRow {
+    @apply flex items-center gap-2;
+}
+
 .brandName {
-    @apply text-sm font-medium text-content
+    @apply text-sm font-medium text-content;
 }
 
 .navigation {
@@ -26,6 +30,10 @@
 
 .footerLabel {
     @apply text-sm text-content-muted;
+}
+
+.footerRow {
+    @apply flex items-center gap-2.5 px-2 py-1.5;
 }
 
 .section {
@@ -43,12 +51,4 @@
     &[aria-current='page'] {
         @apply bg-accent font-medium text-accent-content hover:bg-accent-hover hover:text-accent-content;
     }
-}
-
-.logoRow {
-    @apply flex items-center gap-2;
-}
-
-.footerRow {
-    @apply flex items-center gap-2.5 px-2 py-1.5;
 }

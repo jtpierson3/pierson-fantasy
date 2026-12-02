@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { SidebarLink } from './SidebarLink'
 
 describe('SidebarLink', () => {
-    it ('links to its href with its label', () => {
+    it('links to its href with its label', () => {
         render(<SidebarLink href="/dashboard" label="Dashboard" icon={null} isActive={false} />)
         expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard')
     })

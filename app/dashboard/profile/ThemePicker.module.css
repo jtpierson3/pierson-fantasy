@@ -5,7 +5,7 @@
 }
 
 .legend {
-    @apply mb-2 text-sm font-medium text-content
+    @apply mb-2 text-sm font-medium text-content;
 }
 
 .options {

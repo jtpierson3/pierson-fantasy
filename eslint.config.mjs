@@ -16,7 +16,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["app/**/*.tsx"],
+    files: ["app/**/*.tsx",  "*.module.css"],
     ignores: ["app/components/ui/**", "**/*.test.tsx"],
     rules: {
       "no-restricted-syntax": [

@@ -19,7 +19,7 @@ export const FOOTBALL_NAVIGATION: SidebarNavigationItem[] = [
             </svg>
         ),
     },
-        { href: '/dashboard/league',
+    { href: '/dashboard/league',
         label: "League (Beta)",
         icon: (
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -57,7 +57,7 @@ export const SURVIVOR_NAVIGATION: SidebarNavigationItem[] = [
         label: 'Survivor',
         icon: (
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 1l1.5 4.5H14l-3.75 2.75 1.5 4.5L8 10l-3.75 2.75 1.5-4.5L2 5.5h4..5z"/>
+                <path d="M8 1l1.5 4.5H14l-3.75 2.75 1.5 4.5L8 10l-3.75 2.75 1.5-4.5L2 5.5h4.5z"/>
             </svg>
         )
     },

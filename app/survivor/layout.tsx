@@ -28,7 +28,7 @@ export default async function SurvivorLayout({
     return (
         <div className="flex h-screen bg-surface-raised">
             <Sidebar hasFootball={hasFootball} hasSurvivor={hasSurvivor} />
-            <main className="flex-1 overflow y-auto overflow-x-hidden">
+            <main className="flex-1 overflow-y-auto overflow-x-hidden">
                 {children}
             </main>
         </div>
