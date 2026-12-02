@@ -1,3 +1,5 @@
+export const THEME_COOKIE_NAME = 'theme'
+
 export type ThemePreference = 'light' | 'dark' | 'system'
 
 export function parseThemePreference(rawValue: string | undefined): ThemePreference {
