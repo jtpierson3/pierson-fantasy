@@ -1,4 +1,4 @@
-import { parseThemePreference, themeToDataAttribute } from './theme'
+import { isThemePreference, parseThemePreference, themeToDataAttribute } from './theme'
 
 describe('parseThemePreference', () => {
     it('returns dark when the cookie value is dark', () => {
@@ -33,5 +33,15 @@ describe('themeToDataAttribute', () => {
 
     it('returns dark for dark', () => {
         expect(themeToDataAttribute('dark')).toBe('dark')
+    })
+})
+
+describe('isThemePreference', () => {
+    it.each(['light', 'dark', 'system'])('accepts %s', (value) => {
+        expect(isThemePreference(value)).toBe(true)
+    })
+
+    it.each(['purple', 'Dark', '', undefined, null, 1, {}])('rejects %s', (value) => {
+        expect(isThemePreference(value)).toBe(false)
     })
 })

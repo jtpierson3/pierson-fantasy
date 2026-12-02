@@ -9,3 +9,7 @@ export function parseThemePreference(rawValue: string | undefined): ThemePrefere
 export function themeToDataAttribute(preference: ThemePreference): 'light' | 'dark' | undefined {
     return preference === 'system' ? undefined: preference
 }
+
+export function isThemePreference(value: unknown): value is ThemePreference {
+    return value === 'light' || value === 'dark' || value === 'system'
+}
