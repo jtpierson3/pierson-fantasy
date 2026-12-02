@@ -25,7 +25,7 @@ export default async function DashboardLayout({
     const hasSurvivor = user.survivorLeagues.length > 0
 
     return (
-        <div className="flex h-screen bg-gray-50">
+        <div className="flex h-screen bg-surface-raised">
             <Sidebar hasFootball={hasFootball} hasSurvivor={hasSurvivor} />
             <main className="flex-1 overflow-y-auto">
                 {children}
