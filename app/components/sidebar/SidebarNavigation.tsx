@@ -85,3 +85,22 @@ export const SURVIVOR_NAVIGATION: SidebarNavigationItem[] = [
         )
     }
 ]
+
+export const PROFILE_NAVIGATION: SidebarNavigationItem[] = [
+    {
+        href: '/dashboard/profile',
+        label: 'Preferences',
+        icon: (
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path
+                    d="M2 4.25h12M2 11.75h12"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                />
+                <circle cx="10" cy="4.25" r="2" />
+                <circle cx="6" cy="11.75" r="2" />
+            </svg>
+        ),
+    },
+]

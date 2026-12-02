@@ -7,6 +7,7 @@ import { SidebarSection } from './SidebarSection'
 import {
     FOOTBALL_NAVIGATION,
     SURVIVOR_NAVIGATION,
+    PROFILE_NAVIGATION,
     type SidebarNavigationItem,
 } from './SidebarNavigation'
 import styles from './Sidebar.module.css'
@@ -52,6 +53,10 @@ export default function Sidebar({hasFootball, hasSurvivor }: Props) {
                         {SURVIVOR_NAVIGATION.map(renderLink)}
                     </SidebarSection>
                 )}
+
+                <SidebarSection title="Profile">
+                    {PROFILE_NAVIGATION.map(renderLink)}
+                </SidebarSection>
                 
             </nav>
 
