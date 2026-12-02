@@ -1,22 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-raised: #f9fafb;
+  --surface-sunken: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #171717;
+  --text-muted: #6b7280;
+  --accent: #15803d;
+  --accent-hover: #166534;
+  --accent-text: #ffffff;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-text: #ffffff;
+  --ring: #16a34a;
+
+  /* Kept so existing code doesn't break */
+  --background: var(--surface);
+  --foreground: var(--text);
+}
+
+[data-theme="dark"] {
+  --surface: #0a0a0a;
+  --surface-raised: #1f2937;
+  --surface-sunken: #111827;
+  --border: #374151;
+  --text: #ededed;
+  --text-muted: #9ca3af;
+  --accent: #16a34a;
+  --accent-hover: #15803d;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-text: #ffffff;
+  --ring: #4ade80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface: #0a0a0a;
+    --surface-raised: #1f2937;
+    --surface-sunken: #111827;
+    --border: #374151;
+    --text: #ededed;
+    --text-muted: #9ca3af;
+    --accent: #16a34a;
+    --accent-hover: #15803d;
+    --accent-text: #ffffff;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --danger-text: #ffffff;
+    --ring: #4ade80;
+  }
 }
 
 @theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-text: var(--danger-text);
+  --color-ring: var(--ring);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
