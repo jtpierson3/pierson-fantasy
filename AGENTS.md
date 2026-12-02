@@ -94,8 +94,12 @@ other. Any future slot-matching logic should follow this same pattern from the s
   reference examples: `lib/autoSubstitution.test.ts`, `lib/scoringCalculation.test.ts`,
   `lib/waiverWindowCalculation.test.ts`, `lib/transferBidResolution.test.ts`,
   `lib/transferCascade.test.ts`
-- API routes and UI components are NOT unit tested (deliberate scope decision for this project's
-  size) — verification there is manual/build-time
+- Testing scope is split across two Vitest projects (`vitest.config.ts`):
+  - `lib` (node): pure business logic in `lib/*.test.ts`.
+  - `ui` (jsdom + Testing Library): shared UI primitives and hooks get real tests in `*.test.tsx`.
+    Feature pages get a smoke render at most.
+- API routes are NOT unit tested (deliberate scope decision for this project's size) - verification
+  there is manual/build-time
 - When in doubt about a non-trivial algorithm's correctness, write the test FIRST with a concrete
   example, especially for anything involving "maximize X across a set of choices" — this project
   has caught real bugs in greedy-first-guess algorithms this way
