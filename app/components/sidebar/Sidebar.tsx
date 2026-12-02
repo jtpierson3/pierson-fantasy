@@ -40,7 +40,7 @@ export default function Sidebar({hasFootball, hasSurvivor }: Props) {
             </div>
 
             { /* Navigation */ }
-            <nav className={styles.brandName}>
+            <nav className={styles.navigation}>
                 {/* Football Section */}
                 {hasFootball && (
                     <SidebarSection title="Football">
