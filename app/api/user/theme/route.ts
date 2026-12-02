@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireUser } from '@/lib/apiAuth'
-import { THEME_COOKIE_NAME, isThemePreference } from '@/lib/theme'
+import { THEME_COOKIE_NAME, THEME_PREFERENCES, isThemePreference } from '@/lib/theme'
 
 const THEME_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365
 
-export async function PATCH(req: Request) {
+export async function PATCH(request: Request) {
     try {
         const authResult = await requireUser()
         if (!authResult.ok) {
@@ -13,9 +13,12 @@ export async function PATCH(req: Request) {
         }
         const { user } = authResult
 
-        const { theme } = await req.json()
+        const { theme } = await request.json()
         if (!isThemePreference(theme)) {
-            return NextResponse.json({ error: 'theme must be light, dark, or system' }, { status: 400 })
+            return NextResponse.json(
+                { error: `theme must be one of: ${THEME_PREFERENCES.join(',')}` },
+                { status: 400 },
+            )
         }
 
         await prisma.user.update({ where: { id: user.id }, data: { theme } })
@@ -29,8 +32,8 @@ export async function PATCH(req: Request) {
             secure: process.env.NODE_ENV === 'production',
         })
         return response
-    } catch (err) {
-        console.error('[user-theme] error: ', err)
+    } catch (error) {
+        console.error('[user-theme] error:', error)
         return NextResponse.json({ error: 'Failed to save theme' }, { status: 500 })
     }
 }

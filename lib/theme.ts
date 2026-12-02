@@ -1,15 +1,18 @@
 export const THEME_COOKIE_NAME = 'theme'
 
-export type ThemePreference = 'light' | 'dark' | 'system'
-
-export function parseThemePreference(rawValue: string | undefined): ThemePreference {
-    return rawValue === 'light' || rawValue === 'dark' ? rawValue: 'system'
-}
-
-export function themeToDataAttribute(preference: ThemePreference): 'light' | 'dark' | undefined {
-    return preference === 'system' ? undefined: preference
-}
+export const THEME_PREFERENCES = ['light', 'dark', 'system'] as const
+export type ThemePreference = (typeof THEME_PREFERENCES)[number]
 
 export function isThemePreference(value: unknown): value is ThemePreference {
-    return value === 'light' || value === 'dark' || value === 'system'
+    return THEME_PREFERENCES.includes(value as ThemePreference)
+}
+
+export function parseThemePreference(rawValue: string | undefined): ThemePreference {
+    return isThemePreference(rawValue) ? rawValue : 'system'
+}
+
+export function themeToDataAttribute(
+    preference: ThemePreference,
+): Exclude<ThemePreference, 'system'> | undefined {
+    return preference === 'system' ? undefined: preference
 }

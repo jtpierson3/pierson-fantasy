@@ -9,7 +9,7 @@ describe('parseThemePreference', () => {
         expect(parseThemePreference(undefined)).toBe('system')
     })
 
-    it('returns light when the cookie. value is light', () => {
+    it('returns light when the cookie value is light', () => {
         expect(parseThemePreference('light')).toBe('light')
     })
 
@@ -23,7 +23,7 @@ describe('parseThemePreference', () => {
 })
 
 describe('themeToDataAttribute', () => {
-    it('returns undefined for system so no attribue is rendered', () => {
+    it('returns undefined for system so no attribute is rendered', () => {
         expect(themeToDataAttribute('system')).toBeUndefined()
     })
 
