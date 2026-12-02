@@ -5,6 +5,7 @@
 ### Issue tracker
 
 Issues live in GitHub Issues for jtpierson3/pierson-fantasy (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+Workflow: one branch per ticket, PR with "Closes #N". See `docs/agents/workflow.md`.
 
 ### Triage labels
 
