@@ -39,6 +39,12 @@ enum SidelinedSource {
   MANUAL
 }
 
+enum Theme {
+  light
+  dark
+  system
+}
+
 // ===================================================
 //      Fantasy Football
 // ===================================================
@@ -49,6 +55,7 @@ model User {
   username         String
   email            String
   isSiteAdmin      Boolean                       @default(false)
+  theme            Theme                         @default(system)
   leagues          FantasyLeagueMember[]
   fantasyTeams     FantasyTeam[]
   eliminationPicks EliminationPick[]
