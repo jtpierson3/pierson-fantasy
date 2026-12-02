@@ -8,7 +8,7 @@ const PALETTE_COLORS =
   "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
 const UTILITIES =
   "bg|text|border|ring|outline|divide|fill|stroke|from|via|to|placeholder|shadow|accent|caret|decoration";
-const RAW_PALETTE_REGEX = `/\\b(${UTILITIES})-(${PALETTE_COLORS})-\\d+\\b/`;
+const RAW_PALETTE_REGEX = `/\\b(${UTILITIES})-((${PALETTE_COLORS})-\\d+|white|black)\\b/`;
 const RAW_PALETTE_MESSAGE =
   "Use a semantic color token (bg-surface, text-text-muted, ...) instead of a raw palette color. See ADR 0001."
 
@@ -32,7 +32,7 @@ const eslintConfig = defineConfig([
         {
           selector: "JSXAttribute[name.name='style']",
           message:
-            "Avoid inline style. Use classes, or a shared color component for dadtabase colors. See ADR 0003.",
+            "Avoid inline style. Use classes, or a shared color component for database colors. See ADR 0003.",
         },
       ],
     },
