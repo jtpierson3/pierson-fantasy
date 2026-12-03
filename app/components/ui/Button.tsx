@@ -13,7 +13,7 @@ const buttonVariants = cva(
                 secondary:
                     'border border-line bg-surface-raised text-content hover:bg-surface-sunken',
                 danger: 'bg-danger text-danger-content hover:bg-danger-hover',
-                ghost: 'text-content hover:bg-surface-sunken', 
+                ghost: 'text-content hover:bg-surface-sunken',
             },
             size: {
                 sm: 'px-3 py-1 text-sm',

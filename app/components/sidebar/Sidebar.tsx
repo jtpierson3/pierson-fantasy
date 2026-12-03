@@ -17,7 +17,7 @@ type SidebarProps = {
     hasSurvivor: boolean
 }
 
-export default function Sidebar({hasFootball, hasSurvivor }: SidebarProps) {
+export default function Sidebar({ hasFootball, hasSurvivor }: SidebarProps) {
     const pathname = usePathname()
 
     const renderLink = ( item: SidebarNavigationItem ) => (
@@ -26,7 +26,7 @@ export default function Sidebar({hasFootball, hasSurvivor }: SidebarProps) {
 
     return (
         <aside className={styles.sidebar}>
-            { /* Logo */ }
+            {/* Logo */}
             <div className={styles.logoBar}>
                 <div className={styles.logoRow}>
                     <div className={styles.logoMark}>
@@ -39,7 +39,7 @@ export default function Sidebar({hasFootball, hasSurvivor }: SidebarProps) {
                 </div>
             </div>
 
-            { /* Navigation */ }
+            {/* Navigation */}
             <nav className={styles.navigation}>
                 {/* Football Section */}
                 {hasFootball && (
@@ -56,12 +56,11 @@ export default function Sidebar({hasFootball, hasSurvivor }: SidebarProps) {
 
                 <SidebarSection title="Profile">
                     {PROFILE_NAVIGATION.map(renderLink)}
-                </SidebarSection>
-                
+                </SidebarSection>   
             </nav>
 
 
-            { /* USER */ }
+            {/* USER */}
             <div className={styles.footer}>
                 <div className={styles.footerRow}>
                     <UserButton />
