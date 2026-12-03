@@ -10,13 +10,13 @@ const UTILITIES =
   "bg|text|border|ring|outline|divide|fill|stroke|from|via|to|placeholder|shadow|accent|caret|decoration";
 const RAW_PALETTE_REGEX = `/\\b(${UTILITIES})-((${PALETTE_COLORS})-\\d+|white|black)\\b/`;
 const RAW_PALETTE_MESSAGE =
-  "Use a semantic color token (bg-surface, text-text-muted, ...) instead of a raw palette color. See ADR 0001."
+  "Use a semantic color token (bg-surface, text-content-muted, ...) instead of a raw palette color. See ADR 0001."
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["app/**/*.tsx"],
+    files: ["app/**/*.tsx",  "*.module.css"],
     ignores: ["app/components/ui/**", "**/*.test.tsx"],
     rules: {
       "no-restricted-syntax": [

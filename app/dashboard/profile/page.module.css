@@ -1,0 +1,17 @@
+@reference "../../globals.css";
+
+.page {
+    @apply p-6;
+}
+
+.title {
+    @apply text-xl font-medium text-content;
+}
+
+.description {
+    @apply mt-1 text-sm text-content-muted;
+}
+
+.section {
+    @apply mt-6;
+}

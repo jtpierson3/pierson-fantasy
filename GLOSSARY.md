@@ -24,6 +24,10 @@ _Avoid_: Controller, wrapper
 A self-contained summary card on the football dashboard, in `app/components/tiles/`.
 _Avoid_: Widget, panel
 
+**Profile**:
+The signed-in user's own area of the app: a sidebar section and a page where they manage personal preferences such as their **Theme**.
+_Avoid_: Account, settings
+
 **Theme**:
 A user's chosen appearance (`light`, `dark` or `system`), stored on their profile.
 _Avoid_: Mode, skin

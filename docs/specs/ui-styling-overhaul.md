@@ -9,7 +9,7 @@ Move styling and repetition out of large `.tsx` files; add a user-selectable lig
 - Tailwind stays; reuse via **Primitives** + CSS classes; variants via `clsx`, `tailwind-merge`, `class-variance-authority` behind `cn()`.
 - Semantic **Tokens** with light/dark values; ESLint bans raw palette colors and non-variable inline `style` in feature code.
 - `User.theme` (`light|dark|system`, default `system`) + cookie mirror; schema change follows `prisma-schema-change`.
-- Sidebar gets a third always-visible "Profile" section (label = `username`) linking to `/dashboard/profile`, which for now holds only the theme picker. Clerk `UserButton` stays until Profile is complete (log out).
+- Sidebar gets a third always-visible "Profile" section with one "Preferences" link to `/dashboard/profile`, which for now holds only the theme picker (radio group; applies to `<html>` immediately, reverts if saving fails). The sidebar itself moves to Tokens in the same ticket. Clerk `UserButton` stays until Profile is complete (log out).
 - Database colors (tribe/team) go through shared component(s) setting `--c`; everything else static becomes classes.
 - Structure: primitives in `app/components/ui/`; feature components beside routes; pure logic in `lib/` (tested); UI-only helpers in `*.helpers.ts`; move `app/lib/survivorHelpers.ts` to `lib/`; PascalCase component files, renamed as each page migrates.
 - Testing: jsdom Vitest project + Testing Library; primitives and hooks tested, feature pages smoke render at most; update AGENTS.md. Looks verified by eye in both themes.
