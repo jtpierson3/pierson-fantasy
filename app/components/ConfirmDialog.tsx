@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@/app/components/ui/Button'
+import { ModalActions } from './ui/ModalActions'
 import { Modal } from '@/app/components/ui/Modal'
 
 type ConfirmDialogProps = {
@@ -19,14 +19,13 @@ export default function ConfirmDialog({ request, loading, error, onConfirm, onCa
             title={request?.title ?? ''}
             dismissable={!loading}
             footer={
-                <>
-                    <Button variant="secondary" onClick={onCancel} disabled={loading}>
-                        Cancel
-                    </Button>
-                    <Button variant="danger" onClick={onConfirm} disabled={loading}>
-                        {loading ? 'Working...' : (request?.confirmLabel ?? 'Delete')}
-                    </Button>
-                </>
+                <ModalActions
+                    onCancel={onCancel}
+                    onConfirm={onConfirm}
+                    confirmLabel={request?.confirmLabel ?? 'Delete'}
+                    confirmVariant="danger"
+                    busy={loading}
+                />
             }
         >
             <p className="text-sm text-content-muted">{request?.message}</p>

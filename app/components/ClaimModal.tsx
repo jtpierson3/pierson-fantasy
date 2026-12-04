@@ -3,6 +3,8 @@
 import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { MAX_NON_IR_ROSTER } from '@/lib/leagueRules'
+import { ModalActions } from '@/app/components/ui/ModalActions'
+import { Modal } from '@/app/components/ui/Modal'
 
 type RosterPlayer = {
     id: string
@@ -66,61 +68,49 @@ export default function ClaimModal({
     }, [rosterFull, dropPlayerId, fantasyTeamId, playerId, router, onClose])
 
     return (
-        <div 
-            className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-            onClick={onClose}
+        <Modal
+            open
+            onClose={onClose}
+            title={`Claim ${playerName}`}
+            size="sm"
+            dismissable={!saving}
+            footer={
+                <ModalActions
+                    onCancel={onClose}
+                    onConfirm={handleSubmit}
+                    confirmLabel="Submit Claim"
+                    busyLabel="Submitting..."
+                    busy={saving}
+                    confirmDisabled={rosterFull && !dropPlayerId}
+                />
+            }
         >
-            <div
-                className="bg-white rounded-xl p-6 max-w-sm w-full shadow-xl"
-                onClick={e => e.stopPropagation()}
+            <p className="mb-4 text-sm text-content-muted">
+                {rosterFull
+                    ? 'Your roster is full. Select a player to drop if this claim is processed'
+                    : 'Optionally choose a player to drop if this claim is processed. Leave it blank to just fill the empty roster slot.'
+                }
+            </p>
+            <select
+                value={dropPlayerId}
+                onChange={e => setDropPlayerId(e.target.value)}
+                className="mb-4 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content focus:outline-none focus:ring-1 focus:ring-ring"
             >
-                <h3 className="text-base font-medium text-gray-900 mb-1">
-                    Claim {playerName}
-                </h3>
-                <p className="text-sm text-gray-500 mb-4">
-                    {rosterFull 
-                        ? 'Your roster is full. Select a player to drop if this claim is processed'
-                        : 'Optionally choose a player to drop if this claim is processed. Leave it blank to just fill the empty roster slot.'}
+                <option value="">Select a player to drop...</option>
+                {rosterPlayers
+                    .filter(p => p.rosterSlot !== 'IR')
+                    .map(p => (
+                        <option key={p.id} value={p.playerId}>
+                            {p.player.display_name}
+                        </option>
+                    ))}
+            </select>
+
+            {error && (
+                <p className="rounded-lg border border-danger px-3 py-2 text-xs text-danger">
+                    {error}
                 </p>
-                <select
-                    value={dropPlayerId}
-                    onChange={e => setDropPlayerId(e.target.value)}
-                    onClick={e => e.stopPropagation()}
-                    className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 mb-4"
-                >
-                    <option value="">Select a player to drop...</option>
-                    {rosterPlayers
-                        .filter(p => p.rosterSlot !== 'IR')
-                        .map(p => (
-                            <option key={p.id} value={p.playerId}>
-                                {p.player.display_name}
-                            </option>
-                        ))}
-                </select>
-
-                {error && (
-                    <p className="text-xs text-red-500 bg-red-50 border border-red-200 rounded-lg px-3 py-2 mb-4">
-                        {error}
-                    </p>
-                )}
-
-                <div className="flex gap-3 justify-end">
-                    <button
-                        onClick={onClose}
-                        disabled={saving}
-                        className="px-4 py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
-                    >
-                        Cancel
-                    </button>
-                    <button
-                        onClick={handleSubmit}
-                        disabled={saving || (rosterFull && !dropPlayerId)}
-                        className="px-4 py-2 text-sm rounded-lg bg-blue-700 text-white hover:bg-blue-600 transition-colors disabled:opacity-50 font-medium"
-                    >
-                        {saving ? 'Submitting...' : 'Submit Claim'}
-                    </button>
-                </div>
-            </div>
-        </div>
+            )}
+        </Modal>
     )
 }
