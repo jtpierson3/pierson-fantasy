@@ -80,3 +80,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
