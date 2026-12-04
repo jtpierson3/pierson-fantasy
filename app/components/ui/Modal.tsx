@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { classNames } from '@/lib/classNames'
+import styles from './Modal.module.css'
 
 const sizeClasses = {
     sm: 'max-w-sm',
@@ -48,18 +49,14 @@ export function Modal({
             onClick={event => {
                 if (dismissable && event.target === event.currentTarget) onClose()
             }}
-            className={classNames(
-                'm-auto w-[calc(100%-2rem)] rounded-xl border border-line bg-surface-raised',
-                'text-content shadow-xl backdrop:bg-black/60',
-                sizeClasses[size],
-            )}
+            className={classNames(styles.dialog, sizeClasses[size])}
         >
-            <div className="p-6">
-                <h2 id={titleId} className="mb-2 text-base font-medium">
+            <div className={styles.panel}>
+                <h2 id={titleId} className={styles.title}>
                     {title}
                 </h2>
                 {children}
-                {footer && <div className="mt-6 flex justify-end gap-3">{footer}</div>}
+                {footer && <div className={styles.footer}>{footer}</div>}
             </div>
         </dialog>
     )

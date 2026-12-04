@@ -1,0 +1,18 @@
+@reference '../../globals.css';
+
+.dialog {
+    @apply m-auto w-[calc(100%-2rem)] rounded-xl border border-line bg-surface-raised
+        text-content shadow-xl backdrop:bg-black/60;
+}
+
+.panel {
+    @apply p-6;
+}
+
+.title {
+    @apply mb-2 text-base font-medium;
+}
+
+.footer {
+    @apply mt-6 flex justify-end gap-3;
+}
