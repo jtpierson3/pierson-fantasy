@@ -1,0 +1,35 @@
+/*
+ * Interim shared styles for the claim and bid forms. The planned Field
+ * primitive will absorb the control, label, and error classes. Delete
+ * this file when it does.
+ */
+@reference '../globals.css';
+
+.description {
+    @apply mb-4 text-sm text-content-muted;
+}
+
+.hint {
+    @apply mb-1 text-xs text-content-muted;
+}
+
+.label {
+    @apply mb-1 block text-xs text-content-muted;
+}
+
+.control {
+    @apply rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content
+        focus:outline-none focus:ring-1 focus:ring-ring;
+}
+
+.select {
+    @apply mb-4 w-full
+}
+
+.grow {
+    @apply flex-1;
+}
+
+.error {
+    @apply rounded-lg border border-danger px-3 py-2 text-xs text-danger;
+}

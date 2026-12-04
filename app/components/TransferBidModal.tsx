@@ -6,6 +6,8 @@ import { MAX_NON_IR_ROSTER, MIN_RAISE, minBidFor } from '@/lib/leagueRules'
 import { Button } from '@/app/components/ui/Button'
 import { ModalActions } from './ui/ModalActions'
 import { Modal } from '@/app/components/ui/Modal'
+import { classNames } from '@/lib/classNames'
+import styles from './ModalForm.module.css'
 
 type RosterPlayer = {
     id: string
@@ -103,7 +105,7 @@ export default function TransferBidModal({
                 />
             }
         >
-            <p className="mb-4 text-sm text-content-muted">
+            <p className={styles.description}>
                 Available funds: ${availableFunds.toString()}
                 {currentHighBid !== null && (
                     <> - Current High Bid: ${currentHighBid.toString()}</>
@@ -111,7 +113,7 @@ export default function TransferBidModal({
             </p>
 
             <div className="mb-3">
-                <label className="mb-1 block text-xs text-content-muted">
+                <label className={styles.label}>
                     Your bid {currentHighBid !== null && `(minimum ${minRequired.toString()}, or go all-in)`}
                 </label>
                 <div className="flex gap-2">
@@ -120,7 +122,7 @@ export default function TransferBidModal({
                         step={MIN_RAISE}
                         value={amount}
                         onChange={e => setAmount(e.target.value)}
-                        className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content focus:outline-none focus:ring-1 focus:ring-ring"
+                        className={classNames(styles.control)}
                     />
                     <Button
                         variant="secondary"
@@ -132,7 +134,7 @@ export default function TransferBidModal({
                 </div>
             </div>
 
-            <p className="mb-1 text-xs text-content-muted">
+            <p className={styles.hint}>
                 {rosterFull
                     ? 'Your roster is full - choose a player to drop if you win'
                     : 'Optionally choose a player to drop if you win. Leave blank to fill an empty roster spot'
@@ -142,7 +144,7 @@ export default function TransferBidModal({
             <select
                 value={dropPlayerId}
                 onChange={e => setDropPlayerId(e.target.value)}
-                className="mb-4 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content focus:outline-none focus:ring-1 focus:ring-ring"
+                className={classNames(styles.control, styles.select)}
             >
                 <option value="">
                     {rosterFull ? 'Select a player to drop if you win...' : 'No player to drop'}
@@ -157,7 +159,7 @@ export default function TransferBidModal({
             </select>
 
             {error && (
-                <p className="rounded-lg border border-danger px-3 py-2 text-xs text-danger">
+                <p className={styles.error}>
                     {error}
                 </p>
             )}

@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { MAX_NON_IR_ROSTER } from '@/lib/leagueRules'
 import { ModalActions } from '@/app/components/ui/ModalActions'
 import { Modal } from '@/app/components/ui/Modal'
+import { classNames } from '@/lib/classNames'
+import styles from './ModalForm.module.css'
 
 type RosterPlayer = {
     id: string
@@ -85,7 +87,7 @@ export default function ClaimModal({
                 />
             }
         >
-            <p className="mb-4 text-sm text-content-muted">
+            <p className={styles.description}>
                 {rosterFull
                     ? 'Your roster is full. Select a player to drop if this claim is processed'
                     : 'Optionally choose a player to drop if this claim is processed. Leave it blank to just fill the empty roster slot.'
@@ -94,7 +96,7 @@ export default function ClaimModal({
             <select
                 value={dropPlayerId}
                 onChange={e => setDropPlayerId(e.target.value)}
-                className="mb-4 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content focus:outline-none focus:ring-1 focus:ring-ring"
+                className={classNames(styles.control, styles.grow)}
             >
                 <option value="">Select a player to drop...</option>
                 {rosterPlayers
@@ -107,7 +109,7 @@ export default function ClaimModal({
             </select>
 
             {error && (
-                <p className="rounded-lg border border-danger px-3 py-2 text-xs text-danger">
+                <p className={styles.error}>
                     {error}
                 </p>
             )}
