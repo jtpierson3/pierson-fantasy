@@ -96,7 +96,7 @@ export default function ClaimModal({
             <select
                 value={dropPlayerId}
                 onChange={e => setDropPlayerId(e.target.value)}
-                className={classNames(styles.control, styles.grow)}
+                className={classNames(styles.control, styles.select)}
             >
                 <option value="">Select a player to drop...</option>
                 {rosterPlayers

@@ -33,5 +33,5 @@ A user's chosen appearance (`light`, `dark` or `system`), stored on their profil
 _Avoid_: Mode, skin
 
 **Modal**:
-A **Primitive** that shows content in a dialog above the page, closed by a button, Escape or a click outside it, and unavailable for dismissal while a request is in flight. Feature-specific dialogs (confirm, claim, bid) are built from it.
+A **Primitive** that shows content in a dialog above the page, closed by a button, Escape or a click outside it unless the caller makes it non-dismissable. Feature-specific dialogs (confirm, claim, bid) are built from it.
 _Avoid_: Popup, overlay, dialog box

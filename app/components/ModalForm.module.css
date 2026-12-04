@@ -23,7 +23,7 @@
 }
 
 .select {
-    @apply mb-4 w-full
+    @apply mb-4 w-full;
 }
 
 .grow {

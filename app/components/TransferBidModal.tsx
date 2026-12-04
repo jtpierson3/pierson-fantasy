@@ -122,7 +122,7 @@ export default function TransferBidModal({
                         step={MIN_RAISE}
                         value={amount}
                         onChange={e => setAmount(e.target.value)}
-                        className={classNames(styles.control)}
+                        className={classNames(styles.control, styles.grow)}
                     />
                     <Button
                         variant="secondary"
