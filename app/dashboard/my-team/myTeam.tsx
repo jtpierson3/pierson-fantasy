@@ -10,15 +10,18 @@ import WaiversTab from './waiversTab'
 import { ClaimStatus, BidStatus } from './waiversTab'
 import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
 
-
-type TabId = 'lineup' | 'performance' | 'set-lineup' | 'waivers'
-
-const TABS: { id: TabId; label: string } [] = [
+const TABS = [
     { id: 'lineup', label: 'Latest Lineup'},
     { id: 'performance', label: 'Team Stats' },
     { id: 'set-lineup', label: 'Set Lineup'},
     { id: 'waivers', label: 'Waivers' }
-]
+] as const
+
+type TabId = (typeof TABS)[number]['id']
+
+function isTabId(value: string | null): value is TabId {
+    return TABS.some(tab => tab.id === value)
+}
 
 type Props = {
     fantasyTeam: FantasyTeamWithPlayers
@@ -34,7 +37,8 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
     const router = useRouter()
     const searchParams = useSearchParams()
 
-    const initialTab = (searchParams.get('tab') as TabId) ?? 'lineup'
+    const tabParameter = searchParams.get('tab')
+    const initialTab: TabId = isTabId(tabParameter) ? tabParameter : 'lineup'
     const [activeTab, setActiveTab] = useState<TabId>(initialTab)
     const [team, setTeam] = useState(fantasyTeam)
 
@@ -120,7 +124,12 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                 <p className="text-sm text-gray-500 mt-1">{team.fantasyLeague.name}</p>
             </div>
 
-            <Tabs value={activeTab} onValueChange={value => setActiveTab(value as TabId)}>
+            <Tabs
+                value={activeTab}
+                onValueChange={value => {
+                    if (isTabId(value)) setActiveTab(value)
+                }}
+            >
                 <TabList aria-label="My team views" className="mb-6">
                     {TABS.map(tab => (
                         <Tab key={tab.id} value={tab.id}>{tab.label}</Tab>
