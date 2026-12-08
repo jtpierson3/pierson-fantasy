@@ -5,7 +5,7 @@ A family fantasy sports app (Premier League football and a Survivor league). Thi
 ## UI language
 
 **Primitive**:
-A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, Card, Tabs, Badge) with no knowledge of fantasy concepts.
+A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, TextInput, Select, TextArea, Card, Tabs, Badge) with no knowledge of fantasy concepts.
 _Avoid_: Base component, atom, widget
 
 **Token**:
@@ -35,3 +35,11 @@ _Avoid_: Mode, skin
 **Modal**:
 A **Primitive** that shows content in a dialog above the page, closed by a button, Escape or a click outside it unless the caller makes it non-dismissable. Feature-specific dialogs (confirm, claim, bid) are built from it.
 _Avoid_: Popup, overlay, dialog box
+
+**Field**:
+A **Primitive** that pairs one form control with its label, optional hint and error text, and links them so assistive technology reads them together.
+_Avoid_: Form group, form row, form item
+
+**TextInput**:
+A **Primitive** for a single-line control that takes typed text, numbers, dates or passwords. It does not cover checkboxes, radios, file pickers or color pickers.
+_Avoid_: Input (too broad)

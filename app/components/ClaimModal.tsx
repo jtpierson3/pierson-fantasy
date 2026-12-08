@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation'
 import { MAX_NON_IR_ROSTER } from '@/lib/leagueRules'
 import { ModalActions } from '@/app/components/ui/ModalActions'
 import { Modal } from '@/app/components/ui/Modal'
-import { classNames } from '@/lib/classNames'
-import styles from './ModalForm.module.css'
+import { Field } from '@/app/components/ui/Field'
+import { Select } from '@/app/components/ui/Select'
 
 type RosterPlayer = {
     id: string
@@ -87,29 +87,31 @@ export default function ClaimModal({
                 />
             }
         >
-            <p className={styles.description}>
-                {rosterFull
+            <Field
+                label="Player to drop"
+                hint={rosterFull
                     ? 'Your roster is full. Select a player to drop if this claim is processed'
                     : 'Optionally choose a player to drop if this claim is processed. Leave it blank to just fill the empty roster slot.'
                 }
-            </p>
-            <select
-                value={dropPlayerId}
-                onChange={e => setDropPlayerId(e.target.value)}
-                className={classNames(styles.control, styles.select)}
             >
-                <option value="">Select a player to drop...</option>
-                {rosterPlayers
-                    .filter(p => p.rosterSlot !== 'IR')
-                    .map(p => (
-                        <option key={p.id} value={p.playerId}>
-                            {p.player.display_name}
-                        </option>
-                    ))}
-            </select>
+                <Select
+                    value={dropPlayerId}
+                    onChange={e => setDropPlayerId(e.target.value)}
+                    className="w-full"
+                >
+                    <option value="">Select a player to drop...</option>
+                    {rosterPlayers
+                        .filter(p => p.rosterSlot !== 'IR')
+                        .map(p => (
+                            <option key={p.id} value={p.playerId}>
+                                {p.player.display_name}
+                            </option>
+                        ))}
+                </Select>
+            </Field>
 
             {error && (
-                <p className={styles.error}>
+                <p role="alert" className="text-xs text-danger">
                     {error}
                 </p>
             )}
