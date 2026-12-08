@@ -47,3 +47,7 @@ _Avoid_: Input (too broad)
 **Badge**:
 A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a separate color component.
 _Avoid_: Pill, chip, tag
+
+**Card**:
+A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has not header, footer, or click behavior of its own.
+_Avoid_: Panel, box
