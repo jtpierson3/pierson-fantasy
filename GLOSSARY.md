@@ -5,7 +5,7 @@ A family fantasy sports app (Premier League football and a Survivor league). Thi
 ## UI language
 
 **Primitive**:
-A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, Card, Tabs, Badge) with no knowledge of fantasy concepts.
+A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, Select, TextArea, Card, Tabs, Badge) with no knowledge of fantasy concepts.
 _Avoid_: Base component, atom, widget
 
 **Token**:

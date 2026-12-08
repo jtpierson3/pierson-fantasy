@@ -17,7 +17,12 @@ describe('TextInput', () => {
         expect(screen.getByLabelText('Name')).toBeDisabled()
     })
 
-    it('defaults to type text and passes other types through', () => {
+    it('defaults to type text', () => {
+        render(<TextInput aria-label="Name" />)
+        expect(screen.getByLabelText('Name')).toHaveAttribute('type', 'text')
+    })
+
+    it('passes other types through', () => {
         render(<TextInput aria-label="Age" type="number" />)
         expect(screen.getByLabelText('Age')).toHaveAttribute('type', 'number')
     })

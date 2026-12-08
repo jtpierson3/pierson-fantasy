@@ -1,3 +1,5 @@
+'use client'
+
 import type { TextareaHTMLAttributes } from 'react'
 import { classNames } from '@/lib/classNames'
 import { useFieldControlProps } from './Field'

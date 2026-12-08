@@ -1,3 +1,5 @@
+'use client'
+
 import type { SelectHTMLAttributes } from 'react'
 import { classNames } from '@/lib/classNames'
 import { useFieldControlProps } from './Field'

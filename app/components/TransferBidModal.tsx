@@ -89,6 +89,10 @@ export default function TransferBidModal({
         }
     }, [amount, rosterFull, dropPlayerId, fantasyTeamId, playerId, router, onClose])
 
+    const bidLabel = currentHighBid !== null
+        ? `Your bid (minimum ${minRequired}, or go all-in)`
+        : 'Your bid'
+
     return (
         <Modal
             open
@@ -114,7 +118,7 @@ export default function TransferBidModal({
             </p>
 
             <Field
-                label={`Your bid ${currentHighBid !== null ? `(minimum ${minRequired.toString()}, or go all-in)` : ''}`}
+                label={bidLabel}
             >
                 <div className="flex gap-2">
                     <TextInput
