@@ -35,7 +35,7 @@ describe('getContestantTribe at a specific episode', () => {
         expect(getContestantTribe(contestant, episodes, 2)).toEqual(blueTribe)
     })
 
-    it('returns the latest membership once every change has happened', () => {
+    it('returns the latest memberships once every change has happened', () => {
         expect(getContestantTribe(contestant, episodes, 3)).toEqual(goldTribe)
     })
 
@@ -44,21 +44,13 @@ describe('getContestantTribe at a specific episode', () => {
         expect(getContestantTribe(eliminated, episodes, 2)).toEqual(blueTribe)
     })
 
-    it('treats a membership with an unknown episodeId as always included', () => {
-        const unknownEpisode = buildContestant('active', [
-            startingMembership,
-            { isCurrent: true, episodeId: 'episode-missing', tribe: blueTribe },
-        ])
-        expect(getContestantTribe(unknownEpisode, episodes, 1)).toEqual(blueTribe)
-    })
-
     it('returns null when there are no memberships', () => {
         expect(getContestantTribe(buildContestant('active', []), episodes, 2)).toBeNull()
     })
 })
 
 describe('getContestantTribe without an episode', () => {
-    it.each(['eliminated', 'jury', 'medevac', 'quit', 'finalist', 'winner' ])(
+    it.each(['eliminated', 'jury', 'medevac', 'quit', 'finalist', 'winner'])(
         'returns the last membership for an inactive contestant (%s)',
         status => {
             const contestant = buildContestant(status, [startingMembership, swapMembership])
@@ -85,7 +77,7 @@ describe('getContestantTribe without an episode', () => {
     })
 })
 
-describe('getContestantTribe urrent quirks (pinned, not endorsed)', () => {
+describe('getContestantTribe current quirks (pinned, not endorsed)', () => {
     it('treats episode number 0 as "no episode given"', () => {
         const contestant = buildContestant('active', [
             { ...startingMembership, isCurrent: true },
@@ -94,8 +86,16 @@ describe('getContestantTribe urrent quirks (pinned, not endorsed)', () => {
         expect(getContestantTribe(contestant, episodes, 0)).toEqual(redTribe)
     })
 
-    it('depends on array order: the last eligibility membership wins, nothing is sorted', () => {
+    it('depends on array order: the last eligibile membership wins, nothing is sorted', () => {
         const outOfOrder = buildContestant('active', [swapMembership, startingMembership])
         expect(getContestantTribe(outOfOrder, episodes, 2)).toEqual(redTribe)
+    })
+
+    it('treats a membership with an unknown episodeId as always included', () => {
+        const unknownEpisode = buildContestant('active', [
+            startingMembership,
+            { isCurrent: true, episodeId: 'episode-missing', tribe: blueTribe },
+        ])
+        expect(getContestantTribe(unknownEpisode, episodes, 1)).toEqual(blueTribe)
     })
 })
