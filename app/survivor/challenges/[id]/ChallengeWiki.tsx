@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Prisma } from '@prisma/client'
-import { getContestantTribe } from '@/app/lib/survivorHelpers'
+import { getContestantTribe } from '@/lib/survivorHelpers'
 import FormattedText from '@/app/components/FormattedText'
 
 type ChallengeWithHistory = Prisma.SurvivorChallengeGetPayload<{
