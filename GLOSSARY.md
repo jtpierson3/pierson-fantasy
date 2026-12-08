@@ -45,7 +45,7 @@ A **Primitive** for a single-line control that takes typed text, numbers, dates 
 _Avoid_: Input (too broad)
 
 **Badge**:
-A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a separate color component.
+A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a **Color fill** instead.
 _Avoid_: Pill, chip, tag
 
 **Card**:
@@ -55,3 +55,7 @@ _Avoid_: Panel, box
 **Tabs**:
 A **Primitive** for switching between views that share one content area. It shows a row of tabs and only the panel matching the selected tab, and works from the keyboard (arrow keys, Home, End). The caller holds which tab is selected.
 _Avoid_: Tab bar, segmented control, tab strip
+
+**Color fill**:
+A **Primitive** that paints an element with a color that comes from the database (a tribe or challenge-team color) through a single CSS variable, and picks readable text for it. The only place inline style is allowed.
+_Avoid_: Swatch, color chip, tinted box
