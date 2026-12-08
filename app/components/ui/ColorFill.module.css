@@ -1,0 +1,16 @@
+.fill {
+    background-color: var(--c, var(--surface-sunken));
+}
+
+.tint {
+    background-color: color-mix(in srgb, var(--c, var(--surface-sunken)) 20%, transparent);
+}
+
+/* Fixed text colors, not theme tokens: the fill color doesn't change with the theme, so neither can the text on it. */
+.fill[data-contrast='light'] {
+    color: #fff;
+}
+
+.fill[data-contrast='dark'] {
+    color: #111827;
+}

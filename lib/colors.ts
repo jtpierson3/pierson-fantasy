@@ -39,6 +39,35 @@ export function getContrastTextColor(hex: string): string {
     return luminance > 0.6 ? '#111827' : '#FFFFFF'
 }
 
+export type ContrastTone = 'light' | 'dark'
+
+function parseHex(hex: string): [number, number, number] | null {
+    const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex)
+    if (!match) return null
+    const digits = match[1].length === 3
+        ? match[1].split('').map(digit => digit + digit).join('')
+        : match[1]
+    const value = parseInt(digits, 16)
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
+}
+
+function relativeLuminance([red, green, blue]: [number, number, number]): number {
+    const linear = (channel: number) => {
+        const unit = channel / 255
+        return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
+    }
+    return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue)
+}
+
+export function getContrastTone(hex: string | null | undefined): ContrastTone | null {
+    const rgb = hex ? parseHex(hex) : null
+    if (!rgb) return null
+    const luminance = relativeLuminance(rgb)
+    const contrastWithWhite = 1.05 / (luminance + 0.05)
+    const contrastWithBlack = (luminance + 0.05) / 0.05
+    return contrastWithWhite >= contrastWithBlack ? 'light' : 'dark'
+}
+
 export function getTintBackground(hex: string, alpha: number = 0.08): string {
     const r = parseInt(hex.slice(1, 3), 16)
     const g = parseInt(hex.slice(3, 5), 16)
