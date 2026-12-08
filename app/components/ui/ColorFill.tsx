@@ -10,12 +10,14 @@ type ColorFillProps = Omit<HTMLAttributes<HTMLElement>, 'color'> & {
 }
 
 export function ColorFill({ color, tint = false, as: Tag = 'span', className, ...props }: ColorFillProps) {
-    const tone = tint ? null : getContrastTone(color)
+    const contrastTone = getContrastTone(color)
+    const hasValidColor = contrastTone !== null
+    const tone = tint ? null : contrastTone
     return (
         <Tag
             className={classNames(styles.fill, tint && styles.tint, className)}
             data-contrast={tone ?? undefined}
-            style={color ? ({ '--c': color } as CSSProperties) : undefined}
+            style={hasValidColor ? ({ '--c': color } as CSSProperties) : undefined}
             {...props}
         />
     )

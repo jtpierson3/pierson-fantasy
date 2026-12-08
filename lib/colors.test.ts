@@ -14,7 +14,7 @@ describe('getContrastTone', () => {
         expect(getContrastTone('#000')).toBe('light')
     })
 
-    it('is cas-insensitive', () => {
+    it('is case-insensitive', () => {
         expect(getContrastTone('#ffffff')).toBe('dark')
     })
 

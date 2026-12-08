@@ -57,5 +57,5 @@ A **Primitive** for switching between views that share one content area. It show
 _Avoid_: Tab bar, segmented control, tab strip
 
 **Color fill**:
-A **Primitive** that paints an element with a color that comes from the database (a tribe or challenge-team color) through a single CSS variable, and picks readable text for it. The only place inline style is allowed.
+A **Primitive** that paints an element with a color that comes from the database (a tribe or challenge-team color) and picks readable text for it.
 _Avoid_: Swatch, color chip, tinted box

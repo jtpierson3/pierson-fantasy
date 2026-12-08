@@ -29,9 +29,17 @@ describe('ColorFill', () => {
         expect(element).not.toHaveAttribute('data-contrast')
     })
 
-    it.each([null, undefined, 'not-a-color'])('sets no contrast for %s', color => {
-        render(<ColorFill color={color}>Missing</ColorFill>)
-        expect(screen.getByText('Missing')).not.toHaveAttribute('data-contrast')
+    it.each([null, undefined, 'not-a-color', '336699'])(
+        'sets no contrast for %s',
+        color => {
+            render(<ColorFill color={color}>Missing</ColorFill>)
+            expect(screen.getByText('Missing').style.getPropertyValue('--c')).toBe('')
+        }
+    )
+
+    it('sets no --c variable for an invalid color even when tintetd', () => {
+        render(<ColorFill color="not-a-color" tint>Missing</ColorFill>)
+        expect(screen.getByText('Missing').style.getPropertyValue('--c')).toBe('')
     })
 
     it('sets no --c variable when there is no color', () => {
@@ -40,7 +48,7 @@ describe('ColorFill', () => {
     })
 
     it('renders as another element and merges className', () => {
-        render(<ColorFill as="div" color="336699" className="rounded-full">Box</ColorFill>)
+        render(<ColorFill as="div" color="#336699" className="rounded-full">Box</ColorFill>)
         const element = screen.getByText('Box')
         expect(element.tagName).toBe('DIV')
         expect(element).toHaveClass('rounded-full')

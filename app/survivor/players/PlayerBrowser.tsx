@@ -115,7 +115,7 @@ export default function PlayerBrowser({ players, seasons }: Props) {
                     color={tribe?.color}
                     className="w-full h-full flex items-center justify-center"
                   >
-                    <span className="text-4xl font-medium text-white/60">
+                    <span className="text-4xl font-medium opactiy-60">
                       {player.name[0]}
                     </span>
                   </ColorFill>
@@ -137,7 +137,7 @@ export default function PlayerBrowser({ players, seasons }: Props) {
                   <div className="absolute bottom-2 left-2">
                     <ColorFill
                       color={tribe.color}
-                      className="text-xs px-2 py-0.5 rounded-full text-white font-medium"
+                      className="text-xs px-2 py-0.5 rounded-full font-medium"
                     >
                       {tribe.name}
                     </ColorFill>
