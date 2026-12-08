@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import type { Prisma } from '@prisma/client'
+import { ColorFill } from '@/app/components/ui/ColorFill'
 
 type PlayerWithContestants = Prisma.SurvivorPlayerGetPayload<{
   include: {
@@ -109,14 +110,15 @@ export default function PlayerBrowser({ players, seasons }: Props) {
                     className="object-cover object-[center_top]"
                   />
                 ) : (
-                  <div
+                  <ColorFill
+                    as="div"
+                    color={tribe?.color}
                     className="w-full h-full flex items-center justify-center"
-                    style={{ backgroundColor: tribe?.color ?? '#e5e7eb' }}
                   >
                     <span className="text-4xl font-medium text-white/60">
                       {player.name[0]}
                     </span>
-                  </div>
+                  </ColorFill>
                 )}
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -133,12 +135,12 @@ export default function PlayerBrowser({ players, seasons }: Props) {
                 {/* Tribe badge */}
                 {tribe && (
                   <div className="absolute bottom-2 left-2">
-                    <span
+                    <ColorFill
+                      color={tribe.color}
                       className="text-xs px-2 py-0.5 rounded-full text-white font-medium"
-                      style={{ backgroundColor: tribe.color }}
                     >
                       {tribe.name}
-                    </span>
+                    </ColorFill>
                   </div>
                 )}
               </div>
