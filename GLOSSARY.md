@@ -43,3 +43,7 @@ _Avoid_: Form group, form row, form item
 **TextInput**:
 A **Primitive** for a single-line control that takes typed text, numbers, dates or passwords. It does not cover checkboxes, radios, file pickers or color pickers.
 _Avoid_: Input (too broad)
+
+**Badge**:
+A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a separate color component.
+_Avoid_: Pill, chip, tag
