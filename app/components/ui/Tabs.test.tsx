@@ -118,7 +118,7 @@ describe('Tabs', () => {
 
     it('moves to the previous tab with ArrowLeft', async () => {
         const user = userEvent.setup()
-        render(<StatefulTabs  initialValue="stats" />)
+        render(<StatefulTabs initialValue="stats" />)
 
         await user.tab()
         await user.keyboard('{ArrowLeft}')

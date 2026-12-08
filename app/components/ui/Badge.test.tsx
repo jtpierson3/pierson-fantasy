@@ -7,7 +7,7 @@ describe('Badge', () => {
         expect(screen.getByText('Active')).toBeInTheDocument()
     })
 
-    it('uses the neutral vraient by default', () => {
+    it('uses the neutral variant by default', () => {
         render(<Badge>Active</Badge>)
         expect(screen.getByText('Active')).toHaveClass('bg-surface-sunken')
     })

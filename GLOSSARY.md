@@ -49,7 +49,7 @@ A **Primitive** for a small rounded label that tags something with a short statu
 _Avoid_: Pill, chip, tag
 
 **Card**:
-A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has not header, footer, or click behavior of its own.
+A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has no header, footer, or click behavior of its own.
 _Avoid_: Panel, box
 
 **Tabs**:

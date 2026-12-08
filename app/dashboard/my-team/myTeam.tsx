@@ -159,7 +159,7 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                         availableFunds={availableFunds}
                     />
                 </TabPanel>
-            </Tabs>    
+            </Tabs>
         </div>
     )
 }

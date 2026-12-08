@@ -43,13 +43,13 @@ type TabsProps = {
 export function Tabs({ value, onValueChange, children }: TabsProps) {
     const baseId = useId()
     return (
-        <TabsContext.Provider value= {{ value, onValueChange, baseId }}>
+        <TabsContext.Provider value={{ value, onValueChange, baseId }}>
             {children}
         </TabsContext.Provider>
     )
 }
 
-export function TabList({ className, onKeyDown, ...props}: HTMLAttributes<HTMLDivElement>) {
+export function TabList({ className, onKeyDown, ...props }: HTMLAttributes<HTMLDivElement>) {
     function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
         onKeyDown?.(event)
 
