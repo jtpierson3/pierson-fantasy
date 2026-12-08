@@ -4,7 +4,7 @@ import { vi } from 'vitest'
 import { TextArea } from './TextArea'
 
 describe('TextArea', () => {
-    it('calls onChange as the user types', async() => {
+    it('calls onChange as the user types', async () => {
         const onChange = vi.fn()
         render(<TextArea aria-label="Notes" onChange={onChange} />)
         await userEvent.type(screen.getByLabelText('Notes'), 'hi')
@@ -27,7 +27,7 @@ describe('TextArea', () => {
         expect(screen.getByLabelText('Notes')).toBeDisabled()
     })
 
-    it('merges a caller className.', () => {
+    it('merges a caller className', () => {
         render(<TextArea aria-label="Notes" className="w-full" />)
         expect(screen.getByLabelText('Notes')).toHaveClass('w-full')
     })
