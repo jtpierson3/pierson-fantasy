@@ -1,0 +1,24 @@
+@reference '../../globals.css';
+
+.field {
+    @apply mb-4;
+}
+
+.label {
+    @apply mb-1 block text-xs text-content-muted;
+}
+
+.hint {
+    @apply mb-1 text-xs text-content-muted;
+}
+
+.error {
+    @apply mt-1 text-xs text-danger;
+}
+
+.control {
+    @apply rounded-lg border border-line bg-surface px-3 py-2 text-sm text-content
+        focus:outline-none focus:ring-1 focus:ring-ring
+        disabled:cursor-not-allowed disabled:opacity-50
+        aria-invalid:border-danger;
+}

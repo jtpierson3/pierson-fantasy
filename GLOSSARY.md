@@ -35,3 +35,11 @@ _Avoid_: Mode, skin
 **Modal**:
 A **Primitive** that shows content in a dialog above the page, closed by a button, Escape or a click outside it unless the caller makes it non-dismissable. Feature-specific dialogs (confirm, claim, bid) are built from it.
 _Avoid_: Popup, overlay, dialog box
+
+**Field**:
+A **Primitive** that pairs one form control with its label, optional hint and error text, and links them so assistive technology reads them together.
+_Avoid_: Form group, form row, form item
+
+**TextInput**:
+A **Primitive** for a single-line control that takes typed text, numbers, dates or passwords. It does not cover checkboxes, radios, file pickers or color pickers.
+_Avoid_: Input (too broad)

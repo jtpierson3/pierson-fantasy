@@ -6,8 +6,9 @@ import { MAX_NON_IR_ROSTER, MIN_RAISE, minBidFor } from '@/lib/leagueRules'
 import { Button } from '@/app/components/ui/Button'
 import { ModalActions } from './ui/ModalActions'
 import { Modal } from '@/app/components/ui/Modal'
-import { classNames } from '@/lib/classNames'
-import styles from './ModalForm.module.css'
+import { Field } from '@/app/components/ui/Field'
+import { Select } from '@/app/components/ui/Select'
+import { TextInput } from '@/app/components/ui/TextInput'
 
 type RosterPlayer = {
     id: string
@@ -105,24 +106,23 @@ export default function TransferBidModal({
                 />
             }
         >
-            <p className={styles.description}>
+            <p className="mb-4 text-sm text-content-muted">
                 Available funds: ${availableFunds.toString()}
                 {currentHighBid !== null && (
                     <> - Current High Bid: ${currentHighBid.toString()}</>
                 )}
             </p>
 
-            <div className="mb-3">
-                <label className={styles.label}>
-                    Your bid {currentHighBid !== null && `(minimum ${minRequired.toString()}, or go all-in)`}
-                </label>
+            <Field
+                label={`Your bid ${currentHighBid !== null ? `(minimum ${minRequired.toString()}, or go all-in)` : ''}`}
+            >
                 <div className="flex gap-2">
-                    <input
+                    <TextInput
                         type="number"
                         step={MIN_RAISE}
                         value={amount}
                         onChange={e => setAmount(e.target.value)}
-                        className={classNames(styles.control, styles.grow)}
+                        className="flex-1"
                     />
                     <Button
                         variant="secondary"
@@ -132,34 +132,35 @@ export default function TransferBidModal({
                         Go All-In
                     </Button>
                 </div>
-            </div>
+            </Field>
 
-            <p className={styles.hint}>
-                {rosterFull
+            <Field
+                label="Player to drop"
+                hint={rosterFull
                     ? 'Your roster is full - choose a player to drop if you win'
                     : 'Optionally choose a player to drop if you win. Leave blank to fill an empty roster spot'
                 }
-            </p>
-
-            <select
-                value={dropPlayerId}
-                onChange={e => setDropPlayerId(e.target.value)}
-                className={classNames(styles.control, styles.select)}
             >
-                <option value="">
-                    {rosterFull ? 'Select a player to drop if you win...' : 'No player to drop'}
-                </option>
-                {rosterPlayers
-                    .filter(p => p.rosterSlot !== 'IR')
-                    .map(p => (
-                        <option key={p.id} value={p.playerId}>
-                            {p.player.display_name}
-                        </option>
-                    ))}
-            </select>
+                <Select
+                    value={dropPlayerId}
+                    onChange={e => setDropPlayerId(e.target.value)}
+                    className="w-full"
+                >
+                    <option value="">
+                        {rosterFull ? 'Select a player to drop if you win...' : 'No player to drop'}
+                    </option>
+                    {rosterPlayers
+                        .filter(p => p.rosterSlot !== 'IR')
+                        .map(p => (
+                            <option key={p.id} value={p.playerId}>
+                                {p.player.display_name}
+                            </option>
+                        ))}
+                </Select>
+            </Field>
 
             {error && (
-                <p className={styles.error}>
+                <p role="alert" className="text-xs text-danger">
                     {error}
                 </p>
             )}
