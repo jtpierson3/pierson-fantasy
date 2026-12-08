@@ -51,3 +51,7 @@ _Avoid_: Pill, chip, tag
 **Card**:
 A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has not header, footer, or click behavior of its own.
 _Avoid_: Panel, box
+
+**Tabs**:
+A **Primitive** for switching between views that share one content area. It shows a row of tabs and only the panel matching the selected tab, and works from the keyboard (arrow keys, Home, End). The caller holds which tab is selected.
+_Avoid_: Tab bar, segmented control, tab strip
