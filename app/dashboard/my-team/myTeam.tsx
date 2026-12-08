@@ -8,16 +8,20 @@ import TeamStats from './teamStats'
 import SetLineup from './setLineup'
 import WaiversTab from './waiversTab'
 import { ClaimStatus, BidStatus } from './waiversTab'
+import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
 
-
-type Tab = 'lineup' | 'performance' | 'set-lineup' | 'waivers'
-
-const TABS: { id: Tab; label: string } [] = [
+const TABS = [
     { id: 'lineup', label: 'Latest Lineup'},
     { id: 'performance', label: 'Team Stats' },
     { id: 'set-lineup', label: 'Set Lineup'},
     { id: 'waivers', label: 'Waivers' }
-]
+] as const
+
+type TabId = (typeof TABS)[number]['id']
+
+function isTabId(value: string | null): value is TabId {
+    return TABS.some(tab => tab.id === value)
+}
 
 type Props = {
     fantasyTeam: FantasyTeamWithPlayers
@@ -33,8 +37,9 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
     const router = useRouter()
     const searchParams = useSearchParams()
 
-    const initialTab = (searchParams.get('tab') as Tab) ?? 'lineup'
-    const [activeTab, setActiveTab] = useState<Tab>(initialTab)
+    const tabParameter = searchParams.get('tab')
+    const initialTab: TabId = isTabId(tabParameter) ? tabParameter : 'lineup'
+    const [activeTab, setActiveTab] = useState<TabId>(initialTab)
     const [team, setTeam] = useState(fantasyTeam)
 
     const [isEditingName, setIsEditingName] = useState(false)
@@ -119,44 +124,42 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                 <p className="text-sm text-gray-500 mt-1">{team.fantasyLeague.name}</p>
             </div>
 
-            {/* Tabs */}
-            <div className="flex gap-1 mb-6 bg-gray-100 p-1 rounded-lg w-fit">
-                {TABS.map(tab => (
-                    <button
-                        key={tab.id}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`px-4 py-2 text-sm rounded-md transition-colors font-medium ${
-                            activeTab === tab.id
-                                ? 'bg-white text-gray-900 shadow-sm'
-                                : 'text-gray-500 hover:text-gray-700'
-                        }`}
-                    >
-                        {tab.label}
-                    </button>
-                ))}
-            </div>
+            <Tabs
+                value={activeTab}
+                onValueChange={value => {
+                    if (isTabId(value)) setActiveTab(value)
+                }}
+            >
+                <TabList aria-label="My team views" className="mb-6">
+                    {TABS.map(tab => (
+                        <Tab key={tab.id} value={tab.id}>{tab.label}</Tab>
+                    ))}
+                </TabList>
 
-            {/* Tab Content */}
-            {activeTab === 'lineup' && <LatestLineup team={team} />}
-            {activeTab === 'performance' && <TeamStats team={team} />}
-            {activeTab === 'set-lineup' && (
-                <SetLineup 
-                    team={team} 
-                    onUpdate={setTeam}
-                    targetGameweek={targetGameweek}
-                    targetGameweekLockTime={targetGameweekLockTime}
-                    sidelinedByPlayerId={sidelinedByPlayerId}
-                />
-            )}
-            {activeTab === 'waivers' && (
-                <WaiversTab 
-                    team={team} 
-                    initialClaims={myClaims} 
-                    initialBids={myBids}
-                    availableFunds={availableFunds}
-                />
-                
-            )}
+                <TabPanel value="lineup">
+                    <LatestLineup team={team} />
+                </TabPanel>
+                <TabPanel value="performance">
+                    <TeamStats team={team} />
+                </TabPanel>
+                <TabPanel value="set-lineup">
+                    <SetLineup
+                        team={team}
+                        onUpdate={setTeam}
+                        targetGameweek={targetGameweek}
+                        targetGameweekLockTime={targetGameweekLockTime}
+                        sidelinedByPlayerId={sidelinedByPlayerId}
+                    />
+                </TabPanel>
+                <TabPanel value="waivers">
+                    <WaiversTab
+                        team={team}
+                        initialClaims={myClaims}
+                        initialBids={myBids}
+                        availableFunds={availableFunds}
+                    />
+                </TabPanel>
+            </Tabs>
         </div>
     )
 }

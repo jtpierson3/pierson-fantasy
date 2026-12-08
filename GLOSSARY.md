@@ -43,3 +43,15 @@ _Avoid_: Form group, form row, form item
 **TextInput**:
 A **Primitive** for a single-line control that takes typed text, numbers, dates or passwords. It does not cover checkboxes, radios, file pickers or color pickers.
 _Avoid_: Input (too broad)
+
+**Badge**:
+A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a separate color component.
+_Avoid_: Pill, chip, tag
+
+**Card**:
+A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has no header, footer, or click behavior of its own.
+_Avoid_: Panel, box
+
+**Tabs**:
+A **Primitive** for switching between views that share one content area. It shows a row of tabs and only the panel matching the selected tab, and works from the keyboard (arrow keys, Home, End). The caller holds which tab is selected.
+_Avoid_: Tab bar, segmented control, tab strip
