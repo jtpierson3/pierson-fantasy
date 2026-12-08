@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { EpisodeWithDetails } from './types'
-import { getContestantTribe } from '@/app/lib/survivorHelpers'
+import { getContestantTribe } from '@/lib/survivorHelpers'
 
 type Props = {
   episode: EpisodeWithDetails

@@ -8,7 +8,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import FormattedText from '@/app/components/FormattedText'
 import type { EpisodeWithDetails } from './types'
-import { getContestantTribe } from '@/app/lib/survivorHelpers'
+import { getContestantTribe } from '@/lib/survivorHelpers'
 
 type Props = {
     episode: EpisodeWithDetails

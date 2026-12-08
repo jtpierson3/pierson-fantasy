@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Prisma } from '@prisma/client'
-import { getContestantTribe } from '@/app/lib/survivorHelpers'
+import { getContestantTribe } from '@/lib/survivorHelpers'
 
 type ContestantWithDetails = Prisma.ContestantGetPayload<{
   include: {

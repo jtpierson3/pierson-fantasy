@@ -1,6 +1,6 @@
 'use client'
 
-import { getContestantTribe } from '@/app/lib/survivorHelpers'
+import { getContestantTribe } from '@/lib/survivorHelpers'
 import type { EpisodeWithDetails } from './types'
 import Link from 'next/link'
 
