@@ -85,9 +85,10 @@ describe('Tabs', () => {
         expect(panel).toHaveAttribute('aria-labelledby', tab.id)
     })
 
-    it('gives inactive tabs an aria-controls too', () => {
+    it('only points the selected tab at a panel', () => {
         render(<StatefulTabs />)
-        expect(screen.getByRole('tab', { name: 'Stats' })).toHaveAttribute('aria-controls')
+        expect(screen.getByRole('tab', { name: 'Stats' })).not.toHaveAttribute('aria-controls')
+        expect(screen.getByRole('tab', { name: 'Waivers' })).not.toHaveAttribute('aria-controls')
     })
 
     it('puts only the active tab in the tab order', () => {

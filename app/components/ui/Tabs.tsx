@@ -104,7 +104,7 @@ export function Tab({ value, className, onClick, ...props }: TabProps) {
             role="tab"
             id={getTabId(baseId, value)}
             aria-selected={isSelected}
-            aria-controls={getPanelId(baseId, value)}
+            aria-controls={isSelected ? getPanelId(baseId, value) : undefined}
             tabIndex={isSelected ? 0 : -1}
             className={classNames(styles.tab, className)}
             onClick={event => {
