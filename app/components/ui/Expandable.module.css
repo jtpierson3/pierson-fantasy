@@ -1,0 +1,31 @@
+@reference '/../../globals.css';
+
+.root {
+    @apply overflow-hidden rounded-xl border border-line bg-surface-raised;
+}
+
+.trigger {
+    @apply flex w-full items-center justify-between px-4 py-3 text-left transition-colors
+        hover:bg-surface-sunken
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring;
+
+    &[aria-expanded='true'] .chevron {
+        @apply rotate-180;
+    }
+}
+
+.header {
+    @apply flex items-center gap-2 text-sm font-medium text-content;
+}
+
+.trailing {
+    @apply flex items-center gap-2 text-xs text-content-muted;
+}
+
+.chevron {
+    @apply transition-transform;
+}
+
+.panel {
+    @apply border-t border-line bg-surface-sunken p-3;
+}
