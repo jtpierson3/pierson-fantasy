@@ -1,0 +1,53 @@
+@reference '../../globals.css';
+
+/* Page layout */
+.pageTitle {
+    @apply mb-6 text-xl font-medium text-content;
+}
+
+.columns {
+    @apply grid grid-cols-1 gap-6 lg:grid-cols-2;
+}
+
+.sectionTitle {
+    @apply mb-3 text-sm font-medium text-content;
+}
+
+.list {
+    @apply flex flex-col gap-2;
+}
+
+.emptyMessage {
+    @apply py-2 text-center text-xs text-content-muted;
+}
+
+/* Player Row */
+.rowHeader {
+    @apply mb-2 flex items-center gap-3;
+}
+
+.playerImage {
+    @apply relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-surface-sunken;
+}
+
+.playerName {
+    @apply truncate text-sm font-medium text-content;
+}
+
+.rowDetails {
+    @apply flex items-center justify-between pl-12 text-xs text-content-muted;
+}
+
+/* Team section */
+.teamLogo {
+    @apply relative h-6 w-6 shrink-0;
+}
+
+/* Status badges */
+.injured {
+    @apply bg-injured text-injured-content;
+}
+
+.suspended {
+    @apply bg-suspended text-suspended-content;
+}

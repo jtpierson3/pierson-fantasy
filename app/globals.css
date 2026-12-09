@@ -14,6 +14,10 @@
   --danger-hover: #991b1b;
   --danger-content: #ffffff;
   --ring: #16a34a;
+  --injured: #fef3c7;
+  --injured-content: #b45309;
+  --suspended: #fee2e2;
+  --suspended-content: #b91c1c;
 
   /* Kept so existing code doesn't break */
   --background: var(--surface);
@@ -34,6 +38,10 @@
   --danger-hover: #b91c1c;
   --danger-content: #ffffff;
   --ring: #4ade80;
+  --injured: #451a03;
+  --injured-content: #fcd34d;
+  --suspended: #450a0a;
+  --suspended-content: #fca5a5;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,6 +59,10 @@
     --danger-hover: #b91c1c;
     --danger-content: #ffffff;
     --ring: #4ade80;
+    --injured: #451a03;
+    --injured-content: #fcd34d;
+    --suspended: #450a0a;
+    --suspended-content: #fca5a5;
   }
 }
 
@@ -68,6 +80,10 @@
   --color-danger-hover: var(--danger-hover);
   --color-danger-content: var(--danger-content);
   --color-ring: var(--ring);
+  --color-injured: var(--injured);
+  --color-injured-content: var(--injured-content);
+  --color-suspended: var(--suspended);
+  --color-suspended-content: var(--suspended-content);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

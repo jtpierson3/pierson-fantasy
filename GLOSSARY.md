@@ -17,8 +17,12 @@ A component that knows about the fantasy domain and lives next to the route that
 _Avoid_: Smart component, page component
 
 **Container**:
-The part of a feature that owns state and API calls and hands data to presentational **Feature components**.
+The part of a feature that loads its data or owns its state and API calls, and hands the result to **Presentational components**. It is a server component when it only loads data, and a client component when the page has interactive state.
 _Avoid_: Controller, wrapper
+
+**Presentational component**:
+A **Feature component** that only turns the data it is given into markup. It does no data loading and makes no API calls.
+_Avoid_: Dumb component, view model
 
 **Tile**:
 A self-contained summary card on the football dashboard, in `app/components/tiles/`.
@@ -59,3 +63,15 @@ _Avoid_: Tab bar, segmented control, tab strip
 **Color fill**:
 A **Primitive** that paints an element with a color that comes from the database (a tribe or challenge-team color) and picks readable text for it.
 _Avoid_: Swatch, color chip, tinted box
+
+**Expandable**:
+A **Primitive** that shows a header button and a panel that opens and closes when the header is pressed. It keeps track of whether it is open itself, and several can be open at once.
+_Avoid_: Accordion, disclosure, collapsible
+
+**Skeleton**:
+A **Primitive** that shows a pulsing placeholder block while content is loading.
+_Avoid_: Loader, spinner, placeholder
+
+**LocalDate**:
+A **Primitive** that shows a date in the viewer's own locale and timezone.
+_Avoid_: Date formatter, formatted date
