@@ -1,0 +1,9 @@
+@reference '../../globals.css';
+
+.injured {
+    @apply bg-injured text-injured-content;
+}
+
+.suspended {
+    @apply bg-suspended text-suspended-content;
+}

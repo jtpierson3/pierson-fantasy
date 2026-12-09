@@ -2,16 +2,18 @@ import { Suspense } from 'react'
 import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
+import { Skeleton } from '@/app/components/ui/Skeleton'
 import SidelinedView from './SidelinedView'
 import { COMPETITIONS } from '@/lib/sportmonksConstants'
 
 function SidelinedSkeleton() {
   return (
-    <div className="p-6">
-      <div className="h-6 w-32 bg-gray-100 rounded animate-pulse mb-6" />
-      <div className="grid grid-cols-2 gap-6">
-        <div className="h-96 bg-gray-100 rounded-xl animate-pulse" />
-        <div className="h-96 bg-gray-100 rounded-xl animate-pulse" />
+    <div className="p-6" role="status">
+      <span className="sr-only">Loading sidelined players</span>
+      <Skeleton className="mb-6 h-6 w-32" />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-xl" />
       </div>
     </div>
   )

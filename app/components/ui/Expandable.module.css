@@ -1,4 +1,4 @@
-@reference '/../../globals.css';
+@reference '../../globals.css';
 
 .root {
     @apply overflow-hidden rounded-xl border border-line bg-surface-raised;
