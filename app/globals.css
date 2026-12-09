@@ -30,7 +30,7 @@
   --position-goalkeeper-content: #a16207;
   --position-defender: #dbeafe;
   --position-defender-content: #1d4ed8;
-  --position-midfield: #dcfce7;
+  --position-midfielder: #dcfce7;
   --position-midfielder-content: #15803d;
   --position-forward: #fee2e2;
   --position-forward-content: #b91c1c;
@@ -63,14 +63,14 @@
   --info: #172554;
   --info-content: #93c5fd;
   --danger-soft: #450a0a;
-  --danger-soft-content: #fac5a5;
+  --danger-soft-content: #fca5a5;
   --pitch-top: #1f5a2a;
   --pitch-bottom: #143d1c;
   --position-goalkeeper: #422006;
   --position-goalkeeper-content: #fde047;
   --position-defender: #172554;
   --position-defender-content: #93c5fd;
-  --position-midfield: #052e16;
+  --position-midfielder: #052e16;
   --position-midfielder-content: #86efac;
   --position-forward: #450a0a;
   --position-forward-content: #fca5a5;
@@ -100,14 +100,14 @@
     --info: #172554;
     --info-content: #93c5fd;
     --danger-soft: #450a0a;
-    --danger-soft-content: #fac5a5;
+    --danger-soft-content: #fca5a5;
     --pitch-top: #1f5a2a;
     --pitch-bottom: #143d1c;
     --position-goalkeeper: #422006;
     --position-goalkeeper-content: #fde047;
     --position-defender: #172554;
     --position-defender-content: #93c5fd;
-    --position-midfield: #052e16;
+    --position-midfielder: #052e16;
     --position-midfielder-content: #86efac;
     --position-forward: #450a0a;
     --position-forward-content: #fca5a5;
@@ -141,11 +141,11 @@
   --color-pitch-top: var(--pitch-top);
   --color-pitch-bottom: var(--pitch-bottom);
   --color-position-goalkeeper: var(--position-goalkeeper);
-  --color-position-goalkeeper-content: var(--positiion-goalkeeper-content);
+  --color-position-goalkeeper-content: var(--position-goalkeeper-content);
   --color-position-defender: var(--position-defender);
   --color-position-defender-content: var(--position-defender-content);
-  --color-position-midfield: var(--position-midfield);
-  --color-position-midfielder-content: var(--position-midfield-content);
+  --color-position-midfielder: var(--position-midfielder);
+  --color-position-midfielder-content: var(--position-midfielder-content);
   --color-position-forward: var(--position-forward);
   --color-position-forward-content: var(--position-forward-content);
 
