@@ -110,7 +110,7 @@ Reference page: `app/dashboard/sidelined/`. Copy its shape.
 - **Done when:** no raw palette colors, no inline `style` outside color components, no hand-rolled
   modals, correct in light and dark, repeated class strings gone, about 300 lines or fewer per file.
 - **Page folder shape:**
-  - `page.tsx`: thin. A `Suspense` boundary and a `Skeleton` fallback, nothing else.
+    - `page.tsx`: thin. A `Suspense` boundary and a small local skeleton built from `Skeleton`; no data code.
   - `<Feature>Container.tsx`: loads data (async server component) or owns state and API calls
     (`'use client'`), then hands plain props to the view.
   - `<Feature>View.tsx` and smaller PascalCase pieces: presentational. No Prisma, no `auth()`, no fetching.

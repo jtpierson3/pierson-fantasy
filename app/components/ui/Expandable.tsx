@@ -30,7 +30,7 @@ export function Expandable({
                 type="button"
                 id={triggerId}
                 aria-expanded={isOpen}
-                aria-controls={isOpen ? panelId: undefined}
+                aria-controls={isOpen ? panelId : undefined}
                 className={styles.trigger}
                 onClick={() => setIsOpen(previous => !previous)}
             >

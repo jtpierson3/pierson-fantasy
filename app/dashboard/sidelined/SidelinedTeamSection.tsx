@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Expandable } from '@/app/components/ui/Expandable'
 import type { SidelinedTeamGroup } from '@/lib/sidelinedView'
-import SidelinedPlayerRow from './SidelinePlayerRow'
+import SidelinedPlayerRow from './SidelinedPlayerRow'
 import styles from './Sidelined.module.css'
 
 export default function SidelinedTeamSection({ group }: { group: SidelinedTeamGroup }) {
