@@ -95,7 +95,7 @@ other. Any future slot-matching logic should follow this same pattern from the s
   `lib/waiverWindowCalculation.test.ts`, `lib/transferBidResolution.test.ts`,
   `lib/transferCascade.test.ts`
 - Testing scope is split across two Vitest projects (`vitest.config.ts`):
-  - `lib` (node): pure business logic in `lib/*.test.ts`.
+  - `lib` (node): pure business logic in `lib/*.test.ts`, and UI-only helpers in `app/**/*.helpers.test.ts`.
   - `ui` (jsdom + Testing Library): shared UI primitives and hooks get real tests in `*.test.tsx`.
     Feature pages get a smoke render at most.
 - API routes are NOT unit tested (deliberate scope decision for this project's size) - verification
@@ -103,6 +103,33 @@ other. Any future slot-matching logic should follow this same pattern from the s
 - When in doubt about a non-trivial algorithm's correctness, write the test FIRST with a concrete
   example, especially for anything involving "maximize X across a set of choices" — this project
   has caught real bugs in greedy-first-guess algorithms this way
+
+## Migrating a page to primitives and tokens
+Spec: `docs/specs/ui-styling-overhaul.md`; decisions in ADRs 0001-0003; vocabulary in `GLOSSARY.md`.
+Reference page: `app/dashboard/sidelined/`. Copy its shape.
+- **Done when:** no raw palette colors, no inline `style` outside color components, no hand-rolled
+  modals, correct in light and dark, repeated class strings gone, about 300 lines or fewer per file.
+- **Page folder shape:**
+  - `page.tsx`: thin. A `Suspense` boundary and a `Skeleton` fallback, nothing else.
+  - `<Feature>Container.tsx`: loads data (async server component) or owns state and API calls
+    (`'use client'`), then hands plain props to the view.
+  - `<Feature>View.tsx` and smaller PascalCase pieces: presentational. No Prisma, no `auth()`, no fetching.
+- **Logic placement:** mapping or grouping of data goes in `lib/<feature>View.ts` with a test. UI-only
+  decisions (a label, a variant, a sort) go in `<Component>.helpers.ts` with a
+  `<Component>.helpers.test.ts`. Keep helpers free of CSS imports so they run in node.
+- **Styling:** use tokens and primitives. A class string of four or more utilities, or one used in more
+  than one place, goes in a single `<Feature>.module.css` for the folder; short one-offs stay inline.
+  A module class beats Tailwind utilities, so don't rely on `classNames()` to override one.
+- **Before adding a class to a CSS module:** search the other `*.module.css` files and
+  `app/globals.css` for the same declarations. If the styles already exist, or a second feature
+  would use them, promote them to a shared place (a primitive in `app/components/ui/`, or
+  `globals.css`) instead of copying them.
+- **Missing primitive:** create it in `app/components/ui/` with a test, a CSS module if needed, and a
+  `GLOSSARY.md` entry. Dates use `LocalDate`, loading states use `Skeleton`, open/close sections use `Expandable`.
+- **Commit order:** primitives and tokens first; then styling with no structural change; then the
+  container/view split with tests; class-string consolidation as its own commit. PR says "Closes #N".
+- **Verify:** `npm run lint` shows no palette or inline-style warnings on the files you touched,
+  `npm run test` and `npm run build` pass, then check both themes by eye on `npm run dev`.
 
 ## Timezone handling
 Always compute date-grouping/comparison logic using UTC-explicit methods (`getUTCFullYear()`,
