@@ -1,6 +1,6 @@
 # Pierson Fantasy
 
-A family fantasy sports app (Premier League football and a Survivor league). This glossary currently covers UI structure terms only; fantasy-domain terms (gameweek, waiver, transfer fund, ...) are still to be added.
+A family fantasy sports app (Premier League football and a Survivor league). This glossary covers UI structure terms and, so far, the lineup terms of the fantasy game; the other fantasy-domain terms (waiver, transfer fund, ...) are still to be added.
 
 ## UI language
 
@@ -97,3 +97,25 @@ _Avoid_: Waiver period, processing window
 **Waiver run**:
 One completed processing of every league's pending transfer bids and waiver claims for a **Waiver window**, started either automatically or by a league admin. A window has at most one waiver run, and it counts as run even when nothing was pending.
 _Avoid_: Waiver processing job, waiver sweep
+
+## Fantasy language
+
+**Lineup**:
+The players a team fields for one gameweek, arranged by the chosen formation into starters and substitutes.
+_Avoid_: Squad, team sheet, XI
+
+**Roster slot**:
+The place a player holds on a team's roster: starter, substitute, reserve or injured reserve. Substitutes and reserves are numbered in order.
+_Avoid_: Spot, role, bench position
+
+**Target gameweek**:
+The upcoming gameweek that Set Lineup edits, chosen from the league's gameweeks by the current time.
+_Avoid_: Next gameweek, active gameweek
+
+**Lineup lock**:
+The moment a gameweek's lineup can no longer be changed: the first kickoff of that gameweek.
+_Avoid_: Deadline, cutoff
+
+**Transfer lock**:
+The moment waiver claims and transfer bids for a gameweek close, which opens the **Waiver window**. It comes before the **Lineup lock**.
+_Avoid_: Waiver deadline, bid deadline
