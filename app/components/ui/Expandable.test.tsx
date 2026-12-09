@@ -29,7 +29,7 @@ describe('Expandable', () => {
     })
 
     it('can start with defaultOpen', () => {
-        render(<Expandable header="Arsenal">Injured players</Expandable>)
+        render(<Expandable header="Arsenal" defaultOpen>Injured players</Expandable>)
         expect(screen.getByText('Injured players')).toBeInTheDocument()
         expect(screen.getByRole('button', { name: /Arsenal/ })).toHaveAttribute('aria-expanded', 'true')
     })

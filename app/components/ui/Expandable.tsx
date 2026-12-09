@@ -2,7 +2,7 @@
 
 import { useId, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { classNames } from '@/lib/classNames'
-import styles from '@/Expandable.module.css'
+import styles from './Expandable.module.css'
 
 type ExpandableProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     header: ReactNode
