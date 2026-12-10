@@ -1,0 +1,5 @@
+@reference '../../globals.css';
+
+.linkButton {
+    @apply text-sm font-medium text-accent underline hover:text-accent-hover;
+}
