@@ -42,6 +42,7 @@ describe('position labels', () => {
     it('gives each broad position its own color and a neutral fallback', () => {
         const colors = [POSITION_ID.GK, POSITION_ID.DEF, POSITION_ID.MID, POSITION_ID.ATT].map(getPositionColor)
         expect(new Set(colors).size).toBe(4)
-        expect(getPositionColor(999)).toBe('bg-gray-100 text-gray-500')
+        expect(getPositionColor(999)).toBe('bg-surface-sunken text-content-muted')
+        expect(getPositionColor(POSITION_ID.GK)).toBe('bg-position-goalkeeper text-position-goalkeeper-content')
     })
 })

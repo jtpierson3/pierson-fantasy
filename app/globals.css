@@ -34,6 +34,8 @@
   --position-midfielder-content: #15803d;
   --position-forward: #fee2e2;
   --position-forward-content: #b91c1c;
+  --side-home: #fb923c;
+  --side-away: #60a5fa;
 
   /* Kept so existing code doesn't break */
   --background: var(--surface);
@@ -74,6 +76,8 @@
   --position-midfielder-content: #86efac;
   --position-forward: #450a0a;
   --position-forward-content: #fca5a5;
+  --side-home: #fb923c;
+  --side-away: #60a5fa;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -111,6 +115,8 @@
     --position-midfielder-content: #86efac;
     --position-forward: #450a0a;
     --position-forward-content: #fca5a5;
+    --side-home: #fb923c;
+    --side-away: #60a5fa;
   }
 }
 
@@ -148,6 +154,8 @@
   --color-position-midfielder-content: var(--position-midfielder-content);
   --color-position-forward: var(--position-forward);
   --color-position-forward-content: var(--position-forward-content);
+  --color-side-home: var(--side-home);
+  --color-side-away: var(--side-away);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -163,4 +171,8 @@ body {
 
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+@utility pitch-surface {
+  background: linear-gradient(180deg, var(--pitch-top), var(--pitch-bottom));
 }
