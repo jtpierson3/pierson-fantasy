@@ -3,7 +3,7 @@
 import type { PlayerWithDetails } from './types'
 import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows } from '@/lib/lineupAssignment'
-import PlayerCard from '@/app/components/playerCard'
+import PlayerCard from '@/app/components/player-card/PlayerCard'
 
 type TeamForLineup = {
   formation: string

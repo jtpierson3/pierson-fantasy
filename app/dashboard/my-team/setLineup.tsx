@@ -23,7 +23,7 @@ import {
 } from '@/lib/formations'
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from './types'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
-import PlayerCard from '@/app/components/playerCard'
+import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/PlayerListRow'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import { useAction } from '@/app/hooks/useAction'

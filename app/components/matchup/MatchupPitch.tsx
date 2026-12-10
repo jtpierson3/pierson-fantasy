@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows, type SlotAssignable } from '@/lib/lineupAssignment'
-import PlayerCard from '@/app/components/playerCard'
+import PlayerCard from '@/app/components/player-card/PlayerCard'
 import type { DisplayPlayer } from '@/lib/playerTypes'
 import PlayerScoringModal from '@/app/components/PlayerScoringModal'
 import { checkPositionAnomaly } from '@/lib/positionAnomaly'

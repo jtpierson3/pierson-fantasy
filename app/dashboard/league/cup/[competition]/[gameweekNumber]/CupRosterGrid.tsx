@@ -1,6 +1,6 @@
 'use client'
 
-import PlayerCard from '@/app/components/playerCard'
+import PlayerCard from '@/app/components/player-card/PlayerCard'
 import type { DisplayPlayer } from '@/lib/playerTypes'
 
 export type CupRosterPlayer = {
