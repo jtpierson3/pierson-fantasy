@@ -3,11 +3,11 @@
 import { useState, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { FantasyTeamWithPlayers, TargetGameweek } from './types'
-import LatestLineup from './latestLineup'
-import TeamStats from './teamStats'
-import SetLineup from './setLineup'
-import WaiversTab from './waiversTab'
-import { ClaimStatus, BidStatus } from './waiversTab'
+import LatestLineup from './latest-lineup/LatestLineup'
+import TeamStats from './team-stats/TeamStats'
+import SetLineup from './set-lineup/SetLineup'
+import WaiversTab from './waivers/WaiversTab'
+import { ClaimStatus, BidStatus } from './waivers/WaiversTab'
 import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
 
 const TABS = [

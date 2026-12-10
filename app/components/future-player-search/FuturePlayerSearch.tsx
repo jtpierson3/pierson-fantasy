@@ -3,9 +3,9 @@
 import { useState, useCallback } from 'react'
 import Image from 'next/image'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
-import { Card } from '../ui/Card'
-import { Button } from '../ui/Button'
-import { TextInput } from '../ui/TextInput'
+import { Card } from '@/app/components/ui/Card'
+import { Button } from '@/app/components/ui/Button'
+import { TextInput } from '@/app/components/ui/TextInput'
 import styles from './FuturePlayerSearch.module.css'
 
 type SearchResult = {
@@ -95,7 +95,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
 
             <div className="flex gap-2 mb-3">
                 <TextInput
-                    type="text"
+                    aria-label="Search reserved players"
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && handleSearch()}

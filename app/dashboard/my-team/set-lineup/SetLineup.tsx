@@ -21,7 +21,7 @@ import {
     type FormationSlot,
     getFormationSlots,
 } from '@/lib/formations'
-import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from './types'
+import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '../types'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
