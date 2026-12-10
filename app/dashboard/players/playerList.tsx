@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { getTeamColor, getTintBackground } from '@/lib/colors'
 import { useRouter } from 'next/navigation'
 import ClaimModal from '@/app/components/ClaimModal'
-import FuturePlayerSearch from "@/app/components/FuturePlayerSearch"
+import FuturePlayerSearch from "@/app/components/future-player-search/FuturePlayerSearch"
 import { isPremierLeagueEligible } from "@/lib/playerEligibility"
 import { normalizeForSearch } from '@/lib/textNormalization'
 import type { PlayerListItem, PlayerListTeam } from '@/lib/playerTypes'
