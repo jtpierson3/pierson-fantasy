@@ -180,3 +180,7 @@ body:has(dialog[open]) {
 @utility pitch-surface {
   background: linear-gradient(180deg, var(--pitch-top), var(--pitch-bottom));
 }
+
+@utility section-label {
+  @apply text-xs font-medium uppercase tracking-wide text-content-muted;
+}

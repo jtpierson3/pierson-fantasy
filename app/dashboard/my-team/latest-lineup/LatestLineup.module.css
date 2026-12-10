@@ -1,5 +1,0 @@
-@reference '../../../globals.css';
-
-.sectionLabel {
-    @apply px-1 text-xs font-medium uppercase tracking-wide text-content-muted;
-}

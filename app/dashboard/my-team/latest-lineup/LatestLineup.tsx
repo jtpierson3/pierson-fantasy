@@ -3,10 +3,8 @@
 import type { PlayerWithDetails } from '../types'
 import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows } from '@/lib/lineupAssignment'
-import { classNames } from '@/lib/classNames'
 import { Card } from '@/app/components/ui/Card'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
-import styles from './LatestLineup.module.css'
 
 type TeamForLineup = {
   formation: string
@@ -76,7 +74,7 @@ export default function LatestLineup({ team }: Props) {
 
         {/* Subs */}
         <div className="w-1/4 flex flex-col gap-2">
-          <p className={classNames(styles.sectionLabel, 'mb-1')}>Subs ({subs.length})</p>
+          <p className="section-label px-1 mb-1">Subs ({subs.length})</p>
           {subs
             .sort((a, b) => a.slotOrder - b.slotOrder)
             .map(fp => (
@@ -89,7 +87,7 @@ export default function LatestLineup({ team }: Props) {
 
       {/* Reserves */}
       <div>
-        <p className={classNames(styles.sectionLabel, 'mb-2')}>Reserves ({reserves.length})</p>
+        <p className="section-label px-1 mb-2">Reserves ({reserves.length})</p>
         <div className="grid grid-cols-7 gap-2">
           {reserves
             .sort((a,b) => a.slotOrder - b.slotOrder)
