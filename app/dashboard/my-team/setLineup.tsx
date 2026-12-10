@@ -24,7 +24,7 @@ import {
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from './types'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
-import PlayerListRow from '@/app/components/PlayerListRow'
+import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
