@@ -3,6 +3,7 @@ import { getPositionShort, getPositionColor } from '@/lib/positions'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import type { DisplayPlayer, DisplayTeam } from '@/lib/playerTypes'
 import { Button } from '@/app/components/ui/Button'
+import { getStatusBadgeClass } from './PlayerListRow.helpers'
 
 type SidelinedInfo = {
     category: string
@@ -38,9 +39,7 @@ export default function PlayerListRow({
 
     return (
         <div className={`flex items-center gap-3 px-4 py-3 border-b border-line last:border-0 transition-colors ${
-            isIR ? 'bg-danger-soft hover:bg-danger-soft/70'
-            : !eligible ? 'bg-danger-soft hover:bg-danger-soft/70'
-            : 'hover:bg-surface-raised' 
+            isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-raised' 
         }`}>
             {/* Jersey Number */}
             <div className="w-6 text-xs text-content-muted text-center flex-shrink-0">
@@ -64,7 +63,7 @@ export default function PlayerListRow({
                         {sidelinedInfo.category === 'suspended' ? (
                             <div className="w-2 h-2.5 bg-danger rounded-sm" />
                         ) : (
-                            <span className="text-danger font-black leading-none" style={{ fontSize: '20px' }}>+</span>
+                            <span className="text-danger font-black leading-none text-[20px]">+</span>
                         )}
                     </div>
                 )}
@@ -73,7 +72,7 @@ export default function PlayerListRow({
             {/* Name and Team */}
 
             <div className="flex-1 min-w-0">
-                <p className={`text-sm font-medium truncate ${isIR ? ' text-danger-soft-content' : 'text-content'}`}>
+                <p className={`text-sm font-medium truncate ${isIR ? 'text-danger-soft-content' : 'text-content'}`}>
                     {player.display_name}
                 </p>
 
@@ -96,9 +95,7 @@ export default function PlayerListRow({
                             </>
                         )}
                         <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium border ${
-                            isIR ? 'bg-danger-soft text-danger-soft-content border-danger-soft-content/30' 
-                            : !eligible ? 'bg-warning text-warning-content border-warning-content/30'
-                            : getPositionColor(player.position_id)
+                            getStatusBadgeClass(isIR, eligible, getPositionColor(player.position_id))
                         }`}>
                             {isIR ? 'IR' : !eligible ? 'NA' :  getPositionShort(player.position_id)}
                         </span>
@@ -123,16 +120,12 @@ export default function PlayerListRow({
             </div>
 
             {/* POSITION BADGE */}
-            {!isCompact ? (
+            {!isCompact && (
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium border flex-shrink-0 ${
-                    isIR ? 'bg-danger-soft text-danger-soft-content border-danger-soft-content/30' 
-                    : !eligible ? 'bg-warning text-warning-content border-warning-content/30'
-                    : getPositionColor(player.position_id)
+                    getStatusBadgeClass(isIR, eligible, getPositionColor(player.position_id))
                 }`}>
                     { isIR? 'IR' : !eligible ? 'NA' : getPositionShort(player.position_id)}
                 </span>
-            ) : (
-                <></>
             )}
             
             {/* Points */}
