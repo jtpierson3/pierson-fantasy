@@ -5,6 +5,7 @@ import { COMPETITION_TO_FIXTURE_KEY } from './gameweekSelection'
 
 export type FixtureWindowInfo = {
     closesAt: Date
+    gameweekStart: Date
 } | null
 
 export async function getCurrentWaiverWindow(): Promise<FixtureWindowInfo> {
@@ -24,7 +25,8 @@ export async function getCurrentWaiverWindow(): Promise<FixtureWindowInfo> {
     const closesAt = calculateWaiverCloseTime(upcomingGameweek.startDate)
 
     return {
-        closesAt
+        closesAt,
+        gameweekStart: upcomingGameweek.startDate,
     }
 }
 
@@ -52,12 +54,6 @@ export async function getWaiverWindowStatus(fantasyLeagueId: string): Promise<Wa
         return { state: 'closed', closesAt: calculateWaiverCloseTime(gameweek.startDate) }
     }
     return { state: 'open', gameweek }
-}
-
-export async function isWaiverWindowClosed(): Promise<boolean> {
-    const window = await getCurrentWaiverWindow()
-    if (!window) return false
-    return new Date() >= window.closesAt
 }
 
 export async function getCurrentGameweekByCompetition(fantasyLeagueId: string, competition: FantasyCompetition) {
