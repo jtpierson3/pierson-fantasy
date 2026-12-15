@@ -84,7 +84,7 @@ export default function TeamStats({ team }: Props) {
             <Expandable
                 className="mb-4"
                 header={
-                    <span className="text-xs font-medium uppercase tracking-wide text-content-muted">
+                    <span className="section-label">
                         Advanced Filtering
                     </span>
                 }
