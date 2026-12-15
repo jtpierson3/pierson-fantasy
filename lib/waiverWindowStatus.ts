@@ -17,6 +17,19 @@ export type WaiverRunStatus =
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000
 
+export function getSkipMessage(status: WaiverRunStatus): string {
+    switch (status.state) {
+        case 'no-window':
+            return 'No upcoming waiver window - nothing to process'
+        case 'waiting':
+            return 'Waiver window is not open yet - nothing to process'
+        case 'done':
+            return 'Waiver window was already run - nothing to process'
+        case 'overdue':
+            return 'Waiver window is runnable'
+    }
+}
+
 /**
  * Where a Waiver window stands right now, and whether a Waiver run may start.
  * Checks a run in this order on purpose: a window that has ended is gone even if
