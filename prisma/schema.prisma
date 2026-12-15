@@ -63,6 +63,7 @@ model User {
   updatedAt        DateTime                      @updatedAt
   survivorLeagues  SurvivorFantasyLeagueMember[]
   leagueTribe      SurvivorFantasyLeagueTribe[]
+  waiverRuns       WaiverRun[]
 }
 
 model FantasyLeague {
@@ -288,6 +289,14 @@ model ScoringRule {
   updatedAt     DateTime @updatedAt
 
   @@unique([statKey, position])
+}
+
+model WaiverRun {
+  id            String   @id @default(cuid())
+  gameweekStart DateTime @unique
+  processedAt   DateTime @default(now())
+  processedById String?
+  processedBy   User?    @relation(fields: [processedById], references: [id], onDelete: SetNull)
 }
 
 // ===========================================

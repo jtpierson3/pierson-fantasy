@@ -75,3 +75,13 @@ _Avoid_: Loader, spinner, placeholder
 **LocalDate**:
 A **Primitive** that shows a date in the viewer's own locale and timezone.
 _Avoid_: Date formatter, formatted date
+
+## Waivers
+
+**Waiver window**:
+The stretch of time during which pending transfer bids and waiver claims can be processed. It opens when claiming closes (2 hours before the first kickoff of the next gameweek, or 5pm Central the day before when that kickoff is before 9am Central) and ends when that gameweek kicks off. The same window applies to every league.
+_Avoid_: Waiver period, processing window
+
+**Waiver run**:
+One completed processing of every league's pending transfer bids and waiver claims for a **Waiver window**, started either automatically or by a league admin. A window has at most one waiver run, and it counts as run even when nothing was pending.
+_Avoid_: Waiver processing job, waiver sweep
