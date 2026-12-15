@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { requireAutomationSecret } from '@/lib/automationAuth'
 import { getCurrentWaiverWindow } from '@/lib/fixtureTiming'
 import { processAllLeagues, recordWaiverRun } from '@/lib/waiverProcessing'
-import { getWaiverRunStatus, type WaiverRunStatus, getSkipMessage } from '@/lib/waiverWindowStatus'
+import { getWaiverRunStatus, getSkipMessage } from '@/lib/waiverWindowStatus'
 
 export async function POST(req: Request) {
     const authResult = requireAutomationSecret(req)

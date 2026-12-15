@@ -1,5 +1,5 @@
 import{ calculateWaiverCloseTime } from './waiverWindowCalculation'
-import { getWaiverRunStatus, WaiverWindow, type WaiverRunRecord } from './waiverWindowStatus'
+import { getSkipMessage, getWaiverRunStatus, WaiverWindow, type WaiverRunRecord } from './waiverWindowStatus'
 
 // Saturday 2pm kcikoff (19:00Z). The window closes 2 hours earlier, at 17:00Z.
 const kickoff = new Date('2026-10-10T19:00:00Z')
@@ -129,5 +129,15 @@ describe('getWaiverRunStatus', () => {
                 runAllowed: false,
             })
         })
+    })
+})
+
+describe('getSkipMessage', () => {
+    it('says why nothing was processed for each state', () => {
+        expect(getSkipMessage({ state: 'no-window', runAllowed: false })).toMatch(/no upcoming/i)
+        expect(getSkipMessage({ state: 'waiting', opensAt: new Date(), runAllowed: false })).toMatch(/not open yet/i)
+        expect(
+            getSkipMessage({ state: 'done', ranAt: new Date(), ranBy: { kind: 'automation' }, runAllowed: false })
+        ).toMatch(/already run/i)
     })
 })
