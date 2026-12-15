@@ -1,7 +1,12 @@
-import{ calculateWaiverCloseTime } from './waiverWindowCalculation'
-import { getSkipMessage, getWaiverRunStatus, WaiverWindow, type WaiverRunRecord } from './waiverWindowStatus'
+import { calculateWaiverCloseTime } from './waiverWindowCalculation'
+import {
+    getSkipMessage,
+    getWaiverRunStatus,
+    type WaiverWindow,
+    type WaiverRunRecord
+} from './waiverWindowStatus'
 
-// Saturday 2pm kcikoff (19:00Z). The window closes 2 hours earlier, at 17:00Z.
+// Saturday 2pm kickoff (19:00Z). The window closes 2 hours earlier, at 17:00Z.
 const kickoff = new Date('2026-10-10T19:00:00Z')
 const window: WaiverWindow = {
     closesAt: calculateWaiverCloseTime(kickoff),
@@ -11,7 +16,7 @@ const window: WaiverWindow = {
 const at = (iso: string) => new Date(iso)
 
 const automationRun: WaiverRunRecord = {
-    processedAt: at('2026-10-10T17:05:00'),
+    processedAt: at('2026-10-10T17:05:00Z'),
     processedBy: null,
 }
 
@@ -98,7 +103,7 @@ describe('getWaiverRunStatus', () => {
         })
 
         it('has no window after kickoff even if a run was recorded', () => {
-            expect(getWaiverRunStatus(at('2026-10-10T20:00:00Z'), null, null)).toMatchObject({
+            expect(getWaiverRunStatus(at('2026-10-10T20:00:00Z'), window, automationRun)).toMatchObject({
                 state: 'no-window',
             })
         })

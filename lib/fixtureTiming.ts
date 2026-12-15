@@ -2,11 +2,9 @@ import { prisma } from '@/lib/prisma'
 import { calculateWaiverCloseTime, isWaiverWindowOpen } from './waiverWindowCalculation'
 import { FantasyCompetition, FantasyGameweek } from '@prisma/client'
 import { COMPETITION_TO_FIXTURE_KEY } from './gameweekSelection'
+import type { WaiverWindow } from '@/lib/waiverWindowStatus'
 
-export type FixtureWindowInfo = {
-    closesAt: Date
-    gameweekStart: Date
-} | null
+export type FixtureWindowInfo = WaiverWindow | null
 
 export async function getCurrentWaiverWindow(): Promise<FixtureWindowInfo> {
     const now = new Date()

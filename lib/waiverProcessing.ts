@@ -4,14 +4,14 @@ import {
     resolveTransferBids,
     type TransferBidInput,
     type TransferBidTeamInput,
-} from './transferBidResolution'
-import { findCascadeInvalidations, type PendingClaimLike } from './transferCascade'
+} from '@/lib/transferBidResolution'
+import { findCascadeInvalidations, type PendingClaimLike } from '@/lib/transferCascade'
 import {
     resolveWaiverClaims,
     type WaiverClaimInput,
     type WaiverTeamInput,
 } from '@/lib/waiverClaimResolution'
-import { getWaiverPriorityOrder } from './waiverPriorityOrder'
+import { getWaiverPriorityOrder } from '@/lib/waiverPriorityOrder'
 
 type Tx = Prisma.TransactionClient
 
@@ -252,7 +252,7 @@ export async function processAllLeagues() {
             )
             results.push({ leagueId: league.id, ...result })
         } catch (err) {
-            console.error(`[transfer-and-waiver-processing] league ${league.id} faield:`, err)
+            console.error(`[transfer-and-waiver-processing] league ${league.id} failed:`, err)
             results.push({ leagueId: league.id, error: 'Failed to process league' })
         }
     }
