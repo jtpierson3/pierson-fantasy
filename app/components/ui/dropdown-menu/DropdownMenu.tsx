@@ -6,7 +6,6 @@ import {
     useRef,
     useState,
     type FocusEvent,
-    type KeyboardEvent,
     type PointerEvent,
     type ReactNode,
 } from 'react'
@@ -40,11 +39,28 @@ export function DropdownMenu({ label, isActive = false, className, children }: D
 
     useEffect(() => {
         if (!isOpen) return
+
         function closeOnOutsidePress(event: globalThis.PointerEvent) {
             if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false)
         }
+
+        function closeOnEscape(event: KeyboardEvent) {
+            if (event.key !== 'Escape') return
+            setIsOpen(false)
+
+            if (rootRef.current?.contains(document.activeElement)) {
+                isFocusOpenSuppressedRef.current = true
+                headingRef.current?.focus()
+                isFocusOpenSuppressedRef.current = false
+            }
+        }
+
         document.addEventListener('pointerdown', closeOnOutsidePress)
-        return () => document.removeEventListener('pointerdown', closeOnOutsidePress)
+        document.addEventListener('keydown', closeOnEscape)
+        return () => {
+            document.removeEventListener('pointerdown', closeOnOutsidePress)
+            document.removeEventListener('keydown', closeOnEscape)
+        }
     }, [isOpen])
 
     useEffect(() => cancelScheduledClose, [])
@@ -104,7 +120,6 @@ export function DropdownMenu({ label, isActive = false, className, children }: D
             onPointerEnter={handlePointerEnter}
             onPointerLeave={handlePointerLeave}
             onBlur={handleBlur}
-            onKeyDown={handleKeyDown}
         >
             <button
                 ref={headingRef}

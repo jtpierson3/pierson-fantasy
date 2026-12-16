@@ -105,6 +105,30 @@ describe('DropdownMenu', () => {
         expect(heading).toHaveFocus()
     })
 
+    it('closes on Escape even when keyboard focus is not inside the menu', async () => {
+        const user = userEvent.setup()
+        const heading = renderMenu()
+        await user.hover(heading)
+        expect(heading).toHaveAttribute('aria-expanded', 'true')
+
+        await user.keyboard('{Escape}')
+
+        expect(heading).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('leaves focus where it was when Escape closes a menu that did not have focus', async () => {
+        const user = userEvent.setup()
+        const heading = renderMenu()
+        const outsideButton = screen.getByRole('button', { name: 'Outside' })
+        await user.click(outsideButton)
+        await user.hover(heading)
+
+        await user.keyboard('{Escape}')
+
+        expect(heading).toHaveAttribute('aria-expanded', 'false')
+        expect(outsideButton).toHaveFocus()
+    })
+
     it('closes when something outside is clicked', async () => {
         const user = userEvent.setup()
         const heading = renderMenu()
