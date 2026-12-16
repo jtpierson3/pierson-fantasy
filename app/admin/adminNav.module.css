@@ -1,0 +1,22 @@
+@reference '../globals.css';
+
+.bar {
+    @apply border-b border-line bg-surface-raised;
+}
+
+.container {
+    @apply mx-auto max-w-6xl px-6;
+}
+
+.row {
+    @apply flex h-14 items-center justify-between;
+}
+
+.logo {
+    @apply flex h-6 w-6 items-center justify-center rounded bg-accent text-accent-content;
+}
+
+.backLink {
+    @apply text-xs text-content-muted transition-colors hover:text-content
+        focus-visible:outline-2 focus-visible:outline-ring;
+}
