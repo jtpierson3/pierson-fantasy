@@ -28,6 +28,14 @@ _Avoid_: Dumb component, view model
 A self-contained summary card on the football dashboard, in `app/components/tiles/`.
 _Avoid_: Widget, panel
 
+**Admin dashboard**:
+The `/admin` landing page for league admins and site admins. It shows **Admin tiles** grouped into sections such as "All Leagues".
+_Avoid_: Admin home, admin overview
+
+**Admin tile**:
+A status card on the **Admin dashboard** that is gray, red or green to show whether something needs an admin's attention. It is separate from the football dashboard's **Tile**.
+_Avoid_: Widget, status card
+
 **Profile**:
 The signed-in user's own area of the app: a sidebar section and a page where they manage personal preferences such as their **Theme**.
 _Avoid_: Account, settings
