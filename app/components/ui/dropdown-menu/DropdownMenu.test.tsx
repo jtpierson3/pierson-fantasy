@@ -160,7 +160,7 @@ describe('DropdownMenu', () => {
         expect(heading).toHaveAttribute('aria-expanded', 'false')
     })
 
-    it('makrs the heading as active only when told it is', () => {
+    it('marks the heading as active only when told it is', () => {
         const { rerender } = render(<DropdownMenu label="FPL">links</DropdownMenu>)
         const heading = screen.getByRole('button', { name: /FPL/ })
         expect(heading).not.toHaveAttribute('data-active', 'true')

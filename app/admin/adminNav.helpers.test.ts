@@ -44,6 +44,15 @@ describe('getAdminNavMenus', () => {
             'Challenge Library',
         ])
     })
+
+    it('gives every link in a menu its own href', () => {
+        for (const isSiteAdmin of [false, true]) {
+            for (const menu of getAdminNavMenus(isSiteAdmin)) {
+                const hrefs = menu.links.map(link => link.href)
+                expect(new Set(hrefs).size).toBe(hrefs.length)
+            }
+        }
+    })
 })
 
 describe('getActiveLinkHref', () => {

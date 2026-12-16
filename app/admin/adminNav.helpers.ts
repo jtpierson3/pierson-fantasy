@@ -19,7 +19,7 @@ const LEAGUE_ADMIN_FPL_LINKS: AdminNavLink[] = [
 const SITE_ADMIN_FPL_LINKS: AdminNavLink[] = [
     { href: '/admin/sync', label: 'Sync' },
     { href: '/admin/transfers', label: 'Transfers' },
-    { href: '/admin/sidelined', label: 'API Info' },
+    { href: '/admin/api-usage', label: 'API Info' },
 ]
 
 const SURVIVOR_LINKS: AdminNavLink[] = [

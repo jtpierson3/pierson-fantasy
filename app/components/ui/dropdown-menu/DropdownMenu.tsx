@@ -9,7 +9,6 @@ import {
     type PointerEvent,
     type ReactNode,
 } from 'react'
-import { classNames } from '@/lib/classNames'
 import styles from './DropdownMenu.module.css'
 
 export const CLOSE_DELAY_MILLISECONDS = 150
@@ -17,11 +16,10 @@ export const CLOSE_DELAY_MILLISECONDS = 150
 type DropdownMenuProps = {
     label: ReactNode
     isActive?: boolean
-    className?: string
     children: ReactNode
 }
 
-export function DropdownMenu({ label, isActive = false, className, children }: DropdownMenuProps) {
+export function DropdownMenu({ label, isActive = false, children }: DropdownMenuProps) {
     const [isOpen, setIsOpen] = useState(false)
     const rootRef = useRef<HTMLDivElement>(null)
     const headingRef = useRef<HTMLButtonElement>(null)
@@ -103,20 +101,10 @@ export function DropdownMenu({ label, isActive = false, className, children }: D
         setIsOpen(false)
     }
 
-    function handleKeyDown(event: KeyboardEvent) {
-        if (event.key !== 'Escape' || !isOpen) return
-        cancelScheduledClose()
-        setIsOpen(false)
-        // Moving focus back would fire handleHeadingFocus and reopen the menu, so supress it
-        isFocusOpenSuppressedRef.current = true
-        headingRef.current?.focus()
-        isFocusOpenSuppressedRef.current = false
-    }
-
     return (
         <div
             ref={rootRef}
-            className={classNames(styles.root, className)}
+            className={styles.root}
             onPointerEnter={handlePointerEnter}
             onPointerLeave={handlePointerLeave}
             onBlur={handleBlur}
@@ -125,7 +113,7 @@ export function DropdownMenu({ label, isActive = false, className, children }: D
                 ref={headingRef}
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={isOpen ? panelId: undefined}
+                aria-controls={isOpen ? panelId : undefined}
                 data-active={isActive}
                 className={styles.heading}
                 onPointerDown={handleHeadingPointerDown}

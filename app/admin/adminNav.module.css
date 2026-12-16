@@ -1,13 +1,5 @@
 @reference '../globals.css';
 
-.bar {
-    @apply border-b border-line bg-surface-raised;
-}
-
-.container {
-    @apply mx-auto max-w-6xl px-6;
-}
-
 .row {
     @apply flex h-14 items-center justify-between;
 }
