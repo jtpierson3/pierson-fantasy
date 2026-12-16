@@ -68,6 +68,10 @@ _Avoid_: Swatch, color chip, tinted box
 A **Primitive** that shows a header button and a panel that opens and closes when the header is pressed. It keeps track of whether it is open itself, and several can be open at once.
 _Avoid_: Accordion, disclosure, collapsible
 
+**Dropdown menu**:
+A **Primitive** that shows a heading and a list of links beneath it. The list opens when the heading is hovered, focused or clicked, and closes on Escape. It knows nothing about which links to show or which one is current; the caller decides.
+_Avoid_: Hover menu, flyout, popover
+
 **Skeleton**:
 A **Primitive** that shows a pulsing placeholder block while content is loading.
 _Avoid_: Loader, spinner, placeholder
