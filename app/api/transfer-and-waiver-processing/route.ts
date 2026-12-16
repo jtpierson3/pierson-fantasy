@@ -1,33 +1,24 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
 import { requireAutomationSecret } from '@/lib/automationAuth'
-import { getCurrentWaiverWindow } from '@/lib/fixtureTiming'
-import { processAllLeagues, recordWaiverRun } from '@/lib/waiverProcessing'
-import { getWaiverRunStatus, getSkipMessage } from '@/lib/waiverWindowStatus'
+import {
+    getCurrentWaiverRunStatus,
+    processAllLeagues,
+    recordWaiverRun,
+} from '@/lib/waiverProcessing'
+import { getSkipMessage } from '@/lib/waiverWindowStatus'
 
 export async function POST(req: Request) {
     const authResult = requireAutomationSecret(req)
     if (!authResult.ok) return NextResponse.json({ error: authResult.error }, { status: authResult.status })
 
     try {
-        const window = await getCurrentWaiverWindow()
-        const run = window
-            ? await prisma.waiverRun.findUnique({
-                where: { gameweekStart: window.gameweekStart },
-                select: {
-                    processedAt: true,
-                    processedBy: { select: { id: true, username: true } },
-                },
-            })
-            : null
-
-        const status = getWaiverRunStatus(new Date(), window, run)
-        if (!status.runAllowed || !window) {
+        const { waiverWindow, status } = await getCurrentWaiverRunStatus()
+        if (!status.runAllowed || !waiverWindow) {
             return NextResponse.json({ message: getSkipMessage(status) })
         }
 
         const { results, allSucceeded } = await processAllLeagues()
-        if (allSucceeded) await recordWaiverRun(window.gameweekStart, null)
+        if (allSucceeded) await recordWaiverRun(waiverWindow.gameweekStart, null)
 
         return NextResponse.json(
             { success: allSucceeded, results },
