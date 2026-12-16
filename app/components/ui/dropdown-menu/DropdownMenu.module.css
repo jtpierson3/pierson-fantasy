@@ -1,0 +1,37 @@
+@reference '../../../globals.css';
+
+.root {
+    @apply relative;
+}
+
+.heading {
+    @apply flex items-center gap-1 rounded-md px-3 py-1.5 text-sm text-content-muted transition-colors
+        hover:bg-surface-sunken hover:text-content
+        focus-visible:outline-2 focus-visible:outline-ring;
+
+    &[data-active='true'] {
+        @apply bg-surface-sunken text-content;
+    }
+
+    &[aria-expanded='true'] .chevron {
+        @apply rotate-180;
+    }
+}
+
+.chevron {
+    @apply text-xs transition-transform;
+}
+
+.panel {
+    @apply absolute left-0 top-full z-20 min-w-44 rounded-lg border border-line bg-surface-raised p-1 shadow-lg;
+
+    & a {
+        @apply block rounded-md px-3 py-2 text-sm text-content-muted transition-colors
+            hover:bg-surface-sunken hover:text-content
+            focus-visible:outline-2 focus-visible:outline-ring;
+    }
+
+    & a[aria-current='page'] {
+        @apply bg-surface-sunken text-content;
+    }
+}
