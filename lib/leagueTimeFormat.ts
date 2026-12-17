@@ -1,4 +1,4 @@
-import { WAIVER_TIMEZONE } from './waiverWindowCalculation'
+import { WAIVER_TIMEZONE } from '@/lib/waiverWindowCalculation'
 
 // Always shown in the league's timezone (not the viewer's) so the label matches when
 // waivers actually process, and the server and browser renders agree.

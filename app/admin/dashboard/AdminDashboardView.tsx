@@ -14,7 +14,7 @@ export default function AdminDashboardView({ waiverRunStatus }: Props) {
                 <h2 id="all-leagues-heading" className="text-sm font-medium text-content">
                     All Leagues
                 </h2>
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem, 1fr))] gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
                     <WaiverRunTile status={waiverRunStatus} />
                 </div>
             </section>

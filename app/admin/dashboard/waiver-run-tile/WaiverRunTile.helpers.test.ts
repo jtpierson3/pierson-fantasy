@@ -6,7 +6,7 @@ import { formatLeagueTime } from '@/lib/leagueTimeFormat'
 import { WaiverRunStatus } from '@/lib/waiverWindowStatus'
 
 describe('formatMinutesLate', () => {
-    it('says less than a minute at the moemnt the window closes', () => {
+    it('says less than a minute at the moment the window closes', () => {
         expect(formatMinutesLate(0)).toBe('Less than a minute late')
     })
 

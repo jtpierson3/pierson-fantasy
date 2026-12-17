@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Skeleton } from '@/app/components/ui/Skeleton'
-import AdminDashboardContainer from './dashboard/AdminDashboardContainer'
+import AdminDashboardContainer from '@/app/admin/dashboard/AdminDashboardContainer'
 
 function AdminDashboardSkeleton() {
     return (
