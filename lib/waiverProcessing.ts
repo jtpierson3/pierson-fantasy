@@ -300,3 +300,55 @@ export async function getCurrentWaiverRunStatus(
 
     return { waiverWindow, status: getWaiverRunStatus(now, waiverWindow, run)}
 }
+
+const WAIVER_RUN_LOCK_KEY = 'waiver-run'
+const WAIVER_RUN_TIMEOUT_MILLISECONDS = 120_000
+
+type ProcessedLeagues = Awaited<ReturnType<typeof processAllLeagues>>
+
+export type WaiverWindowRunOutcome =
+    | { kind: 'in-progress' }
+    | { kind: 'window-changed' }
+    | { kind: 'not-runnable'; status: WaiverRunStatus }
+    | { kind: 'failed'; results: ProcessedLeagues['results'] }
+    | { kind: 'success'; results: ProcessedLeagues['results'] }
+
+type RunWaiverWindowOptions = {
+    processedById: string | null
+    expectedGameweekStart?: Date
+}
+
+/**
+ * The only way to run waivers for the current Waiver window. The cron route and the admin
+ * button both call this, so the rules for who may run, when, and what gets recorded live here.
+ */
+export async function runWaiverWindow({
+    processedById,
+    expectedGameweekStart,
+}: RunWaiverWindowOptions): Promise<WaiverWindowRunOutcome> {
+    return prisma.$transaction(
+        async (lockTransaction): Promise<WaiverWindowRunOutcome> => {
+            const [{ acquired }] = await lockTransaction.$queryRaw<{ acquired: boolean }[]>`
+                SELECT pg_try_advisory_xact_lock(hashtext(${WAIVER_RUN_LOCK_KEY}::text)) AS acquired`
+            if (!acquired) return { kind: 'in-progress' }
+
+            const { waiverWindow, status } = await getCurrentWaiverRunStatus()
+
+            if (
+                expectedGameweekStart &&
+                waiverWindow?.gameweekStart.getTime() !== expectedGameweekStart.getTime()
+            ) {
+                return { kind: 'window-changed' }
+            }
+
+            if (!status.runAllowed || !waiverWindow) return { kind: 'not-runnable', status }
+
+            const { results, allSucceeded } = await processAllLeagues()
+            if (!allSucceeded) return { kind: 'failed', results }
+
+            await recordWaiverRun(waiverWindow.gameweekStart, processedById)
+            return { kind: 'success', results }
+        },
+        { timeout: WAIVER_RUN_TIMEOUT_MILLISECONDS }
+    )
+}
