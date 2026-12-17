@@ -197,11 +197,11 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
         </div>
         
         {orderedClaims.length === 0 ? (
-            <p className="text-sm text-content">You have no pending claims</p>
+            <p className="text-sm text-content-muted">You have no pending claims</p>
         ) : (
             <div className="flex flex-col gap-2">
               {orderedClaims.length > 1 && (
-                <p className="text-xs text-gray-400 mb-1">
+                <p className="text-xs text-content-muted mb-1">
                   Rank your claims: Higher ranked claims process first
                 </p>
               )}
