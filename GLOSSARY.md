@@ -60,6 +60,10 @@ _Avoid_: Input (too broad)
 A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a **Color fill** instead.
 _Avoid_: Pill, chip, tag
 
+**Notice**:
+A **Primitive** for a short message placed in the page that tells the user something about its state, in a neutral, info, warning, or danger tone. It announces nothing on its own; a caller whose message must be announced, such as an error, sets the role.
+_Avoid_: Banner, alert, callout, toast
+
 **Card**:
 A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has no header, footer, or click behavior of its own.
 _Avoid_: Panel, box
