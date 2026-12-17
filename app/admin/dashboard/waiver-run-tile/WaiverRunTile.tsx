@@ -14,16 +14,31 @@ const variantClassNames: Record<WaiverRunTileVariant, string> = {
 
 type Props = {
     status: WaiverRunStatus
+    onActivate?: () => void
 }
 
-export default function WaiverRunTile({ status }: Props) {
+export default function WaiverRunTile({ status, onActivate }: Props) {
     const { variant, statusWord, detail } = getWaiverRunTileContent(status)
 
-    return (
-        <div className={classNames(styles.tile, variantClassNames[variant])}>
+    const content = (
+        <>
             <p className={styles.label}>Waiver Claims</p>
             <p className={styles.statusWord}>{statusWord}</p>
             <p className={styles.detail}>{detail}</p>
-        </div>
+        </>
     )
+
+    if (onActivate) {
+        return (
+            <button
+                type="button"
+                onClick={onActivate}
+                className={classNames(styles.tile, variantClassNames[variant], styles.clickable)}
+            >
+                {content}
+            </button>
+        )
+    }
+
+    return <div className={classNames(styles.tile, variantClassNames[variant])}>{content}</div>
 }
