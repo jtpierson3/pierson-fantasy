@@ -2,12 +2,14 @@
 
 import { useState, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import type { FantasyTeamWithPlayers, TargetGameweek } from './types'
-import LatestLineup from './latest-lineup/LatestLineup'
-import TeamStats from './team-stats/TeamStats'
-import SetLineup from './set-lineup/SetLineup'
-import WaiversTab from './waivers/WaiversTab'
-import { ClaimStatus, BidStatus } from './waivers/WaiversTab'
+import type { FantasyTeamWithPlayers, TargetGameweek } from '@/app/dashboard/my-team/types'
+import LatestLineup from '@/app/dashboard/my-team/latest-lineup/LatestLineup'
+import TeamStats from '@/app/dashboard/my-team/team-stats/TeamStats'
+import SetLineup from '@/app/dashboard/my-team/set-lineup/SetLineup'
+import WaiversTab from '@/app/dashboard/my-team/waivers/WaiversTab'
+import { ClaimStatus, BidStatus } from '@/app/dashboard/my-team/waivers/WaiversTab'
+import { Button } from '@/app/components/ui/Button'
+import { TextInput } from '@/app/components/ui/TextInput'
 import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
 
 const TABS = [
@@ -78,38 +80,36 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
             <div className="mb-6">
                 {isEditingName ? (
                     <div className="flex items-center gap-2">
-                        <input 
-                            type="text"
+                        <TextInput
+                            aria-label="Team name"
                             value={nameInput}
                             onChange={e => setNameInput(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && handleSaveName()}
+                            invalid={Boolean(nameError)}
                             autoFocus
-                            className="text-xl font-medium text-gray-900 border-b-2 border-green-600 focus:outline-none bg-transparent"
                         />
-                        <button
-                            onClick={handleSaveName}
-                            disabled={savingName}
-                            className="px-3 py-1 text-xs rounded-lg bg-green-700 text-white hover:bg-green-600 transtition-colors disabled:opacity-50"
-                        >
+                        <Button size="sm" onClick={handleSaveName} disabled={savingName}>
                             {savingName ? 'Saving...' : 'Save'}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            size="sm"
                             onClick={() => {
                                 setIsEditingName(false)
                                 setNameInput(team.name)
                                 setNameError(null)
                             }}
-                            className="px-3 py-1 text-xs rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors"
                         >
                             Cancel
-                        </button>
+                        </Button>
                     </div>
                 ) : (
                     <div className="flex items-center gap-2">
-                        <h1 className="text-xl font-medium text-gray-900">{team.name}</h1>
+                        <h1 className="text-xl font-medium text-content">{team.name}</h1>
                         <button
                             onClick={() => setIsEditingName(true)}
-                            className="text-gray-400 hover:text-gray-600 transition-colors"
+                            className="text-content-muted hover:text-content transition-colors"
+                            aria-label="Rename team"
                             title="Rename team"
                         >
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -119,9 +119,9 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                     </div>
                 )}
                 {nameError && (
-                    <p className="text-xs text-red-500 mt-1">{nameError}</p>
+                    <p className="text-xs text-danger mt-1">{nameError}</p>
                 )}
-                <p className="text-sm text-gray-500 mt-1">{team.fantasyLeague.name}</p>
+                <p className="text-sm text-content-muted mt-1">{team.fantasyLeague.name}</p>
             </div>
 
             <Tabs
