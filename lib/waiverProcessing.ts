@@ -14,6 +14,7 @@ import {
 import { getWaiverPriorityOrder } from '@/lib/waiverPriorityOrder'
 import { getCurrentWaiverWindow } from '@/lib/fixtureTiming'
 import {
+    getSkipMessage,
     getWaiverRunStatus,
     type WaiverRunStatus,
     type WaiverWindow,
@@ -351,4 +352,20 @@ export async function runWaiverWindow({
         },
         { timeout: WAIVER_RUN_TIMEOUT_MILLISECONDS }
     )
+}
+
+type WaiverRunRejection = Extract<
+    WaiverWindowRunOutcome,
+    { kind: 'in-progress' | 'window-changed' | 'not-runnable' }
+>
+
+export function getRejectionMessage(rejection: WaiverRunRejection): string {
+    switch (rejection.kind) {
+        case 'in-progress':
+            return 'A waiver run is already in progress'
+        case 'window-changed':
+            return 'The wavier window has changed - refresh the page and try again'
+        case 'not-runnable':
+            return getSkipMessage(rejection.status)
+    }
 }

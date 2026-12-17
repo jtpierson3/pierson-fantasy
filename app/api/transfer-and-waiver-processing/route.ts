@@ -1,29 +1,23 @@
 import { NextResponse } from 'next/server'
 import { requireAutomationSecret } from '@/lib/automationAuth'
-import {
-    getCurrentWaiverRunStatus,
-    processAllLeagues,
-    recordWaiverRun,
-} from '@/lib/waiverProcessing'
-import { getSkipMessage } from '@/lib/waiverWindowStatus'
+import { getRejectionMessage, runWaiverWindow } from '@/lib/waiverProcessing'
 
 export async function POST(req: Request) {
     const authResult = requireAutomationSecret(req)
     if (!authResult.ok) return NextResponse.json({ error: authResult.error }, { status: authResult.status })
 
     try {
-        const { waiverWindow, status } = await getCurrentWaiverRunStatus()
-        if (!status.runAllowed || !waiverWindow) {
-            return NextResponse.json({ message: getSkipMessage(status) })
+        const outcome = await runWaiverWindow({ processedById: null })
+
+        if (outcome.kind === 'success') {
+            return NextResponse.json({ success: true, results: outcome.results })
         }
 
-        const { results, allSucceeded } = await processAllLeagues()
-        if (allSucceeded) await recordWaiverRun(waiverWindow.gameweekStart, null)
+        if (outcome.kind === 'failed') {
+            return NextResponse.json({ success: false, results: outcome.results }, { status: 500 })
+        }
 
-        return NextResponse.json(
-            { success: allSucceeded, results },
-            { status: allSucceeded ? 200 : 500 }
-        )
+        return NextResponse.json({ message: getRejectionMessage(outcome) })
     } catch (err) {
         console.error('[transfer-and-waiver-processing] error:', err)
         return NextResponse.json({ error: 'Failed to process' }, { status: 500 })
