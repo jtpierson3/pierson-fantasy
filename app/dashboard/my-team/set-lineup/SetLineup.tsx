@@ -21,7 +21,9 @@ import {
     type FormationSlot,
     getFormationSlots,
 } from '@/lib/formations'
-import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '../types'
+import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '@/app/dashboard/my-team/types'
+import { Button } from '@/app/components/ui/Button'
+import { Notice } from '@/app/components/ui/Notice'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
@@ -538,70 +540,56 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
         {/* Formation + Save */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-sm text-gray-500">Formation:</p>
+            <p className="text-sm text-content-muted">Formation:</p>
             <div className="flex gap-1 flex-wrap">
               {FORMATIONS.map(f => (
-                <button
+                <Button
                   key={f}
+                  size="sm"
+                  variant={formation === f ? 'primary' : 'secondary'}
+                  aria-pressed={formation === f}
                   onClick={() => setFormation(f)}
                   disabled={isLocked}
-                  className={`px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
-                    formation === f
-                      ? 'bg-green-800 text-white'
-                      : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                  }`}
                 >
                   {f}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
-          <button
-            onClick={handleSave}
-            disabled={saveAction.pending}
-            className="px-4 py-2 text-sm font-medium bg-green-800 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 transition-colors"
-          >
+          <Button onClick={handleSave} disabled={saveAction.pending}>
             {saveAction.pending ? 'Saving...' : 'Save Lineup'}
-          </button>
-          {saveAction.error && <p className="text-xs text-red-600">{saveAction.error}</p>}
+          </Button>
+          {saveAction.error && <p role="alert" className="text-xs text-danger">{saveAction.error}</p>}
         </div>
 
         {targetGameweek && lockDate && (
-          <div className={`px-4 py-3 rounded-xl border flex flex-col gap-1 ${
-            isLocked
-              ? 'bg-red-50 border-red-200'
-              : 'bg-blue-50 border-blue-200'
-          }`}>
+          <Notice tone={isLocked ? 'danger' : 'info'} className="flex flex-col gap-1">
             <div className="flex items-center justify-between">
-              <p className={`text-sm font-medium ${isLocked ? 'text-red-700' : 'text-blue-700'}`}>
+              <p className="font-medium">
                 Lineup for Gameweek {targetGameweek.gameweekNumber}
               </p>
-              <p className={`text-sm font-semibold ${isLocked ? 'text-red-700' : 'text-blue-700'}`}>
+              <p className="font-semibold">
                 {isLocked ? 'Locked' : `Closes in ${formatCountdown(lockDate, now)}`}
               </p>
             </div>
             {targetGameweek.competition !== 'premier_league' && (
-              <p className={`text-xs ${isLocked ? 'text-red-600' : 'text-blue-600'}`}>
+              <p className="text-xs">
                 {targetGameweek.competition === 'league_cup' ? 'League Cup' : 'Domestic Cup' } week - your entire roster is eligible, slot assignments do not affect scoring. Please save a lineup anyway if you made waiver changes to ensure all players are in lineup.
               </p>
             )}
-          </div>
+          </Notice>
         )}
 
         {!targetGameweek && (
-          <div className="px-4 py-3 rounded-xl border bg-gray-50 border-gray-200">
-            <p className="text-sm text-gray-500">No upcoming gameweek to set a lineup for.</p>
-          </div>
+          <Notice>No upcoming gameweek to set a lineup for.</Notice>
         )}
 
         {players.some(fp => !isEligible(fp)) && (
-          <div className="px-4 py-3 rounded-xl border bg-amber-50 border-amber-200">
-            <p className="text-sm text-amber-700">
-              One or more reserved future transfer targets are on your roster.
-              They must remain in Reserve and cannot be moved to Starter, Sub, or IR
-              until they join a premier league club.
-            </p>
-          </div>
+          <Notice tone="warning">
+            One or more reserved future transfer targets are on your roster.
+            They must remain in Reserve and cannot be moved to Starter, Sub, or IR
+            until they join a premier league club.
+          </Notice>
         )}
 
         <div className="flex gap-4">
