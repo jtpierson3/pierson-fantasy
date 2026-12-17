@@ -364,7 +364,7 @@ export function getRejectionMessage(rejection: WaiverRunRejection): string {
         case 'in-progress':
             return 'A waiver run is already in progress'
         case 'window-changed':
-            return 'The wavier window has changed - refresh the page and try again'
+            return 'The waiver window has changed - refresh the page and try again'
         case 'not-runnable':
             return getSkipMessage(rejection.status)
     }

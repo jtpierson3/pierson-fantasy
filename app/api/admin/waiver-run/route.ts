@@ -25,11 +25,14 @@ export async function POST(req: Request) {
         }
         if (outcome.kind === 'failed') {
             return NextResponse.json(
-                { error: 'Some leagues failed to process. Nothing was recorded.', results: outcome.results },
+                {
+                    error: 'Some leagues failed to process. The run was not recorded, so you can run it again.',
+                    results: outcome.results,
+                },
                 { status: 500 }
             )
         }
-        
+
         return NextResponse.json({ error: getRejectionMessage(outcome) }, { status: 409 })
     } catch (err) {
         console.error('[admin/waiver-run] error:', err)

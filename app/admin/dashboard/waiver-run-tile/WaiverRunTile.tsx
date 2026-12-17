@@ -40,5 +40,5 @@ export default function WaiverRunTile({ status, onActivate }: Props) {
         )
     }
 
-    return (<div className={classNames(styles.tile, variantClassNames[variant])}>{content}</div>)
+    return <div className={classNames(styles.tile, variantClassNames[variant])}>{content}</div>
 }

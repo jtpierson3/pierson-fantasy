@@ -13,6 +13,8 @@ const RUN_WAIVERS_REQUEST = {
     confirmLabel: 'Run waivers',
 }
 
+const RUN_WAIVERS_ERROR_MESSAGE = 'Failed to run waivers'
+
 type Props = {
     status: WaiverRunStatus
     gameweekStart: string | null
@@ -25,7 +27,6 @@ export default function WaiverRunTileContainer({ status, gameweekStart }: Props)
     const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
     const canRun = status.runAllowed && gameweekStart !== null
-    const ERROR_MESSAGE = 'Failed to run waivers'
 
     function closeDialog() {
         setIsDialogOpen(false)
@@ -42,10 +43,10 @@ export default function WaiverRunTileContainer({ status, gameweekStart }: Props)
                 body: JSON.stringify({ gameweekStart }),
             })
             const data = await response.json().catch(() => null)
-            if (!response.ok) throw new Error(data?.error ?? ERROR_MESSAGE)
+            if (!response.ok) throw new Error(data?.error ?? RUN_WAIVERS_ERROR_MESSAGE)
             closeDialog()
         } catch (err) {
-            setErrorMessage(err instanceof Error ? err.message : ERROR_MESSAGE)
+            setErrorMessage(err instanceof Error ? err.message : RUN_WAIVERS_ERROR_MESSAGE)
         } finally {
             setIsRunning(false)
             router.refresh()
@@ -54,7 +55,7 @@ export default function WaiverRunTileContainer({ status, gameweekStart }: Props)
 
     return (
         <>
-            <WaiverRunTile status={status} onActivate={canRun ? () => setIsDialogOpen(true) : undefined } />
+            <WaiverRunTile status={status} onActivate={canRun ? () => setIsDialogOpen(true) : undefined} />
             <ConfirmDialog
                 request={isDialogOpen ? RUN_WAIVERS_REQUEST : null}
                 loading={isRunning}
