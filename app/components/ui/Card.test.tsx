@@ -31,6 +31,13 @@ describe('Card', () => {
         expect(screen.getByText('Content')).toHaveClass('p-4')
     })
 
+    it('applies the danger tone', () => {
+        render(<Card tone="danger">Danger</Card>)
+        render(<Card>Plain</Card>)
+        expect(screen.getByText('Danger').className).toMatch(/danger/)
+        expect(screen.getByText('Plain').className).not.toMatch(/danger/)
+    })
+
     it.each([
         ['none', 'p-0'],
         ['md', 'p-4'],

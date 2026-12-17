@@ -119,7 +119,7 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                     </div>
                 )}
                 {nameError && (
-                    <p className="text-xs text-danger mt-1">{nameError}</p>
+                    <p role="alert" className="text-xs text-danger mt-1">{nameError}</p>
                 )}
                 <p className="text-sm text-content-muted mt-1">{team.fantasyLeague.name}</p>
             </div>

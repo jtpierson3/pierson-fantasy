@@ -3,3 +3,7 @@
 .card {
     @apply rounded-xl border border-line bg-surface-raised;
 }
+
+.danger {
+    @apply border-danger-soft-content/30 bg-danger-soft;
+}

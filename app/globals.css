@@ -37,6 +37,8 @@
   --side-home: #fb923c;
   --side-away: #60a5fa;
   --pitch-content: #ffffff;
+  --success: #dcfce7;
+  --success-content: #15803d;
 
   /* Kept so existing code doesn't break */
   --background: var(--surface);
@@ -80,6 +82,8 @@
   --side-home: #fb923c;
   --side-away: #60a5fa;
   --pitch-content: #ffffff;
+  --success: #052e16;
+  --success-content: #86efac;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -120,6 +124,8 @@
     --side-home: #fb923c;
     --side-away: #60a5fa;
     --pitch-content: #ffffff;
+    --success: #052e16;
+    --success-content: #86efac;
   }
 }
 
@@ -160,6 +166,8 @@
   --color-side-home: var(--side-home);
   --color-side-away: var(--side-away);
   --color-pitch-content: var(--pitch-content);
+  --color-success: var(--success);
+  --color-success-content: var(--success-content);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

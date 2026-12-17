@@ -5,15 +5,10 @@ import styles from './Card.module.css'
 
 const cardVariants = cva(styles.card, {
     variants: {
-        padding: {
-            none: 'p-0',
-            md: 'p-4',
-            lg: 'p-6',
-        },
+        padding: { none: 'p-0', md: 'p-4', lg: 'p-6' },
+        tone: { default: '', danger: styles.danger },
     },
-    defaultVariants: {
-        padding: 'md',
-    },
+    defaultVariants: { padding: 'md', tone: 'default' },
 })
 
 type CardProps = HTMLAttributes<HTMLElement> &
@@ -21,6 +16,6 @@ type CardProps = HTMLAttributes<HTMLElement> &
         as?: 'div' | 'section' | 'li'
     }
 
-export function Card({ as: Element = 'div', padding, className, ...props }: CardProps) {
-    return <Element className={classNames(cardVariants({ padding }), className)} {...props} />
+export function Card({ as: Element = 'div', padding, tone, className, ...props }: CardProps) {
+    return <Element className={classNames(cardVariants({ padding, tone }), className)} {...props} />
 }
