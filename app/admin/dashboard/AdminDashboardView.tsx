@@ -1,11 +1,12 @@
 import type { WaiverRunStatus } from '@/lib/waiverWindowStatus'
-import WaiverRunTile from '@/app/admin/dashboard/waiver-run-tile/WaiverRunTile'
+import WaiverRunTileContainer from '@/app/admin/dashboard/waiver-run-tile/WaiverRunTileContainer'
 
 type Props = {
     waiverRunStatus: WaiverRunStatus
+    waiverGameweekStart: string | null
 }
 
-export default function AdminDashboardView({ waiverRunStatus }: Props) {
+export default function AdminDashboardView({ waiverRunStatus, waiverGameweekStart }: Props) {
     return (
         <div className="flex flex-col gap-6">
             <h1 className="text-xl font-medium text-content">Admin Dashboard</h1>
@@ -15,7 +16,7 @@ export default function AdminDashboardView({ waiverRunStatus }: Props) {
                     All Leagues
                 </h2>
                 <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
-                    <WaiverRunTile status={waiverRunStatus} />
+                    <WaiverRunTileContainer status={waiverRunStatus} gameweekStart={waiverGameweekStart} />
                 </div>
             </section>
         </div>

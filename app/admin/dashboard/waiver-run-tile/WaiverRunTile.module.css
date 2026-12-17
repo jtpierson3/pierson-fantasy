@@ -4,6 +4,11 @@
     @apply flex h-full min-h-40 flex-col items-center justify-center rounded-xl border p-4 text-center;
 }
 
+.clickable {
+    @apply w-full cursor-pointer transition-opacity hover:opacity-90
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+}
+
 .label {
     @apply pb-2 text-xs font-medium uppercase tracking-wide;
 }
