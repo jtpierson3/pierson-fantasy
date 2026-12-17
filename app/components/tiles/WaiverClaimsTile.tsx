@@ -1,23 +1,11 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { WAIVER_TIMEZONE } from '@/lib/waiverWindowCalculation'
+import { formatLeagueTime } from '@/lib/leagueTimeFormat'
 
 type Props = {
     claimCount: number
     closesAt: string | null
-}
-
-// Always rendered in the league's timezone (not the viewer's) so the label matches
-// when waivers actually process, and server/client renders agree
-function formatDeadline(iso: string): string {
-    return new Date(iso).toLocaleString('en-US', {
-        timeZone: WAIVER_TIMEZONE,
-        weekday: 'short',
-        hour: 'numeric',
-        minute: '2-digit',
-        timeZoneName: 'short',
-    })
 }
 
 export default function WaiverClaimsTile({ claimCount, closesAt }: Props) {
@@ -33,7 +21,7 @@ export default function WaiverClaimsTile({ claimCount, closesAt }: Props) {
             </p>
             <p className="text-5xl font-bold text-gray-900">{claimCount}</p>
             <p className="text-xs pt-2 text-gray-400 mt-1">
-                {closesAt ? `Processes ${formatDeadline(closesAt)}` : 'No upcoming deadline'}
+                {closesAt ? `Processes ${formatLeagueTime(closesAt)}` : 'No upcoming deadline'}
             </p>
         </button>
     )

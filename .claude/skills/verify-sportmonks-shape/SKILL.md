@@ -11,7 +11,7 @@ description: Fetch and inspect a real Sportmonks API response before writing or 
 logic for Sportmonks API responses. More than once, an assumed field name or `include` path
 (camelCase vs snake_case, a nested path that didn't include what was expected) turned out to be
 subtly wrong, and the bug wasn't caught until real data flowed through it — real debugging time
-lost to something a single API call would have caught immediately. The rule from `AGENTS.md`:
+lost to something a single API call would have caught immediately. The rule from `CODING_STANDARDS.md` (Sportmonks integration notes):
 **always verify field names/response shapes against a real API response before writing parsing
 code.** This skill is that verification step, made easy to actually do.
 

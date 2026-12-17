@@ -28,6 +28,14 @@ _Avoid_: Dumb component, view model
 A self-contained summary card on the football dashboard, in `app/components/tiles/`.
 _Avoid_: Widget, panel
 
+**Admin dashboard**:
+The `/admin` landing page for league admins and site admins. It shows **Admin tiles** grouped into sections such as "All Leagues".
+_Avoid_: Admin home, admin overview
+
+**Admin tile**:
+A status card on the **Admin dashboard** that is gray, red or green to show whether something needs an admin's attention. It is separate from the football dashboard's **Tile**.
+_Avoid_: Widget, status card
+
 **Profile**:
 The signed-in user's own area of the app: a sidebar section and a page where they manage personal preferences such as their **Theme**.
 _Avoid_: Account, settings
@@ -68,6 +76,10 @@ _Avoid_: Swatch, color chip, tinted box
 A **Primitive** that shows a header button and a panel that opens and closes when the header is pressed. It keeps track of whether it is open itself, and several can be open at once.
 _Avoid_: Accordion, disclosure, collapsible
 
+**Dropdown menu**:
+A **Primitive** that shows a heading and a list of links beneath it. The list opens when the heading is hovered, focused or clicked, and closes on Escape. It knows nothing about which links to show or which one is current; the caller decides.
+_Avoid_: Hover menu, flyout, popover
+
 **Skeleton**:
 A **Primitive** that shows a pulsing placeholder block while content is loading.
 _Avoid_: Loader, spinner, placeholder
@@ -75,3 +87,13 @@ _Avoid_: Loader, spinner, placeholder
 **LocalDate**:
 A **Primitive** that shows a date in the viewer's own locale and timezone.
 _Avoid_: Date formatter, formatted date
+
+## Waivers
+
+**Waiver window**:
+The stretch of time during which pending transfer bids and waiver claims can be processed. It opens when claiming closes (2 hours before the first kickoff of the next gameweek, or 5pm Central the day before when that kickoff is before 9am Central) and ends when that gameweek kicks off. The same window applies to every league.
+_Avoid_: Waiver period, processing window
+
+**Waiver run**:
+One completed processing of every league's pending transfer bids and waiver claims for a **Waiver window**, started either automatically or by a league admin. A window has at most one waiver run, and it counts as run even when nothing was pending.
+_Avoid_: Waiver processing job, waiver sweep

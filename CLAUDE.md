@@ -1,4 +1,5 @@
 @AGENTS.md
+@CODING_STANDARDS.md
 
 ## Agent skills
 

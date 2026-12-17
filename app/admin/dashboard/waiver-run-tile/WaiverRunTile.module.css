@@ -1,0 +1,35 @@
+@reference '../../../globals.css';
+
+.tile {
+    @apply flex h-full min-h-40 flex-col items-center justify-center rounded-xl border p-4 text-center;
+}
+
+.clickable {
+    @apply w-full cursor-pointer transition-opacity hover:opacity-90
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+}
+
+.label {
+    @apply pb-2 text-xs font-medium uppercase tracking-wide;
+}
+
+.statusWord {
+    @apply text-4xl font-bold;
+}
+
+.detail {
+    @apply pt-2 text-sm;
+}
+
+/* Variants: each pairs a background token with its readable text token */
+.neutral {
+    @apply border-line bg-surface-sunken text-content;
+}
+
+.danger {
+    @apply border-danger bg-danger text-danger-content;
+}
+
+.accent {
+    @apply border-accent bg-accent text-accent-content;
+}
