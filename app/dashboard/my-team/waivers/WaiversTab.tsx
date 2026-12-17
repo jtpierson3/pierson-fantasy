@@ -4,12 +4,18 @@ import { useState, useEffect } from 'react'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import Image from 'next/image'
-import type { FantasyTeamWithPlayers } from '../types'
+import type { FantasyTeamWithPlayers } from '@/app/dashboard/my-team/types'
+import { getClaimBadgeDisplay } from '@/app/dashboard/my-team/waivers/WaiversTab.helpers'
+import { Badge } from '@/app/components/ui/Badge'
+import { Button } from '@/app/components/ui/Button'
+import { Card } from '@/app/components/ui/Card'
+import { TextInput } from '@/app/components/ui/TextInput'
 import ClaimModal from '@/app/components/ClaimModal'
 import FuturePlayerSearch from '@/app/components/future-player-search/FuturePlayerSearch'
 import TransferBidModal from '@/app/components/TransferBidModal'
 import type { WaiverClaimBadge } from '@/lib/waiverClaimStatus'
 import { minBidFor } from '@/lib/leagueRules'
+
 
 type SearchPlayer = {
   id: number
@@ -128,46 +134,41 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
     <div className="flex flex-col gap-6 max-w-2xl">
       {/* Search */}
       <div>
-        <h2 className="text-sm font-medium text-gray-900 mb-2">Submit a Claim</h2>
-        <input
-          type="text"
+        <h2 className="text-sm font-medium text-content mb-2">Submit a Claim</h2>
+        <TextInput
+          aria-label="Search for a player"
           placeholder="Search for a player..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="w-full px-3 py-2 text-sm border border-gray-200 text-gray-900 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-600"
+          className="w-full"
         />
 
         {searching && (
-          <p className="text-xs text-gray-400 mt-2">Searching...</p>
+          <p className="text-xs text-content-muted mt-2">Searching...</p>
         )}
 
         {results.length > 0 && (
-          <div className="mt-2 border border-gray-100 rounded-xl overflow-hidden">
+          <Card padding="none" className="mt-2 overflow-hidden">
             {results.map(player => (
               <div
                 key={player.id}
-                className="flex items-center justify-between px-3 py-2 border-b border-gray-50 last:border-0 hover:bg-gray-50"
+                className="flex items-center justify-between px-3 py-2 border-b border-line last:border-0 hover:bg-surface-sunken"
               >
                 <div className="flex items-center gap-2">
-                  <div className="relative w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-gray-100">
+                  <div className="relative w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
                     {player.image_path && (
                       <Image src={player.image_path} alt={player.display_name} fill className="object-contain" />
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-900">{player.display_name}</p>
-                    <p className="text-xs text-gray-400">{player.team?.name ?? '—'}</p>
+                    <p className="text-sm font-medium text-content">{player.display_name}</p>
+                    <p className="text-xs text-content-muted">{player.team?.name ?? '—'}</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => setClaimingPlayer(player)}
-                  className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-medium hover:bg-blue-200 transition-colors"
-                >
-                  Claim
-                </button>
+                <Button size="sm" onClick={() => setClaimingPlayer(player)}>Claim</Button>
               </div>
             ))}
-          </div>
+          </Card>
         )}
 
         {search.length >= 2 && !searching && results.length === 0 && (
@@ -184,23 +185,19 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
       {/* Pending claims - reorderable by rank */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-medium text-gray-900 mb-2">Your Pending Claims</h2>
+          <h2 className="text-sm font-medium text-content mb-2">Your Pending Claims</h2>
           {(reorder.error || cancel.error) && (
-            <p className="text-xs text-red-600 mb-2">{reorder.error ?? cancel.error}</p>
+            <p role="alert" className="text-xs text-danger mb-2">{reorder.error ?? cancel.error}</p>
           )}
           {orderDirty && (
-            <button
-              onClick={saveOrder}
-              disabled={reorder.pending}
-              className="text-xs px-3 py-1.5 rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-            >
+            <Button size="sm" onClick={saveOrder} disabled={reorder.pending}>
               {reorder.pending ? 'Saving...' : 'Save Order'}
-            </button>
+            </Button>
           )}
         </div>
         
         {orderedClaims.length === 0 ? (
-            <p className="text-sm text-gray-400">You have no pending claims</p>
+            <p className="text-sm text-content">You have no pending claims</p>
         ) : (
             <div className="flex flex-col gap-2">
               {orderedClaims.length > 1 && (
@@ -209,39 +206,38 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
                 </p>
               )}
               {orderedClaims.map((claim, index) => (
-                <div
-                  key={claim.id}
-                  className="bg-white border border-gray-100 rounded-xl p-3 flex items-center justify-between"
-                >
+                <Card key={claim.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {orderedClaims.length > 1 && (
                       <div className="flex flex-col gap-0.5">
                         <button
                           onClick={() => moveClaim(index, -1)}
                           disabled={index === 0}
-                          className="text-gray-400 hover:text-gray-700 disabled:opacity-20 disabled:cursor-not-allowed"
+                          aria-label="Move claim up"
+                          className="text-content-muted hover:text-content disabled:opacity-20 disabled:cursor-not-allowed"
                         >
                           ▲
                         </button>
                         <button
                           onClick={() => moveClaim(index,1)}
                           disabled={index === orderedClaims.length - 1}
-                          className="text-gray-400 hover:text-gray-700 disabled:opacity-20 disabled:cursor-not-allowed"
+                          aria-label="Move claim down"
+                          className="text-content-muted hover:text-content disabled:opacity-20 disabled:cursor-not-allowed"
                         >
                           ▼
                         </button>
                       </div>
                     )}
-                    <span className="text-xs font-medium text-gray-400 w-4">{index + 1}</span>
-                    <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-gray-100">
+                    <span className="text-xs font-medium text-content-muted w-4">{index + 1}</span>
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
                       {claim.player.image_path && (
                         <Image src={claim.player.image_path} alt={claim.player.display_name} fill className="object-contain" />
                       )}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-900">{claim.player.display_name}</p>
+                      <p className="text-sm font-medium text-content">{claim.player.display_name}</p>
                         {claim.playerToDrop && (
-                          <p className="text-xs text-gray-400">
+                          <p className="text-xs text-content-muted">
                             Dropping: {claim.playerToDrop.display_name}
                           </p>
                         )}
@@ -249,23 +245,11 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
                   </div>
                   <div className="text-right flex items-center gap-2">
                     {(() => {
-                      const BADGES: Record<WaiverClaimBadge, { label: string; className: string }> = {
-                        'only-claim': { label: 'Only Claim', className: 'bg-gray-100 text-gray-500' },
-                        'leading': { label: 'Leading', className: 'bg-green-100 text-green-700' },
-                        'losing': { label: 'Losing', className: 'bg-red-100 text-red-600' },
-                        'losing-to-bid': { label: 'Outbid', className: 'bg-red-100 text-red-600' },
-                      }
-                      const b = BADGES[claim.badge]
+                      const badgeDisplay = getClaimBadgeDisplay(claim.badge)
                       return (
-                        <span
-                          className={`text-xs px-2 py-0.5 rounded-full font-medium ${b.className}`}
-                          title={claim.badge === 'losing-to-bid'
-                            ? 'A transfer fund bid on this player will process before this waiver claims'
-                            : undefined
-                          }
-                        >
-                          {b.label}
-                        </span>
+                        <Badge variant={badgeDisplay.variant} title={badgeDisplay.tooltip}>
+                          {badgeDisplay.label}
+                        </Badge>
                       )
                     })()}
                     {(() => {
@@ -273,37 +257,27 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
                       const canAfford = availableFunds >= minBidFor(claim.currentHighBid)
                       if (!contested && !claim.hasForeignBid) return null
                       if (claim.myBidAmount !== null) {
-                        return (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-medium">
-                            Bid ${claim.myBidAmount}
-                          </span>
-                        )
+                        return <Badge variant="info">Bid ${claim.myBidAmount}</Badge>
                       }
                       if (!canAfford) {
-                        return (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-400 font-medium">
-                            No Funds to Bid
-                          </span>
-                        )
+                        return <Badge variant="neutral">No Funds to Bid</Badge>
                       }
                       return (
-                        <button
-                          onClick={() => setBiddingClaim(claim)}
-                          className="text-xs px-3 py-0.5 rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors font-medium"
-                        >
+                        <Button size="sm" onClick={() => setBiddingClaim(claim)}>
                           {claim.hasForeignBid ? 'Counter Bid' : 'Submit Bid'}
-                        </button>
+                        </Button>
                       )
                     })()}
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() => cancelClaim(claim.id)}
                       disabled={cancellingId === claim.id}
-                      className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 hover:bg-red-100 transition-colors disabled:opacity-50 font-medium"
                     >
                       {cancellingId === claim.id ? '...' : 'Cancel'}
-                    </button>
+                    </Button>
                   </div>
-                </div>
+                </Card>
               ))}
           </div>
       )}
@@ -311,34 +285,29 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
       {/* Transfer Fund Bids */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-medium text-gray-900">Transfer Funds Bids</h2>
-          <span className="text-xs text-gray-500">
-            ${availableFunds} available
-          </span>
+          <h2 className="text-sm font-medium text-content">Transfer Funds Bids</h2>
+          <span className="text-xs text-content-muted">${availableFunds} available</span>
         </div>
 
         {initialBids.length === 0 ? (
-          <p className="text-sm text-gray-400">You have no active bids.</p>
+          <p className="text-sm text-content-muted">You have no active bids.</p>
         ) : (
           <div className="flex flex-col gap-2">
             {initialBids.map(bid => (
-              <div
+              <Card
                 key={bid.id}
-                className={`border rounded-xl p-3 flex items-center justify-between ${
-                  bid.isWinning
-                    ? 'bg-white border-gray-100'
-                    : 'bg-red-50 border-red-200'
-                }`}
+                tone={bid.isWinning ? 'default' : 'danger'}
+                className="flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-gray-100">
+                  <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
                     {bid.playerImage && (
                       <Image src={bid.playerImage} alt={bid.playerName} fill className="object-contain" />
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-900">{bid.playerName}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-sm font-medium text-content">{bid.playerName}</p>
+                    <p className="text-xs text-content-muted">
                       Your bid: ${bid.myAmount}
                       {!bid.isWinning && (
                         <> - {bid.currentHighBidderName} leads at ${bid.currentHighAmount}</>
@@ -348,19 +317,12 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
                 </div>
                 <div className="flex items-center gap-2">
                   {bid.isWinning ? (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">
-                      Winning
-                    </span>
+                    <Badge variant="success">Winning</Badge>
                   ) : (
-                    <button
-                      onClick={() => setRaisingBid(bid)}
-                      className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-medium hover:bg-blue-200 transition-colors"
-                    >
-                      Raise
-                    </button>
+                    <Button size="sm" onClick={() => setRaisingBid(bid)}>Raise</Button>
                   )}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}
