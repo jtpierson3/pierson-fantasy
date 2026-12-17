@@ -12,6 +12,12 @@ import {
     type WaiverTeamInput,
 } from '@/lib/waiverClaimResolution'
 import { getWaiverPriorityOrder } from '@/lib/waiverPriorityOrder'
+import { getCurrentWaiverWindow } from '@/lib/fixtureTiming'
+import {
+    getWaiverRunStatus,
+    type WaiverRunStatus,
+    type WaiverWindow,
+} from '@/lib/waiverWindowStatus'
 
 type Tx = Prisma.TransactionClient
 
@@ -267,4 +273,30 @@ export async function recordWaiverRun(gameweekStart: Date, processedById: string
         if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') return
         throw err
     }
+}
+
+export type CurrentWaiverRunStatus = {
+    waiverWindow: WaiverWindow | null
+    status: WaiverRunStatus
+}
+
+/**
+ * The one place that decides where the current Waiver window stands. The cron route,
+ * the manual run and the admin dashboard call this so they always agree.
+ */
+export async function getCurrentWaiverRunStatus(
+    now: Date = new Date()
+): Promise<CurrentWaiverRunStatus> {
+    const waiverWindow = await getCurrentWaiverWindow()
+    const run = waiverWindow
+        ? await prisma.waiverRun.findUnique({
+                where: { gameweekStart: waiverWindow.gameweekStart },
+                select: {
+                    processedAt: true,
+                    processedBy: { select: { id: true, username: true } },
+                },
+            })
+        : null
+
+    return { waiverWindow, status: getWaiverRunStatus(now, waiverWindow, run)}
 }

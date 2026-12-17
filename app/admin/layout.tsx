@@ -27,12 +27,12 @@ export default async function AdminLayout({
     if (!user.isSiteAdmin && !isLeagueAdmin) notFound()
 
     return (
-        <div className="min-h-screen bg-gray-950">
+        <div className="min-h-screen bg-surface">
             <AdminNav 
                 isSiteAdmin={user.isSiteAdmin}
                 username={user.username}
             />
-            <main className="max-w-6x1 mx-auto px-6 py-8">
+            <main className="max-w-6xl mx-auto px-6 py-8">
                 {children}
             </main>
         </div>
