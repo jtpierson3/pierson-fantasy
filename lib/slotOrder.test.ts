@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { nextOpenOrder, normalizeSlotOrder } from './slotOrder'
+import { MAX_SUBS } from '@/lib/leagueRules'
 
 describe('nextOpenOrder', () => {
     it('returns 1 for an empty list', () => {
@@ -76,5 +77,51 @@ describe('normalizeSlotOrder (starters)', () => {
         const players = [lineupPlayer('a', 'STARTER', 0), lineupPlayer('b', 'STARTER', 0)]
         normalizeSlotOrder(players, starterSlotCount)
         expect(players[1].slotOrder).toBe(0)
+    })
+})
+
+describe('normalizeSlotOrder (subs)', () => {
+    const starterSlotCount = 11
+
+    it('keeps subs whose position is valid and unique', () => {
+        const players = [lineupPlayer('a', 'SUB', 1), lineupPlayer('b', 'SUB', MAX_SUBS)]
+        expect(normalizeSlotOrder(players, starterSlotCount)).toEqual(players)
+    })
+
+    it('gives a sub at position 0 the lowest free position since subs start at 1', () => {
+        const players = [lineupPlayer('a', 'SUB', 0)]
+        expect(normalizeSlotOrder(players, starterSlotCount)[0].slotOrder).toBe(1)
+    })
+
+    it('moves a sub past the last position to the lowest free position', () => {
+        const players = [lineupPlayer('a', 'SUB', 2), lineupPlayer('b', 'SUB', MAX_SUBS + 1)]
+        const result = normalizeSlotOrder(players, starterSlotCount)
+        expect(result[1].slotOrder).toBe(1)
+    })
+
+    it('moves the second of two subs sharing a position to the lowest free position', () => {
+        const players = [lineupPlayer('a', 'SUB', 1), lineupPlayer('b', 'SUB', 1)]
+        const result = normalizeSlotOrder(players, starterSlotCount)
+        expect(result.map(player => player.slotOrder)).toEqual([1, 2])
+    })
+
+    it('fills a gap left in the middle of the positions', () => {
+        const players = [lineupPlayer('a', 'SUB', 1), lineupPlayer('b', 'SUB', 3), lineupPlayer('c', 'SUB', 0)]
+        const result = normalizeSlotOrder(players, starterSlotCount)
+        expect(result.find(player => player.id === 'c')?.slotOrder).toBe(2)
+    })
+
+    it('gives one sub too many thte position just past the last one', () => {
+        const players = Array.from({ length: MAX_SUBS + 1 }, (_, index) =>
+            lineupPlayer(`p${index}`, 'SUB', 0)
+        )
+        const result = normalizeSlotOrder(players, starterSlotCount)
+        const expectedOrders = Array.from({ length: MAX_SUBS + 1 }, (_, index) => index + 1)
+        expect(result.map(player => player.slotOrder)).toEqual(expectedOrders)
+    })
+
+    it('numbers subs separately from starters', () => {
+        const players = [lineupPlayer('a', 'STARTER', 1), lineupPlayer('b', 'SUB', 1)]
+        expect(normalizeSlotOrder(players, starterSlotCount)).toEqual(players)
     })
 })

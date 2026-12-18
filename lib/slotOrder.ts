@@ -1,3 +1,5 @@
+import { MAX_SUBS } from '@/lib/leagueRules'
+
 type SlotOrdered = { id: string; rosterSlot: string; slotOrder: number }
 
 /**
@@ -43,6 +45,31 @@ export function normalizeSlotOrder<T extends SlotOrdered>(
         const index = updated.findIndex(candidate => candidate.id === player.id)
         updated[index] = { ...updated[index], slotOrder: nextOpenSlot }
         usedStarterSlots.add(nextOpenSlot)
+    })
+
+    const usedSubOrders = new Set<number>()
+    const subsNeedingOrder: T[] = []
+
+    updated
+        .filter(player => player.rosterSlot === 'SUB')
+        .forEach(player => {
+            const hasValidFreeOrder =
+                player.slotOrder >= 1 &&
+                player.slotOrder <= MAX_SUBS &&
+                !usedSubOrders.has(player.slotOrder)
+            if (hasValidFreeOrder) {
+                usedSubOrders.add(player.slotOrder)
+            } else {
+                subsNeedingOrder.push(player)
+            }
+        })
+
+    let nextSubOrder = 1
+    subsNeedingOrder.forEach(player => {
+        while (usedSubOrders.has(nextSubOrder)) nextSubOrder++
+        const index = updated.findIndex(candidate => candidate.id === player.id)
+        updated[index] = { ...updated[index], slotOrder: nextSubOrder }
+        usedSubOrders.add(nextSubOrder)
     })
 
     return updated
