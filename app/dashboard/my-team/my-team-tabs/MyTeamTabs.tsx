@@ -7,7 +7,7 @@ import LatestLineup from '@/app/dashboard/my-team/latest-lineup/LatestLineup'
 import TeamStats from '@/app/dashboard/my-team/team-stats/TeamStats'
 import SetLineup from '@/app/dashboard/my-team/set-lineup/SetLineup'
 import WaiversTab from '@/app/dashboard/my-team/waivers/WaiversTab'
-import { ClaimStatus, BidStatus } from '@/app/dashboard/my-team/waivers/WaiversTab'
+import type { BidStatus, ClaimStatus, SidelinedLookup } from '@/lib/myTeamView'
 import { Button } from '@/app/components/ui/Button'
 import { TextInput } from '@/app/components/ui/TextInput'
 import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
@@ -32,7 +32,7 @@ type Props = {
     availableFunds: number
     targetGameweek: TargetGameweek
     targetGameweekLockTime: string | null
-    sidelinedByPlayerId: Record<number, { category: string; typeName: string; endDate: string | null }>
+    sidelinedByPlayerId: SidelinedLookup
 }
 
 export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFunds, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {

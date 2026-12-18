@@ -36,6 +36,7 @@ import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
 import { nextOpenOrder } from '@/lib/slotOrder'
+import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
 
 type Props = {
@@ -43,7 +44,7 @@ type Props = {
   onUpdate: (team: FantasyTeamWithPlayers) => void
   targetGameweek: TargetGameweek
   targetGameweekLockTime: string | null
-  sidelinedByPlayerId: Record<number, { category: string; typeName: string; endDate: string | null }>
+  sidelinedByPlayerId: SidelinedLookup
 }
 
 function isEligible(fp: PlayerWithDetails): boolean {

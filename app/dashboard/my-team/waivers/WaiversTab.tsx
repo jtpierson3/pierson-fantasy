@@ -13,8 +13,8 @@ import { TextInput } from '@/app/components/ui/TextInput'
 import ClaimModal from '@/app/components/ClaimModal'
 import FuturePlayerSearch from '@/app/components/future-player-search/FuturePlayerSearch'
 import TransferBidModal from '@/app/components/TransferBidModal'
-import type { WaiverClaimBadge } from '@/lib/waiverClaimStatus'
 import { minBidFor } from '@/lib/leagueRules'
+import type { BidStatus, ClaimStatus } from '@/lib/myTeamView'
 
 
 type SearchPlayer = {
@@ -22,31 +22,6 @@ type SearchPlayer = {
   display_name: string
   image_path: string | null
   team: { name: string } | null
-}
-
-export type BidStatus = {
-  id: string
-  playerId: number
-  playerName: string
-  playerImage: string | null
-  myAmount: number
-  currentHighAmount: number
-  currentHighBidderName: string
-  isWinning: boolean
-}
-
-export type ClaimStatus = {
-  id: string
-  rank: number
-  status: string
-  submittedAt: string
-  player: { id: number; display_name: string; image_path: string | null }
-  playerToDrop: { display_name: string } | null
-  badge: WaiverClaimBadge
-  currentHighBid: number | null
-  currentHighBidderName: string | null
-  myBidAmount: number | null
-  hasForeignBid: boolean
 }
 
 type Props = {
