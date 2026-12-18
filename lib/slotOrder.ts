@@ -1,4 +1,4 @@
-import { MAX_SUBS } from '@/lib/leagueRules'
+import { MAX_RESERVES, MAX_SUBS } from '@/lib/leagueRules'
 
 type SlotOrdered = { id: string; rosterSlot: string; slotOrder: number }
 
@@ -47,30 +47,39 @@ export function normalizeSlotOrder<T extends SlotOrdered>(
         usedStarterSlots.add(nextOpenSlot)
     })
 
-    const usedSubOrders = new Set<number>()
-    const subsNeedingOrder: T[] = []
+    assignOneBasedOrders(updated, 'SUB', MAX_SUBS)
+    assignOneBasedOrders(updated, 'RESERVE', MAX_RESERVES)
+
+    return updated
+}
+
+function assignOneBasedOrders<T extends SlotOrdered>(
+    updated: T[],
+    rosterSlot: string,
+    maxOrder: number
+): void {
+    const usedOrders = new Set<number>()
+    const needingOrder: T[] = []
 
     updated
-        .filter(player => player.rosterSlot === 'SUB')
+        .filter(player => player.rosterSlot === rosterSlot)
         .forEach(player => {
             const hasValidFreeOrder =
                 player.slotOrder >= 1 &&
-                player.slotOrder <= MAX_SUBS &&
-                !usedSubOrders.has(player.slotOrder)
+                player.slotOrder <= maxOrder &&
+                !usedOrders.has(player.slotOrder)
             if (hasValidFreeOrder) {
-                usedSubOrders.add(player.slotOrder)
+                usedOrders.add(player.slotOrder)
             } else {
-                subsNeedingOrder.push(player)
+                needingOrder.push(player)
             }
         })
 
-    let nextSubOrder = 1
-    subsNeedingOrder.forEach(player => {
-        while (usedSubOrders.has(nextSubOrder)) nextSubOrder++
+    let nextOrder = 1
+    needingOrder.forEach(player => {
+        while (usedOrders.has(nextOrder)) nextOrder++
         const index = updated.findIndex(candidate => candidate.id === player.id)
-        updated[index] = { ...updated[index], slotOrder: nextSubOrder }
-        usedSubOrders.add(nextSubOrder)
+        updated[index] = { ...updated[index], slotOrder: nextOrder }
+        usedOrders.add(nextOrder)
     })
-
-    return updated
 }
