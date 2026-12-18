@@ -3,8 +3,11 @@ import {
     buildClaimStatuses,
     buildSidelinedLookup,
     computeAvailableFunds,
+    getFixtureQueryWindow,
+    applySnapshotToRoster,
 } from './myTeamView'
 import type { LeagueBid, LeagueClaim } from '@/lib/waiverContext'
+import type { RosterSlot } from '@prisma/client'
 
 describe('computeAvailableFunds', () => {
     it('subtracts the total of the pending bids from the balance', () => {
@@ -290,5 +293,138 @@ describe('buildClaimStatuses', () => {
             ],
         })
         expect(statuses.map(status => status.id)).toEqual(['claim-1', 'claim-2'])
+    })
+})
+
+function gameweekRange(overrides: Partial<Parameters<typeof getFixtureQueryWindow>[0][number]> = {}) {
+    return {
+        competition: 'premier_league' as const,
+        startDate: new Date('2026-12-01T00:00:00.000Z'),
+        endDate: new Date('2026-12-07T23:59:59.000Z'),
+        ...overrides,
+    }
+}
+
+describe('getFixtureQueryWindow', () => {
+    it('returns null when there are no gameweeks', () => {
+        expect(getFixtureQueryWindow([])).toBeNull()
+    })
+
+    it('uses the gameweek dates as the window for a single gameweek', () => {
+        const gameweek = gameweekRange()
+        expect(getFixtureQueryWindow([gameweek])).toEqual({
+            fixtureKeys: ['premier_league'],
+            rangeStart: new Date('2026-12-01T00:00:00.000Z'),
+            rangeEnd: new Date('2026-12-07T23:59:59.000Z'),
+        })
+    })
+
+    it('spans from the earliest start to the lastest end whatever order the gameweeks come in', () => {
+        const window = getFixtureQueryWindow([
+            gameweekRange({
+                startDate: new Date('2026-12-08T00:00:00.000Z'),
+                endDate: new Date('2026-12-14T23:59:59.000Z'),
+            }),
+            gameweekRange({
+                startDate: new Date('2026-12-01T00:00:00.000Z'),
+                endDate: new Date('2026-12-07T23:59:59.000Z'),
+            }),
+            gameweekRange({
+                startDate: new Date('2026-12-15T00:00:00.000Z'),
+                endDate: new Date('2026-12-21T23:59:59.000Z'),
+            }),
+        ])
+        expect(window?.rangeStart).toEqual(new Date('2026-12-01T00:00:00.000Z'))
+        expect(window?.rangeEnd).toEqual(new Date('2026-12-21T23:59:59.000Z'))
+    })
+
+    it('lists each competition fixture key once', () => {
+        const window = getFixtureQueryWindow([
+            gameweekRange({ competition: 'premier_league' }),
+            gameweekRange({ competition: 'premier_league' }),
+            gameweekRange({ competition: 'league_cup' }),
+        ])
+        expect(window?.fixtureKeys).toEqual(['premier_league', 'carabao_cup'])
+    })
+
+    it('maps the domestic cup to the FA Cup fixture key', () => {
+        const window = getFixtureQueryWindow([gameweekRange({ competition: 'domestic_cup' })])
+        expect(window?.fixtureKeys).toEqual(['fa_cup'])
+    })
+})
+
+function rosterPlayer(overrides: Partial<{ id: string; playerId: number; rosterSlot: RosterSlot; slotOrder: number }> = {}) {
+    return {
+        id: 'row-1',
+        playerId: 7,
+        rosterSlot: 'RESERVE' as RosterSlot,
+        slotOrder: 0,
+        displayName: 'Bukayo Saka',
+        ...overrides,
+    }
+}
+
+function rosterTeam(players: ReturnType<typeof rosterPlayer>[], formation = '4-4-2') {
+    return { id: 'team-me', name: 'Gunner Gang', formation, players }
+}
+
+describe('applySnapshotToRoster', () => {
+    it('puts players from the snapshot into the slot and order they were locked in', () => {
+        const team = rosterTeam([rosterPlayer({ id: 'row-1', playerId: 7 })])
+        const result = applySnapshotToRoster(team, {
+            formation: '4-4-2',
+            players: [{ playerId: 7, rosterSlot: 'STARTER', slotOrder: 3 }],
+        })
+        expect(result.players[0]).toMatchObject({ rosterSlot: 'STARTER', slotOrder: 3 })
+    })
+
+    it('makes a player added since the snapshot an unassigned reserve', () => {
+        const team = rosterTeam([rosterPlayer({ id: 'row-2', playerId: 8, rosterSlot: 'STARTER', slotOrder: 2 })])
+        const result = applySnapshotToRoster(team, {
+            formation: '4-4-2',
+            players: [{ playerId: 7, rosterSlot: 'STARTER', slotOrder: 3 }],
+        })
+        expect(result.players[0]).toMatchObject({ rosterSlot: 'RESERVE', slotOrder: 0 })
+    })
+
+    it('leaves out players who were in the snapshot but are no longer on the team', () => {
+        const team = rosterTeam([rosterPlayer({ id: 'row-1', playerId: 7 })])
+        const result = applySnapshotToRoster(team, {
+            formation: '4-4-2',
+            players: [
+                { playerId: 7, rosterSlot: 'SUB', slotOrder: 1 },
+                { playerId: 9, rosterSlot: 'STARTER', slotOrder: 0 },
+            ],
+        })
+        expect(result.players.map(player => player.playerId)).toEqual([7])
+    })
+
+    it('keeps the other fields on the team and on each player', () => {
+        const team = rosterTeam([rosterPlayer()])
+        const result = applySnapshotToRoster(team, {
+            formation: '4-4-2',
+            players: [{ playerId: 7, rosterSlot: 'SUB', slotOrder: 1 }],
+        })
+        expect(result.name).toBe('Gunner Gang')
+        expect(result.players[0].displayName).toBe('Bukayo Saka')
+    })
+
+    it('uses the formation from the snapshot', () => {
+        const team = rosterTeam([rosterPlayer()], '4-4-2')
+        const result = applySnapshotToRoster(team, {
+            formation: '3-5-2',
+            players: [{ playerId: 7, rosterSlot: 'SUB', slotOrder: 1 }],
+        })
+        expect(result.formation).toBe('3-5-2')
+    })
+
+    it('keeps the team formation and resets everyone to reserve when there is no snapshot', () => {
+        const team = rosterTeam(
+            [rosterPlayer({ rosterSlot: 'STARTER', slotOrder: 4 })],
+            '4-3-3'
+        )
+        const result = applySnapshotToRoster(team, null)
+        expect(result.formation).toBe('4-3-3')
+        expect(result.players[0]).toMatchObject({ rosterSlot: 'RESERVE', slotOrder: 0 })
     })
 })

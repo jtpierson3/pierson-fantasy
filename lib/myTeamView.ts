@@ -1,6 +1,8 @@
 import type { ActiveSidelinedInfo } from '@/lib/playerSidelined'
 import { summarizePlayerCompetition, type LeagueBid, type LeagueClaim } from '@/lib/waiverContext'
 import { getWaiverClaimBadge, type WaiverClaimBadge } from '@/lib/waiverClaimStatus';
+import { COMPETITION_TO_FIXTURE_KEY, type GameweekForLockTime } from './gameweekSelection';
+import { mergeLineupWithSnapshot, type SnapshotPlayer } from '@/lib/lineupSnapshot';
 
 export type SidelinedLookup = Record<
     number,
@@ -46,6 +48,12 @@ type PendingClaim = {
     submittedAt: Date
     playerToAdd: { id: number; display_name: string; image_path: string | null }
     playerToDrop: { display_name: string } | null
+}
+
+export type FixtureQueryWindow = {
+    fixtureKeys: string[]
+    rangeStart: Date
+    rangeEnd: Date
 }
 
 export function computeAvailableFunds(
@@ -146,4 +154,41 @@ export function buildClaimStatuses(args: {
             hasForeignBid: competition.hasForeignBid,
         }
     })
+}
+
+export function getFixtureQueryWindow(
+    gameweeks: Pick<GameweekForLockTime, 'competition' | 'startDate' | 'endDate'>[]
+): FixtureQueryWindow | null {
+    if (gameweeks.length === 0) return null
+
+    const fixtureKeys = [...new Set(gameweeks.map(gameweek => COMPETITION_TO_FIXTURE_KEY[gameweek.competition]))]
+    const rangeStart = new Date(Math.min(...gameweeks.map(gameweek => gameweek.startDate.getTime())))
+    const rangeEnd = new Date(Math.max(...gameweeks.map(gameweek => gameweek.endDate.getTime())))
+
+    return { fixtureKeys, rangeStart, rangeEnd }
+}
+
+export function applySnapshotToRoster<
+    Player extends { id: string; playerId: number; rosterSlot: string; slotOrder: number },
+    Team extends { formation: string; players: Player[] },
+>(
+    team: Team,
+    lastSnapshot: { formation: string; players: SnapshotPlayer[] } | null
+): Team {
+    const mergedById = new Map(
+        mergeLineupWithSnapshot(team.players, lastSnapshot?.players ?? null).map(merged => [merged.id, merged])
+    )
+
+    return {
+        ...team,
+        formation: lastSnapshot?.formation ?? team.formation,
+        players: team.players.map(player => {
+            const merged = mergedById.get(player.id)!
+            return {
+                ...player,
+                rosterSlot: merged.rosterSlot as Player['rosterSlot'],
+                slotOrder: merged.slotOrder,
+            }
+        }),
+    }
 }
