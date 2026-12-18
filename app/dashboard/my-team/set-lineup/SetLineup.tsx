@@ -35,7 +35,7 @@ import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
-import { nextOpenOrder } from '@/lib/slotOrder'
+import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
 
@@ -117,84 +117,15 @@ function EmptySlot({ slotId, variant, slot }: {
   )
 }
 
-  function normalizeSlotOrder(players: PlayerWithDetails[], formation: Formation): PlayerWithDetails[] {
-    const slotCount = getFormationSlots(formation).length
-    const updated = [...players]
-
-    // Normalize Starters
-    const starters = updated.filter(p => p.rosterSlot === 'STARTER')
-    const usedStarterSlots = new Set<number>()
-    const startersNeedingSlot: PlayerWithDetails[] = []
-
-    starters.forEach(p => {
-        if (p.slotOrder >= 0 && p.slotOrder < slotCount && !usedStarterSlots.has(p.slotOrder)) {
-            usedStarterSlots.add(p.slotOrder)
-        } else {
-            startersNeedingSlot.push(p)
-        }
-    })
-
-    // assign remaining starters to the first open slot
-    let nextOpenSlot = 0
-    startersNeedingSlot.forEach(p => {
-        while (usedStarterSlots.has(nextOpenSlot) && nextOpenSlot < slotCount) nextOpenSlot++
-        const idx = updated.findIndex(u => u.id === p.id)
-        updated[idx] = { ...updated[idx], slotOrder: nextOpenSlot }
-        usedStarterSlots.add(nextOpenSlot)
-    })
-
-    // Normalize Subs (1-5)
-    const subs = updated.filter(p => p.rosterSlot === 'SUB')
-    const usedSubOrders = new Set<number>()
-    const subsNeedingOrder: PlayerWithDetails[] = []
-
-    subs.forEach(p => {
-        if (p.slotOrder >= 1 && p.slotOrder <= MAX_SUBS && !usedSubOrders.has(p.slotOrder)) {
-            usedSubOrders.add(p.slotOrder)
-        } else {
-            subsNeedingOrder.push(p)
-        }
-    })
-
-    let nextSubOrder = 1
-    subsNeedingOrder.forEach(p => {
-        while (usedSubOrders.has(nextSubOrder)) nextSubOrder++
-        const idx = updated.findIndex(u => u.id === p.id)
-        updated[idx] = { ...updated[idx], slotOrder: nextSubOrder }
-        usedSubOrders.add(nextSubOrder)
-    })
-
-    //Normalize Reserves (1-7)
-    const reserves = updated.filter(p => p.rosterSlot === 'RESERVE')
-    const usedReserveOrders = new Set<number>()
-    const reservesNeedingOrder: PlayerWithDetails[] = []
-
-    reserves.forEach(p => {
-        if (p.slotOrder >= 1 && p.slotOrder <= MAX_RESERVES && !usedReserveOrders.has(p.slotOrder)) {
-            usedReserveOrders.add(p.slotOrder)
-        } else {
-            reservesNeedingOrder.push(p)
-        }
-    })
-
-    let nextReserveOrder = 1
-    reservesNeedingOrder.forEach(p => {
-        while (usedReserveOrders.has(nextReserveOrder)) nextReserveOrder++
-        const idx = updated.findIndex(u => u.id === p.id)
-        updated[idx] = { ...updated[idx], slotOrder: nextReserveOrder }
-        usedReserveOrders.add(nextReserveOrder)
-  })
-
-  return updated
-}
-
 type SelectedPlayer = {
     fp: PlayerWithDetails
 } | null
 
 export default function SetLineup({ team, onUpdate, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
   const [formation, setFormation] = useState<Formation>(team.formation as Formation)
-  const [players, setPlayers] = useState(() => normalizeSlotOrder(team.players, team.formation as Formation))
+  const [players, setPlayers] = useState(() =>
+    normalizeSlotOrder(team.players, getFormationSlots(team.formation as Formation).length)
+  )
   const [activeId, setActiveId] = useState<string | null>(null)
   const saveAction = useAction()
   const runSave = saveAction.run
