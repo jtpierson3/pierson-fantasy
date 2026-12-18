@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
 import MyTeamTabs from '@/app/dashboard/my-team/my-team-tabs/MyTeamTabs'
+import MyTeamEmpty from './my-team-empty/MyTeamEmpty'
 import { redirect } from 'next/navigation'
 import { mergeLineupWithSnapshot } from '@/lib/lineupSnapshot'
 import { selectTargetGameweek } from '@/lib/gameweekSelection'
@@ -51,14 +52,7 @@ async function MyTeamContent() {
   })
 
   if (!fantasyTeam) {
-    return (
-      <div className="p-6">
-        <h1 className="text-xl font-medium text-gray-900 mb-2">My Team</h1>
-        <p className ="text-sm text-gray-500">
-          You dont have a team yet. Talk to an admin to assign you a team.
-        </p>
-      </div>
-    )
+    return <MyTeamEmpty />
   }
 
   const leagueId = fantasyTeam.fantasyLeagueId
