@@ -24,7 +24,10 @@ import {
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '@/app/dashboard/my-team/types'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
+import { Field } from '@/app/components/ui/Field'
 import { Notice } from '@/app/components/ui/Notice'
+import { Select } from '@/app/components/ui/Select'
+import { TextArea } from '@/app/components/ui/TextArea'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
@@ -33,6 +36,7 @@ import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
 import { nextOpenOrder } from '@/lib/slotOrder'
+import styles from './SetLineup.module.css'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -646,7 +650,9 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                   )
                 })}
               </div>
-              {/* Overflow Starters */}
+            </div>
+
+            {/* Overflow Starters */}
             {overflowStarters.length > 0 && (
                 <Card padding="none" className="mt-3 overflow-hidden">
                     <div className="px-3 py-2 bg-warning border-b border-warning-content/30">
@@ -671,23 +677,19 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                     ))}
                 </Card>
             )}
-            </div>
 
             {/* Notes */}
-            <div className="mt-3 bg-white border border-gray-100 rounded-xl overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2 bg-gray-50 border-b border-gray-100">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Notes</p>
+            <Card padding="none" className="mt-3 overflow-hidden">
+              <div className={styles.panelHeader}>
+                <p className="section-label">Notes</p>
                 {notesDirty && (
-                  <button
-                    onClick={saveNotes}
-                    disabled={savingNotes}
-                    className="text-xs px-3 py-1 rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-                  >
+                  <Button size="sm" onClick={saveNotes} disabled={savingNotes}>
                     {savingNotes ? 'Saving...' : 'Save'}
-                  </button>
+                  </Button>
                 )}
               </div>
-              <textarea 
+              <TextArea
+                aria-label="Lineup notes"
                 value={notes}
                 onChange={e => {
                   setNotes(e.target.value)
@@ -695,66 +697,55 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 }}
                 placeholder="Jot down notes about your lineup - injuries to watch, players to consider swapping in..."
                 rows={4}
-                className="w-full px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none resize-none"
+                className="w-full resize-none rounded-none border-0"
               />
               {notesError && (
-                <p className="text-xs text-red-500 px-3 pb-2">{notesError}</p>
+                <p role="alert" className="text-xs text-danger px-3 pb-2">{notesError}</p>
               )}
-            </div>
+            </Card>
           </div>
 
           {/* Player Management Panel*/}
           {selectedPlayer && (
-            <div className="w-64 flex-shrink-0 bg-white border-gray-100 rounded-xl overlow-hidden">
-                <div className="px-3 py-2 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
-                    <p className="text-gray-900">
+            <Card padding="none" className="w-64 flex-shrink-0 overlow-hidden">
+                <div className={styles.panelHeader}>
+                    <p className="text-sm font-medium text-content">
                         {selectedPlayer.fp.player.display_name}
                     </p>
-                    <button
-                        onClick={() => setSelectedPlayer(null)}
-                        className="text-gray-900 hover:text-gray-600"
-                    >
-                        X
-                    </button>
+                    <Button variant="ghost" size="sm" aria-label="Close" onClick={() => setSelectedPlayer(null)}>
+                      X
+                    </Button>
                 </div>
 
                 <div className="p-3 flex flex-col gap-2">
-                    <p className="text-xs text-gray-900 mb-1">Move to:</p>
-
-                    <div>
-                        <select
-                            value={targetSlot}
-                            onChange={e => {
-                                setTargetSlot(e.target.value) 
-                                setReplaceId('')
-                                if (e.target.value === 'STARTER') {
-                                    const allSlots = getFormationSlots(formation)
-                                    const usedIndices = new Set(
-                                        players.filter(p => p.rosterSlot === 'STARTER').map(p => p.slotOrder)
-                                    )
-                                    const nextIdx = allSlots.findIndex((_, i) => !usedIndices.has(i))
-                                    setTargetSlotIndex(nextIdx === -1 ? 0 : nextIdx)
-                                }
-                            }}
-                            className="w-full px-2 py-1.5 text-gray-900 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-600"
-                        >
-                            <option value="">Select slot...</option>
-                            {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'STARTER' && <option value="STARTER">Starter</option>}
-                            {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'SUB' && <option value="SUB">Sub</option>}
-                            {selectedPlayer.fp.rosterSlot !== 'RESERVE' && <option value="RESERVE">Reserve</option>}
-                            {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'IR' && sidelinedByPlayerId[selectedPlayer.fp.player.id] && <option value="IR">IR</option>}
-                        </select>
-                    </div>
+                    <Field label="Move to">
+                      <Select
+                        value={targetSlot}
+                        onChange={e => {
+                          setTargetSlot(e.target.value) 
+                          setReplaceId('')
+                          if (e.target.value === 'STARTER') {
+                            const allSlots = getFormationSlots(formation)
+                            const usedIndices = new Set(
+                              players.filter(p => p.rosterSlot === 'STARTER').map(p => p.slotOrder)
+                            )
+                            const nextIdx = allSlots.findIndex((_, i) => !usedIndices.has(i))
+                            setTargetSlotIndex(nextIdx === -1 ? 0 : nextIdx)
+                          }
+                        }}
+                      >
+                        <option value="">Select slot...</option>
+                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'STARTER' && <option value="STARTER">Starter</option>}
+                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'SUB' && <option value="SUB">Sub</option>}
+                        {selectedPlayer.fp.rosterSlot !== 'RESERVE' && <option value="RESERVE">Reserve</option>}
+                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'IR' && sidelinedByPlayerId[selectedPlayer.fp.player.id] && <option value="IR">IR</option>}
+                      </Select>
+                    </Field>
 
                     {/*Show replace dropdown if slot is full */}
                     {targetSlot === 'STARTER' && starterCount >= 11 && (
-                        <div>
-                            <p className="text-xs text-gray-900 mb-1">Replace Starter:</p>
-                            <select
-                                value={replaceId}
-                                onChange={e => setReplaceId(e.target.value)}
-                                className="w-full px-2 text-gray-900 py-1.5 text-sm border border-gray-200 rounded-lg foucs:outline-none focus:ring-1 focus:ring-green-600"
-                            >
+                        <Field label="Replace Starter">
+                            <Select value={replaceId} onChange={e => setReplaceId(e.target.value)}>
                                 <option value="">Select player...</option>
                                 {starters
                                     .filter(fp => fp.id !== selectedPlayer.fp.id)
@@ -763,18 +754,13 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                                             {fp.player.display_name}
                                         </option>
                                     ))}
-                            </select>
-                        </div>
+                            </Select>
+                        </Field>
                     )}
 
                     {targetSlot === 'SUB' && subCount >= 5 && (
-                        <div>
-                            <p className="text-xs text-gray-900 mb-1">Replace Sub:</p>
-                            <select
-                                value={replaceId}
-                                onChange={e => setReplaceId(e.target.value)}
-                                className="w-full px-2 text-gray-900 py-1.5 text-sm border border-gray-200 rounded-lg foucs:outline-none focus:ring-1 focus:ring-green-600"
-                            >
+                        <Field label="Replace Sub">
+                            <Select value={replaceId} onChange={e => setReplaceId(e.target.value)}>
                                 <option value="">Select player...</option>
                                 {subs
                                     .filter(fp => fp.id !== selectedPlayer.fp.id)
@@ -783,47 +769,48 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                                             {fp.player.display_name}
                                         </option>
                                     ))}
-                            </select>
-                        </div>
+                            </Select>
+                        </Field>
                     )}
 
-                    <button
-                        onClick={() => {
-                            if (!targetSlot) return
-                            const needsReplace = 
-                                (targetSlot === 'STARTER' && starterCount >= 11) ||
-                                (targetSlot === 'SUB' && subCount >= 5)
-                            if (needsReplace && !replaceId) return
-                            movePlayers(
-                                selectedPlayer.fp.id, 
-                                targetSlot, 
-                                replaceId || undefined,
-                                targetSlot === 'STARTER' ? targetSlotIndex : undefined
-                            )
-                            setSelectedPlayer(null)
-                            setTargetSlot('')
-                            setReplaceId('')
-                        }}
-                        disabled={
-                            !targetSlot || 
-                            (targetSlot === 'STARTER' && starterCount >= 11 && !replaceId) ||
-                            (targetSlot === 'SUB' && subCount >= 5 && !replaceId)
-                        }
-                        className="w-full py-2 text-sm rounded-lg bg-green-800 text-white hover:bg-green-700 transition-colors disabled:opacity-50 font-medium"
+                    <Button
+                      className="w-full"
+                      onClick={() => {
+                        if (!targetSlot) return
+                        const needsReplace = 
+                          (targetSlot === 'STARTER' && starterCount >= 11) ||
+                          (targetSlot === 'SUB' && subCount >= 5)
+                        if (needsReplace && !replaceId) return
+                        movePlayers(
+                          selectedPlayer.fp.id, 
+                          targetSlot, 
+                          replaceId || undefined,
+                          targetSlot === 'STARTER' ? targetSlotIndex : undefined
+                        )
+                        setSelectedPlayer(null)
+                        setTargetSlot('')
+                        setReplaceId('')
+                      }}
+                      disabled={
+                        !targetSlot || 
+                          (targetSlot === 'STARTER' && starterCount >= 11 && !replaceId) ||
+                          (targetSlot === 'SUB' && subCount >= 5 && !replaceId)
+                      }
                     >
-                        Confirm
-                    </button>
+                      Confirm
+                    </Button>
 
-                    <button
+                    <Button
+                      variant="danger"
                       onClick={handleDrop}
                       disabled={dropAction.pending}
-                      className="w-full py-2 text-sm rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition-colors disabled:opacity-50 font-medium"
+                      className="w-full"
                     >
                       {dropAction.pending ? 'Dropping...' : 'Drop Player'}
-                    </button>
-                    {dropAction.error && <p className="text-xs text-red-600">{dropAction.error}</p>}
+                    </Button>
+                    {dropAction.error && <p role="alert" className="text-xs text-danger">{dropAction.error}</p>}
                 </div>
-            </div>
+            </Card>
           )}
           
 

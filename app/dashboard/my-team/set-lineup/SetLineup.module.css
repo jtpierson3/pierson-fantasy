@@ -1,0 +1,5 @@
+@reference '../../../globals.css';
+
+.panelHeader {
+    @apply flex items-center justify-between border-b border-line bg-surface-sunken px-3 py-2;
+}
