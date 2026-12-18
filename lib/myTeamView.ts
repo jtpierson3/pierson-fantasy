@@ -1,5 +1,6 @@
 import type { ActiveSidelinedInfo } from '@/lib/playerSidelined'
-import { summarizePlayerCompetition, type LeagueBid } from '@/lib/waiverContext';
+import { summarizePlayerCompetition, type LeagueBid, type LeagueClaim } from '@/lib/waiverContext'
+import { getWaiverClaimBadge, type WaiverClaimBadge } from '@/lib/waiverClaimStatus';
 
 export type SidelinedLookup = Record<
     number,
@@ -22,6 +23,29 @@ type PendingBid = {
     playerId: number
     amount: number
     player: { display_name: string; image_path: string | null }
+}
+
+export type ClaimStatus = {
+    id: string
+    rank: number
+    status: string
+    submittedAt: string
+    player: { id: number; display_name: string; image_path: string | null }
+    playerToDrop: { display_name: string } | null
+    badge: WaiverClaimBadge
+    currentHighBid: number | null
+    currentHighBidderName: string | null
+    myBidAmount: number | null
+    hasForeignBid: boolean
+}
+
+type PendingClaim = {
+    id: string
+    rank: number
+    status: string
+    submittedAt: Date
+    playerToAdd: { id: number; display_name: string; image_path: string | null }
+    playerToDrop: { display_name: string } | null
 }
 
 export function computeAvailableFunds(
@@ -70,6 +94,56 @@ export function buildBidStatuses(args: {
             currentHighAmount: competition.highBid?.amount ?? bid.amount,
             currentHighBidderName: competition.highBid?.fantasyTeamName ?? myTeam.name,
             isWinning: competition.highBid?.fantasyTeamId === myTeam.id,
+        }
+    })
+}
+
+export function buildClaimStatuses(args: {
+    myTeamId: string
+    claims: PendingClaim[]
+    leagueClaims: LeagueClaim[]
+    leagueBids: LeagueBid[]
+    waiverOrder: Map<string, number>
+}): ClaimStatus[] {
+    const { myTeamId, claims, leagueClaims, leagueBids, waiverOrder } = args
+    const lastInLine = Number.MAX_SAFE_INTEGER
+    const myWaiverPriority = waiverOrder.get(myTeamId) ?? lastInLine
+
+    return claims.map(claim => {
+        const competition = summarizePlayerCompetition({
+            myTeamId,
+            playerId: claim.playerToAdd.id,
+            leagueClaims,
+            leagueBids,
+        })
+
+        const badge = getWaiverClaimBadge({
+            myWaiverPriority,
+            competingClaimPriorities: competition.competingClaimTeamIds.map(
+                teamId => waiverOrder.get(teamId) ?? lastInLine
+            ),
+            hasForeignBid: competition.hasForeignBid,
+            projectedBidWinnerIsMe: competition.projectedBidWinnerIsMe,
+        })
+
+        return {
+            id: claim.id,
+            rank: claim.rank,
+            status: claim.status,
+            submittedAt: claim.submittedAt.toISOString(),
+            player: {
+                id: claim.playerToAdd.id,
+                display_name: claim.playerToAdd.display_name,
+                image_path: claim.playerToAdd.image_path,
+            },
+            playerToDrop: claim.playerToDrop
+                ? { display_name: claim.playerToDrop.display_name }
+                : null,
+            badge,
+            currentHighBid: competition.highBid?.amount ?? null,
+            currentHighBidderName: competition.highBid?.fantasyTeamName ?? null,
+            myBidAmount: competition.myBid?.amount ?? null,
+            hasForeignBid: competition.hasForeignBid,
         }
     })
 }

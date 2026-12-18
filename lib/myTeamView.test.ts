@@ -1,9 +1,10 @@
 import {
     buildBidStatuses,
+    buildClaimStatuses,
     buildSidelinedLookup,
     computeAvailableFunds,
 } from './myTeamView'
-import type { LeagueBid } from '@/lib/waiverContext'
+import type { LeagueBid, LeagueClaim } from '@/lib/waiverContext'
 
 describe('computeAvailableFunds', () => {
     it('subtracts the total of the pending bids from the balance', () => {
@@ -167,5 +168,127 @@ describe('buildBidStatuses', () => {
             leagueBids: [],
         })
         expect(statuses.map(status => status.id)).toEqual(['bid-1', 'bid-2'])
+    })
+})
+
+function pendingClaim(overrides: Partial<Parameters<typeof buildClaimStatuses>[0]['claims'][number]> = {}) {
+    return {
+        id: 'claim-1',
+        rank: 1,
+        status: 'pending',
+        submittedAt: new Date('2026-12-14T15:30:00.000Z'),
+        playerToAdd: { id: 7, display_name: 'Bukayo Saka', image_path: 'https://example.com/saka.png' },
+        playerToDrop: { display_name: 'Kai Havertz' },
+        ...overrides
+    }
+}
+
+function leagueClaim(overrides: Partial<LeagueClaim> = {}): LeagueClaim {
+    return { playerToAddId: 7, fantasyTeamId: 'team-other', ...overrides}
+}
+
+const waiverOrder = new Map([['team-me', 1], ['team-other', 2]])
+
+function claimStatusesFor(overrides: Partial<Parameters<typeof buildClaimStatuses>[0]> = {}) {
+    return buildClaimStatuses({
+        myTeamId: 'team-me',
+        claims: [pendingClaim()],
+        leagueClaims: [],
+        leagueBids: [],
+        waiverOrder,
+        ...overrides,
+    })
+}
+
+describe('buildClaimStatuses', () => {
+    it('copies the claim and the player details into the status', () => {
+        const [status] = claimStatusesFor()
+        expect(status).toEqual({
+            id: 'claim-1',
+            rank: 1,
+            status: 'pending',
+            submittedAt: '2026-12-14T15:30:00.000Z',
+            player: { id: 7, display_name: 'Bukayo Saka', image_path: 'https://example.com/saka.png' },
+            playerToDrop: { display_name: 'Kai Havertz' },
+            badge: 'only-claim',
+            currentHighBid: null,
+            currentHighBidderName: null,
+            myBidAmount: null,
+            hasForeignBid: false,
+        })
+    })
+
+    it('keeps playerToDrop null when the claim drops nobody', () => {
+        const [status] = claimStatusesFor({ claims: [pendingClaim({ playerToDrop: null })] })
+        expect(status.playerToDrop).toBeNull()
+    })
+
+    it('is leading when anohter team wants the player but is later in the waiver line', () => {
+        const [status] = claimStatusesFor({ leagueClaims: [leagueClaim()] })
+        expect(status.badge).toBe('leading')
+    })
+
+    it('is losing when another team wants the player and is earlier in the waiver line', () => {
+        const [status] = claimStatusesFor({
+            leagueClaims: [leagueClaim()],
+            waiverOrder: new Map([['team-other', 1], ['team-me', 2]]),
+        })
+        expect(status.badge).toBe('losing')
+    })
+
+    it('puts a team that is missing from the waiver order last in line', () => {
+        const meMissing = claimStatusesFor({
+            leagueClaims: [leagueClaim()],
+            waiverOrder: new Map([['team-other', 1]]),
+        })
+        const otherMissing = claimStatusesFor({
+            leagueClaims: [leagueClaim()],
+            waiverOrder: new Map([['team-me', 1]]),
+        })
+        expect(meMissing[0].badge).toBe('losing')
+        expect(otherMissing[0].badge).toBe('leading')
+    })
+
+    it('is losing to a bid when another team has the highest bid on the player', () => {
+        const [status] = claimStatusesFor({
+            leagueBids: [leagueBid({ amount: 5_000_000, fantasyTeamId: 'team-other', fantasyTeamName: 'Toon Army' })]
+        })
+        expect(status.badge).toBe('losing-to-bid')
+        expect(status.hasForeignBid).toBe(true)
+        expect(status.currentHighBid).toBe(5_000_000)
+        expect(status.currentHighBidderName).toBe('Toon Army')
+        expect(status.myBidAmount).toBeNull()
+    })
+
+    it('shows my own bid when I hold the highest bid on the player', () => {
+        const [status] = claimStatusesFor({
+            leagueBids: [
+                leagueBid({ amount: 3_000_000 }),
+                leagueBid({ amount: 2_000_000, fantasyTeamId: 'team-other', fantasyTeamName: 'Toon Army' }),
+            ],
+        })
+        expect(status.hasForeignBid).toBe(false)
+        expect(status.myBidAmount).toBe(3_000_000)
+        expect(status.currentHighBid).toBe(3_000_000)
+        expect(status.currentHighBidderName).toBe('Gunner Gang')
+    })
+
+    it('ignores claims and bids on other players', () => {
+        const [status] = claimStatusesFor({
+            leagueClaims: [leagueClaim({ playerToAddId: 8 })],
+            leagueBids: [leagueBid({ playerId: 8, amount: 9_000_000, fantasyTeamId: 'team-other', fantasyTeamName: 'Toon Army' })],
+        })
+        expect(status.badge).toBe('only-claim')
+        expect(status.hasForeignBid).toBe(false)
+    })
+
+    it('returns one status per claim, in the order given', () => {
+        const statuses = claimStatusesFor({
+            claims: [
+                pendingClaim({ id: 'claim-1', rank: 1 }),
+                pendingClaim({ id: 'claim-2', rank: 2 }),
+            ],
+        })
+        expect(statuses.map(status => status.id)).toEqual(['claim-1', 'claim-2'])
     })
 })
