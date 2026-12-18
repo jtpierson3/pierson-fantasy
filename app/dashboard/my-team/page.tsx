@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
-import MyTeam from './myTeam'
+import MyTeamTabs from '@/app/dashboard/my-team/my-team-tabs/MyTeamTabs'
 import { redirect } from 'next/navigation'
 import { mergeLineupWithSnapshot } from '@/lib/lineupSnapshot'
 import { selectTargetGameweek } from '@/lib/gameweekSelection'
@@ -248,7 +248,7 @@ async function MyTeamContent() {
   const lockedFunds = myBidsRaw.reduce((sum, b) => sum + b.amount, 0)
   const availableFunds = fantasyTeam.fundsBalance - lockedFunds
 
-  return <MyTeam 
+  return <MyTeamTabs
     fantasyTeam={teamForLineup} 
     myClaims={myClaims} 
     myBids={myBids}

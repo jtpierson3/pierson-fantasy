@@ -35,7 +35,7 @@ type Props = {
     sidelinedByPlayerId: Record<number, { category: string; typeName: string; endDate: string | null }>
 }
 
-export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
+export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFunds, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
     const router = useRouter()
     const searchParams = useSearchParams()
 
