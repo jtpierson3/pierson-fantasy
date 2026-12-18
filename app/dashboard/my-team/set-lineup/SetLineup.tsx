@@ -23,6 +23,7 @@ import {
 } from '@/lib/formations'
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '@/app/dashboard/my-team/types'
 import { Button } from '@/app/components/ui/Button'
+import { Card } from '@/app/components/ui/Card'
 import { Notice } from '@/app/components/ui/Notice'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
@@ -82,13 +83,13 @@ function EmptySlot({ slotId, variant, slot }: {
         ref={setNodeRef}
         className={`w-14 h-14 rounded-full border-2 border-dashed flex items-center justify-center transition-colors ${
           isOver
-            ? 'border-white bg-white/20'
-            : 'border-white/40 bg-white/10'
+            ? 'border-pitch-content bg-pitch-content/20'
+            : 'border-pitch-content/40 bg-pitch-content/10'
         }`}
       >
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-white/60 text-lg leading-none">+</span>
-          <span className="text-white/40 text-xs">{label}</span>
+          <span className="text-pitch-content/60 text-lg leading-none">+</span>
+          <span className="text-pitch-content/40 text-xs">{label}</span>
         </div>
       </div>
     )
@@ -97,16 +98,16 @@ function EmptySlot({ slotId, variant, slot }: {
   return (
     <div
       ref={setNodeRef}
-      className={`flex items-center gap-3 px-3 py-2 border-b border-gray-50 transition-colors ${
-        isOver ? 'bg-green-50' : 'bg-white'
+      className={`flex items-center gap-3 px-3 py-2 border-b border-line transition-colors ${
+        isOver ? 'bg-success' : 'bg-surface'
       }`}
     >
       <div className={`w-6 h-6 rounded-full border-2 border-dashed flex items-center justify-center flex-shrink-0 ${
-        isOver ? 'border-green-400' : 'border-gray-300'
+        isOver ? 'border-accent' : 'border-content-muted/50'
       }`}>
-        <span className={`text-xs leading-none ${isOver ? 'text-green-500' : 'text-gray-300'}`}>+</span>
+        <span className={`text-xs leading-none ${isOver ? 'text-accent' : 'text-content-muted/50'}`}>+</span>
       </div>
-      <span className="text-xs text-gray-300">{label}</span>
+      <span className="text-xs text-content-muted/50">{label}</span>
     </div>
   )
 }
@@ -595,25 +596,22 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
         <div className="flex gap-4">
           {/* Pitch */}
           <div className="flex-1">
-            <div
-              className="relative rounded-xl overflow-hidden"
-              style={{ background: 'linear-gradient(180deg, #2d7a3a 0%, #1e5c29 100%)' }}
-            >
+            <div className="pitch-surface relative rounded-xl overflow-hidden">
               {/* Pitch markings */}
               <svg
                 className="absolute inset-0 w-full h-full"
                 viewBox="0 0 400 500"
                 preserveAspectRatio="none"
               >
-                <line x1="0" y1="250" x2="400" y2="250" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <circle cx="200" cy="250" r="50" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <rect x="100" y="20" width="200" height="100" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <rect x="150" y="20" width="100" height="40" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <rect x="10" y="10" width="380" height="480" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
+                <line x1="0" y1="250" x2="400" y2="250" className="stroke-pitch-content/20" strokeWidth="1" />
+                <circle cx="200" cy="250" r="50" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
+                <rect x="100" y="20" width="200" height="100" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
+                <rect x="150" y="20" width="100" height="40" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
+                <rect x="10" y="10" width="380" height="480" fill="none" className="stroke-pitch-content/30" strokeWidth="1" />
               </svg>
 
               {/* Players / empty slots */}
-              <div className="relative z-10 py-4 px-2" style={{ minHeight: '400px' }}>
+              <div className="relative z-10 py-4 px-2 min-h-[400px]">
                 {assignedRows.map(row => {
                   return (
                     <div key={row.label} className="flex justify-around items-center py-3">
@@ -650,9 +648,9 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
               </div>
               {/* Overflow Starters */}
             {overflowStarters.length > 0 && (
-                <div className="mt-3 bg-yellow-50 border border-yellow-200 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-yellow-100 border-b border-yellow-200">
-                        <p className="text-xs font-medium text-yellow-700 uppercase tracking-wide">
+                <Card padding="none" className="mt-3 overflow-hidden">
+                    <div className="px-3 py-2 bg-warning border-b border-warning-content/30">
+                        <p className="text-xs font-medium text-warning-content uppercase tracking-wide">
                             Does Not Fit Formation: ({overflowStarters.length})
                         </p>
                     </div>
@@ -671,7 +669,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                             />
                         </DraggableWrapper>
                     ))}
-                </div>
+                </Card>
             )}
             </div>
 
