@@ -1,15 +1,19 @@
+import { redirect } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
 import MyTeamTabs from '@/app/dashboard/my-team/my-team-tabs/MyTeamTabs'
 import MyTeamEmpty from '@/app/dashboard/my-team/my-team-empty/MyTeamEmpty'
-import { redirect } from 'next/navigation'
-import { mergeLineupWithSnapshot } from '@/lib/lineupSnapshot'
-import { selectTargetGameweek } from '@/lib/gameweekSelection'
+import { computeGameweekLockTimes, selectTargetGameweek } from '@/lib/gameweekSelection'
 import { getActiveSidelinedForPlayers } from '@/lib/playerSidelined'
-import { getWaiverClaimBadge } from '@/lib/waiverClaimStatus'
 import { getWaiverPriorityOrder } from '@/lib/waiverPriorityOrder'
-import { computeGameweekLockTimes, COMPETITION_TO_FIXTURE_KEY } from '@/lib/gameweekSelection'
-import { summarizePlayerCompetition } from '@/lib/waiverContext'
+import {
+    applySnapshotToRoster,
+    buildBidStatuses,
+    buildClaimStatuses,
+    buildSidelinedLookup,
+    computeAvailableFunds,
+    getFixtureQueryWindow,
+} from '@/lib/myTeamView'
 
 export default async function MyTeamContainer() {
   const { userId } = await auth()
@@ -71,16 +75,6 @@ export default async function MyTeamContainer() {
   ])
 
   const waiverOrder = getWaiverPriorityOrder(leagueTeams)
-  const myWaiverPos = waiverOrder.get(fantasyTeam.id) ?? Number.MAX_SAFE_INTEGER
-
-  const sidelinedByPlayerId: Record<number, { category: string; typeName: string; endDate: string | null }> = {}
-  for (const [playerId, info] of sidelinedMap.entries()) {
-    sidelinedByPlayerId[playerId] ={
-      category: info.category,
-      typeName: info.typeName,
-      endDate: info.endDate?.toISOString() ?? null,
-    }
-  }
 
   const contestedPlayerIds = [
     ...new Set([
@@ -88,10 +82,7 @@ export default async function MyTeamContainer() {
       ...myBidsRaw.map(b => b.playerId),
     ])
   ]
-
-  const fixtureKeys = [...new Set(allGameweeks.map(gw => COMPETITION_TO_FIXTURE_KEY[gw.competition]))]
-  const rangeStart = allGameweeks.reduce<Date | null>((min, gw) => (min === null || gw.startDate < min ? gw.startDate : min), null)
-  const rangeEnd = allGameweeks.reduce<Date | null>((max, gw) => (max === null || gw.endDate > max ? gw.endDate : max), null)
+  const fixtureWindow = getFixtureQueryWindow(allGameweeks)
 
   const [leagueClaims, leagueBidsRaw, fixtureKickoffs] = await Promise.all([
     contestedPlayerIds.length === 0
@@ -116,14 +107,14 @@ export default async function MyTeamContainer() {
           orderBy: { amount: 'desc' },
           select: { playerId: true, amount: true, fantasyTeamId: true, fantasyTeam: { select: { name: true } } },
       }),
-    rangeStart && rangeEnd
+    fixtureWindow
       ? prisma.fixture.findMany({
-          where: {
-            competition: { in: fixtureKeys },
-            kickoff: { gte: rangeStart, lte: rangeEnd },
-          },
-          select: { kickoff: true, competition: true },
-      })
+            where: {
+                competition: { in: fixtureWindow.fixtureKeys },
+                kickoff: { gte: fixtureWindow.rangeStart, lte: fixtureWindow.rangeEnd },
+            },
+            select: { kickoff: true, competition: true },
+        })
       : Promise.resolve([]),
   ])
 
@@ -134,43 +125,6 @@ export default async function MyTeamContainer() {
     fantasyTeamName: b.fantasyTeam.name,
   }))
 
-  const myClaims = myClaimsRaw.map(claim => {
-    const comp = summarizePlayerCompetition({
-      myTeamId: fantasyTeam.id,
-      playerId: claim.playerToAddId,
-      leagueClaims,
-      leagueBids,
-    })
-
-    const badge = getWaiverClaimBadge({
-      myWaiverPriority: myWaiverPos,
-      competingClaimPriorities: comp.competingClaimTeamIds.map(id => waiverOrder.get(id) ?? Number.MAX_SAFE_INTEGER),
-      hasForeignBid: comp.hasForeignBid,
-      projectedBidWinnerIsMe: comp.projectedBidWinnerIsMe,
-    })
-
-    return {
-      id: claim.id,
-      rank: claim.rank,
-      status: claim.status,
-      submittedAt: claim.submittedAt.toISOString(),
-      player: {
-        id: claim.playerToAdd.id,
-        display_name: claim.playerToAdd.display_name,
-        image_path: claim.playerToAdd.image_path,
-      },
-      playerToDrop: claim.playerToDrop
-        ? { display_name: claim.playerToDrop.display_name }
-        : null,
-      badge,
-      hasOtherClaims: comp.competingClaimTeamIds.length > 0,
-      currentHighBid: comp.highBid?.amount ?? null,
-      currentHighBidderName: comp.highBid?.fantasyTeamName ?? null,
-      myBidAmount: comp.myBid?.amount ?? null,
-      hasForeignBid: comp.hasForeignBid,
-    }
-  })
-
   const gameweeksWithLockInfo = computeGameweekLockTimes(allGameweeks, fixtureKickoffs)
   const targetGameweekInfo = selectTargetGameweek(gameweeksWithLockInfo, new Date())
   const targetGameweek = targetGameweekInfo
@@ -178,62 +132,21 @@ export default async function MyTeamContainer() {
     : null
   const targetGameweekLockTime = targetGameweekInfo?.lockTime ?? null
 
-  const mergedPlayers = mergeLineupWithSnapshot(
-    fantasyTeam.players.map(p => ({ id: p.id, playerId: p.playerId })),
-    lastSnapshot?.players.map(p => ({
-      playerId: p.playerId,
-      rosterSlot: p.rosterSlot,
-      slotOrder: p.slotOrder,
-    })) ?? null
+  return (
+    <MyTeamTabs
+        fantasyTeam={applySnapshotToRoster(fantasyTeam, lastSnapshot)}
+        myClaims={buildClaimStatuses({
+            myTeamId: fantasyTeam.id,
+            claims: myClaimsRaw,
+            leagueClaims,
+            leagueBids,
+            waiverOrder,
+        })}
+        myBids={buildBidStatuses({ myTeam: fantasyTeam, bids: myBidsRaw, leagueBids })}
+        availableFunds={computeAvailableFunds(fantasyTeam.fundsBalance, myBidsRaw)}
+        targetGameweek={targetGameweek}
+        targetGameweekLockTime={targetGameweekLockTime?.toISOString() ?? null}
+        sidelinedByPlayerId={buildSidelinedLookup(sidelinedMap)}
+    />
   )
-
-  // Merge the computed rosterSlot/slotOrder back onto the full player objects
-  // (mreged players only has ids/ slot info, we need full player+team data for render)
-  const mergedFantasyTeamPlayers = fantasyTeam.players.map(p => {
-    const merged = mergedPlayers.find(m => m.id === p.id)
-    return {
-      ...p,
-      rosterSlot: (merged?.rosterSlot ?? p.rosterSlot) as typeof p.rosterSlot,
-      slotOrder: merged?.slotOrder ?? p.slotOrder
-    }
-  })
-
-  const teamForLineup = {
-    ...fantasyTeam,
-    players: mergedFantasyTeamPlayers,
-    formation: lastSnapshot?.formation ?? fantasyTeam.formation,
-  }
-
-  const myBids = myBidsRaw.map(bid => {
-    const comp = summarizePlayerCompetition({
-      myTeamId: fantasyTeam.id,
-      playerId: bid.playerId,
-      leagueClaims: [],
-      leagueBids,
-    })
-
-    return {
-      id: bid.id,
-      playerId: bid.playerId,
-      playerName: bid.player.display_name,
-      playerImage: bid.player.image_path,
-      myAmount: bid.amount,
-      currentHighAmount: comp.highBid?.amount ?? bid.amount,
-      currentHighBidderName: comp.highBid?.fantasyTeamName ?? fantasyTeam.name,
-      isWinning: comp.highBid?.fantasyTeamId === fantasyTeam.id,
-    }
-  })
-
-  const lockedFunds = myBidsRaw.reduce((sum, b) => sum + b.amount, 0)
-  const availableFunds = fantasyTeam.fundsBalance - lockedFunds
-
-  return <MyTeamTabs
-    fantasyTeam={teamForLineup} 
-    myClaims={myClaims} 
-    myBids={myBids}
-    availableFunds={availableFunds}
-    targetGameweek={targetGameweek}
-    targetGameweekLockTime={targetGameweekLockTime?.toISOString() ?? null}
-    sidelinedByPlayerId={sidelinedByPlayerId}
-  />
 }
