@@ -707,7 +707,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
 
           {/* Player Management Panel*/}
           {selectedPlayer && (
-            <Card padding="none" className="w-64 flex-shrink-0 overlow-hidden">
+            <Card padding="none" className="w-64 flex-shrink-0 overflow-hidden">
                 <div className={styles.panelHeader}>
                     <p className="text-sm font-medium text-content">
                         {selectedPlayer.fp.player.display_name}
@@ -817,11 +817,9 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
           {/* Subs + Reserves + IR */}
           <div className="w-56 flex flex-col gap-4">
             {/* Subs */}
-            <div className="bg-white border border-gray-100 rounded-xl overflow-hidden">
-              <div className="px-3 py-2 bg-gray-50 border-b border-gray-100">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-                  Subs ({subs.length}/5)
-                </p>
+            <Card padding="none" className="overflow-hidden">
+              <div className={styles.panelHeader}>
+                <p className="section-label">Subs ({subs.length}/5)</p>
               </div>
               {subs.map(fp => 
                 <DraggableWrapper
@@ -841,14 +839,12 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
               {Array.from({ length: Math.max(0, 5 - subs.length) }, (_, i) => (
                 <EmptySlot key={`sub-${subs.length + i}`} slotId={`sub-${subs.length + i}`} variant="list" />
               ))}
-            </div>
+            </Card>
 
             {/* Reserves */}
-            <div className="bg-white border border-gray-100 rounded-xl overflow-hidden">
-              <div className="px-3 py-2 bg-gray-50 border-b border-gray-100">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-                  Reserves ({reserves.length}/7)
-                </p>
+            <Card padding="none" className="overflow-hidden">
+              <div className={styles.panelHeader}>
+                <p className="section-label">Reserves ({reserves.length}/7)</p>
               </div>
               {reserves.map(fp => 
                 <DraggableWrapper
@@ -868,14 +864,12 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
               {Array.from({ length: Math.max(0, 7 - reserves.length) }, (_, i) => (
                 <EmptySlot key={`reserve-${reserves.length + i}`} slotId={`reserve-${reserves.length + i}`} variant="list" />
               ))}
-            </div>
+            </Card>
 
             {/* IR */}
-            <div className="bg-white border border-gray-100 rounded-xl overflow-hidden">
-              <div className="px-3 py-2 bg-gray-50 border-b border-gray-100">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-                  IR ({ir.length}/4)
-                </p>
+            <Card padding="none" className="overflow-hidden">
+              <div className={styles.panelHeader}>
+                <p className="section-label">IR ({ir.length}/4)</p>
               </div>
               {ir.map(fp => 
                 <DraggableWrapper
@@ -895,7 +889,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
               {Array.from({ length: Math.max(0, 4 - ir.length) }, (_, i) => (
                 <EmptySlot key={`ir-${ir.length + i}`} slotId={`ir-${ir.length + i}`} variant="list" />
               ))}
-            </div>
+            </Card>
           </div>
         </div>
       </div>
