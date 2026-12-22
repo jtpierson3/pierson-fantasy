@@ -8,7 +8,6 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
-  useDroppable,
   type DragStartEvent,
   type DragEndEvent,
 } from '@dnd-kit/core'
@@ -38,7 +37,8 @@ import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
-import { formatCountdown, isEligible, slotLabel } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
+import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
+import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slot/LineupEmptySlot'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -46,55 +46,6 @@ type Props = {
   targetGameweek: TargetGameweek
   targetGameweekLockTime: string | null
   sidelinedByPlayerId: SidelinedLookup
-}
-
-// Droppable empty slot
-function EmptySlot({ slotId, variant, slot }: { 
-    slotId: string 
-    variant: 'pitch' | 'list'
-    slot?: FormationSlot
-}) {
-  const { setNodeRef, isOver } = useDroppable({ id: slotId })
-
-  const label = slot
-    ? slot.type === 'fixed'
-        ? slot.position
-        : slot.label
-    : slotLabel(slotId)
-
-  if (variant === 'pitch') {
-    return (
-      <div
-        ref={setNodeRef}
-        className={`w-14 h-14 rounded-full border-2 border-dashed flex items-center justify-center transition-colors ${
-          isOver
-            ? 'border-pitch-content bg-pitch-content/20'
-            : 'border-pitch-content/40 bg-pitch-content/10'
-        }`}
-      >
-        <div className="flex flex-col items-center gap-0.5">
-          <span className="text-pitch-content/60 text-lg leading-none">+</span>
-          <span className="text-pitch-content/40 text-xs">{label}</span>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div
-      ref={setNodeRef}
-      className={`flex items-center gap-3 px-3 py-2 border-b border-line transition-colors ${
-        isOver ? 'bg-success' : 'bg-surface'
-      }`}
-    >
-      <div className={`w-6 h-6 rounded-full border-2 border-dashed flex items-center justify-center flex-shrink-0 ${
-        isOver ? 'border-accent' : 'border-content-muted/50'
-      }`}>
-        <span className={`text-xs leading-none ${isOver ? 'text-accent' : 'text-content-muted/50'}`}>+</span>
-      </div>
-      <span className="text-xs text-content-muted/50">{label}</span>
-    </div>
-  )
 }
 
 type SelectedPlayer = {
@@ -460,7 +411,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                                         sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
                                     />
                                 </DraggableWrapper>
-                                : <EmptySlot key={slotId} slotId={slotId} variant="pitch" slot={slot}/>
+                                : <LineupEmptySlot key={slotId} slotId={slotId} variant="pitch" slot={slot}/>
                         })}
                     </div>
                   )
@@ -653,7 +604,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 </DraggableWrapper>
               )}
               {Array.from({ length: Math.max(0, 5 - subs.length) }, (_, i) => (
-                <EmptySlot key={`sub-${subs.length + i}`} slotId={`sub-${subs.length + i}`} variant="list" />
+                <LineupEmptySlot key={`sub-${subs.length + i}`} slotId={`sub-${subs.length + i}`} variant="list" />
               ))}
             </Card>
 
@@ -678,7 +629,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 </DraggableWrapper>
               )}
               {Array.from({ length: Math.max(0, 7 - reserves.length) }, (_, i) => (
-                <EmptySlot key={`reserve-${reserves.length + i}`} slotId={`reserve-${reserves.length + i}`} variant="list" />
+                <LineupEmptySlot key={`reserve-${reserves.length + i}`} slotId={`reserve-${reserves.length + i}`} variant="list" />
               ))}
             </Card>
 
@@ -703,7 +654,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 </DraggableWrapper>
               )}
               {Array.from({ length: Math.max(0, 4 - ir.length) }, (_, i) => (
-                <EmptySlot key={`ir-${ir.length + i}`} slotId={`ir-${ir.length + i}`} variant="list" />
+                <LineupEmptySlot key={`ir-${ir.length + i}`} slotId={`ir-${ir.length + i}`} variant="list" />
               ))}
             </Card>
           </div>
