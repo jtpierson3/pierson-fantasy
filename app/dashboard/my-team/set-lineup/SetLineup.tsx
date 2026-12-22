@@ -39,6 +39,7 @@ import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
 import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slot/LineupEmptySlot'
+import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupNotes'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -251,30 +252,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
     starters
   )
 
-  const [notes, setNotes] = useState(team.lineupNotes ?? '')
-  const [savingNotes, setSavingNotes] = useState(false)
-  const [notesDirty, setNotesDirty] = useState(false)
-  const [notesError, setNotesError] = useState<string | null>()
-
-  const saveNotes = async () => {
-    setSavingNotes(true)
-    setNotesError(null)
-    try {
-      const res = await fetch('/api/my-team/notes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fantasyTeamId: team.id, notes })
-      })
-      if (!res.ok) throw new Error('Failed to save notes')
-      setNotesDirty(false)
-    } catch (err) {
-      setNotesError('Failed to save = try again')
-      console.error('Save Notes Error:', err)
-    } finally {
-      setSavingNotes(false)
-    }
-  }
-
   const handleDrop = useCallback(async () => {
     if (!selectedPlayer) return
     const confirmed = window.confirm(`Drop ${selectedPlayer.fp.player.display_name} from your roster`)
@@ -445,31 +422,7 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 </Card>
             )}
 
-            {/* Notes */}
-            <Card padding="none" className="mt-3 overflow-hidden">
-              <div className={styles.panelHeader}>
-                <p className="section-label">Notes</p>
-                {notesDirty && (
-                  <Button size="sm" onClick={saveNotes} disabled={savingNotes}>
-                    {savingNotes ? 'Saving...' : 'Save'}
-                  </Button>
-                )}
-              </div>
-              <TextArea
-                aria-label="Lineup notes"
-                value={notes}
-                onChange={e => {
-                  setNotes(e.target.value)
-                  setNotesDirty(true)
-                }}
-                placeholder="Jot down notes about your lineup - injuries to watch, players to consider swapping in..."
-                rows={4}
-                className="w-full resize-none rounded-none border-0"
-              />
-              {notesError && (
-                <p role="alert" className="text-xs text-danger px-3 pb-2">{notesError}</p>
-              )}
-            </Card>
+            <LineupNotes teamId={team.id} initialNotes={team.lineupNotes ?? ''} />
           </div>
 
           {/* Player Management Panel*/}
