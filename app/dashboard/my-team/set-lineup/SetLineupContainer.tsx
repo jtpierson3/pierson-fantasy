@@ -30,7 +30,7 @@ import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/
 import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupNotes'
 import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
 import LineupPlayerPanel from '@/app/dashboard/my-team/set-lineup/lineup-player-panel/LineupPlayerPanel'
-import LineupPitch from './lineup-pitch/LineupPitch'
+import LineupPitch from '@/app/dashboard/my-team/set-lineup/lineup-pitch/LineupPitch'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -44,7 +44,7 @@ type SelectedPlayer = {
     fp: PlayerWithDetails
 } | null
 
-export default function SetLineup({ team, onUpdate, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
+export default function SetLineupContainer({ team, onUpdate, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
   const [formation, setFormation] = useState<Formation>(team.formation as Formation)
   const [players, setPlayers] = useState(() =>
     normalizeSlotOrder(team.players, getFormationSlots(team.formation as Formation).length)

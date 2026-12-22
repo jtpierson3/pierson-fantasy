@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import type { FantasyTeamWithPlayers, TargetGameweek } from '@/app/dashboard/my-team/types'
 import LatestLineup from '@/app/dashboard/my-team/latest-lineup/LatestLineup'
 import TeamStats from '@/app/dashboard/my-team/team-stats/TeamStats'
-import SetLineup from '@/app/dashboard/my-team/set-lineup/SetLineup'
+import SetLineupContainer from '@/app/dashboard/my-team/set-lineup/SetLineup'
 import WaiversTab from '@/app/dashboard/my-team/waivers/WaiversTab'
 import type { BidStatus, ClaimStatus, SidelinedLookup } from '@/lib/myTeamView'
 import { Button } from '@/app/components/ui/Button'
@@ -143,7 +143,7 @@ export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFun
                     <TeamStats team={team} />
                 </TabPanel>
                 <TabPanel value="set-lineup">
-                    <SetLineup
+                    <SetLineupContainer
                         team={team}
                         onUpdate={setTeam}
                         targetGameweek={targetGameweek}
