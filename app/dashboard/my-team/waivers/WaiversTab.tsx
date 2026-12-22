@@ -5,7 +5,11 @@ import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import Image from 'next/image'
 import type { FantasyTeamWithPlayers } from '@/app/dashboard/my-team/types'
-import { getClaimBadgeDisplay } from '@/app/dashboard/my-team/waivers/WaiversTab.helpers'
+import {
+  getClaimBadgeDisplay,
+  getClaimBidAction,
+  moveItem
+} from '@/app/dashboard/my-team/waivers/WaiversTab.helpers'
 import { Badge } from '@/app/components/ui/Badge'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
@@ -78,13 +82,7 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
   }, [search, team.fantasyLeagueId])
 
   const moveClaim = (index: number, direction: -1 | 1) => {
-    setOrderedClaims(prev => {
-      const updated = [...prev]
-      const targetIndex = index + direction
-      if (targetIndex < 0 || targetIndex >= updated.length) return prev
-      ;[updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]]
-      return updated
-    })
+    setOrderedClaims(previous => moveItem(previous, index, direction))
     setOrderDirty(true)
   }
 
@@ -228,20 +226,17 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
                       )
                     })()}
                     {(() => {
-                      const contested = claim.badge === 'losing' || claim.badge === 'losing-to-bid'
-                      const canAfford = availableFunds >= minBidFor(claim.currentHighBid)
-                      if (!contested && !claim.hasForeignBid) return null
-                      if (claim.myBidAmount !== null) {
-                        return <Badge variant="info">Bid ${claim.myBidAmount}</Badge>
+                      const action = getClaimBidAction(claim, availableFunds)
+                      switch (action.kind) {
+                        case 'none':
+                          return null
+                        case 'my-bid':
+                          return <Badge variant="info">Bid ${action.amount}</Badge>
+                        case 'no-funds':
+                          return <Badge variant="neutral">No Funds to Bid</Badge>
+                        case 'bid':
+                          return<Button size="sm" onClick={() => setBiddingClaim(claim)}>{action.label}</Button>
                       }
-                      if (!canAfford) {
-                        return <Badge variant="neutral">No Funds to Bid</Badge>
-                      }
-                      return (
-                        <Button size="sm" onClick={() => setBiddingClaim(claim)}>
-                          {claim.hasForeignBid ? 'Counter Bid' : 'Submit Bid'}
-                        </Button>
-                      )
                     })()}
                     <Button
                       variant="secondary"
