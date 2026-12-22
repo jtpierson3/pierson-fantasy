@@ -26,13 +26,12 @@ import { Card } from '@/app/components/ui/Card'
 import { Field } from '@/app/components/ui/Field'
 import { Notice } from '@/app/components/ui/Notice'
 import { Select } from '@/app/components/ui/Select'
-import { TextArea } from '@/app/components/ui/TextArea'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
-import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
+import { MAX_SUBS, MAX_RESERVES, MAX_IR } from '@/lib/leagueRules'
 import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
@@ -40,6 +39,7 @@ import styles from './SetLineup.module.css'
 import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slot/LineupEmptySlot'
 import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupNotes'
+import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -540,80 +540,12 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
 
           {/* Subs + Reserves + IR */}
           <div className="w-56 flex flex-col gap-4">
-            {/* Subs */}
-            <Card padding="none" className="overflow-hidden">
-              <div className={styles.panelHeader}>
-                <p className="section-label">Subs ({subs.length}/5)</p>
-              </div>
-              {subs.map(fp => 
-                <DraggableWrapper
-                    key={fp.id}
-                    id={fp.id}
-                    onClick={e => handlePlayerClick(fp, e)}
-                >
-                    <PlayerListRow 
-                        player={fp.player}
-                        team={fp.player.team}
-                        isIR={fp.rosterSlot === 'IR'}
-                        size="sm"
-                        sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
-                    />
-                </DraggableWrapper>
-              )}
-              {Array.from({ length: Math.max(0, 5 - subs.length) }, (_, i) => (
-                <LineupEmptySlot key={`sub-${subs.length + i}`} slotId={`sub-${subs.length + i}`} variant="list" />
-              ))}
-            </Card>
-
-            {/* Reserves */}
-            <Card padding="none" className="overflow-hidden">
-              <div className={styles.panelHeader}>
-                <p className="section-label">Reserves ({reserves.length}/7)</p>
-              </div>
-              {reserves.map(fp => 
-                <DraggableWrapper
-                    key={fp.id}
-                    id={fp.id}
-                    onClick={e => handlePlayerClick(fp, e)}
-                >
-                    <PlayerListRow 
-                        player={fp.player}
-                        team={fp.player.team}
-                        isIR={fp.rosterSlot === 'IR'}
-                        size="sm"
-                        sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
-                    />
-                </DraggableWrapper>
-              )}
-              {Array.from({ length: Math.max(0, 7 - reserves.length) }, (_, i) => (
-                <LineupEmptySlot key={`reserve-${reserves.length + i}`} slotId={`reserve-${reserves.length + i}`} variant="list" />
-              ))}
-            </Card>
-
-            {/* IR */}
-            <Card padding="none" className="overflow-hidden">
-              <div className={styles.panelHeader}>
-                <p className="section-label">IR ({ir.length}/4)</p>
-              </div>
-              {ir.map(fp => 
-                <DraggableWrapper
-                    key={fp.id}
-                    id={fp.id}
-                    onClick={e => handlePlayerClick(fp, e)}
-                >
-                    <PlayerListRow 
-                        player={fp.player}
-                        team={fp.player.team}
-                        isIR={fp.rosterSlot === 'IR'}
-                        size="sm"
-                        sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
-                    />
-                </DraggableWrapper>
-              )}
-              {Array.from({ length: Math.max(0, 4 - ir.length) }, (_, i) => (
-                <LineupEmptySlot key={`ir-${ir.length + i}`} slotId={`ir-${ir.length + i}`} variant="list" />
-              ))}
-            </Card>
+            <LineupSlotList title="Subs" slotPrefix="sub" maxPlayers={MAX_SUBS} players={subs}
+              sidelinedByPlayerId={sidelinedByPlayerId} onPlayerClick={handlePlayerClick} />
+            <LineupSlotList title="Reserves" slotPrefix="reserve" maxPlayers={MAX_RESERVES} players={reserves}
+              sidelinedByPlayerId={sidelinedByPlayerId} onPlayerClick={handlePlayerClick} />
+            <LineupSlotList title="IR" slotPrefix="ir" maxPlayers={MAX_IR} players={ir}
+              sidelinedByPlayerId={sidelinedByPlayerId} onPlayerClick={handlePlayerClick} />
           </div>
         </div>
       </div>

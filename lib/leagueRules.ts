@@ -10,6 +10,9 @@ export const MAX_SUBS = 5
 /** Max reserves on a roster (reserve slot 1 .. MAX_RESERVES) */
 export const MAX_RESERVES = 7
 
+/** Max players on injured reserve */
+export const MAX_IR = 4
+
 /** Smallest opening transfer bid, in dollars. */
 export const MIN_STARTING_BID = 1_000_000
 
