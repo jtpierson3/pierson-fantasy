@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import Image from 'next/image'
@@ -16,6 +16,7 @@ import { Card } from '@/app/components/ui/Card'
 import TransferBidModal from '@/app/components/TransferBidModal'
 import type { BidStatus, ClaimStatus } from '@/lib/myTeamView'
 import ClaimSearch from '@/app/dashboard/my-team/waivers/claim-search/ClaimSearch'
+import TransferBids from '@/app/dashboard/my-team/waivers/transfer-bids/TransferBids'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -43,7 +44,6 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
   const [orderedClaims, setOrderedClaims] = useState(initialClaims)
   const [orderDirty, setOrderDirty] = useState(false)
 
-  const [raisingBid, setRaisingBid] = useState<BidStatus | null>(null)
   const [biddingClaim, setBiddingClaim] = useState<ClaimStatus | null>(null)
 
   const moveClaim = (index: number, direction: -1 | 1) => {
@@ -169,52 +169,7 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
           </div>
       )}
 
-      {/* Transfer Fund Bids */}
-      <div>
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-medium text-content">Transfer Funds Bids</h2>
-          <span className="text-xs text-content-muted">${availableFunds} available</span>
-        </div>
-
-        {initialBids.length === 0 ? (
-          <p className="text-sm text-content-muted">You have no active bids.</p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {initialBids.map(bid => (
-              <Card
-                key={bid.id}
-                tone={bid.isWinning ? 'default' : 'danger'}
-                className="flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
-                    {bid.playerImage && (
-                      <Image src={bid.playerImage} alt={bid.playerName} fill className="object-contain" />
-                    )}
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-content">{bid.playerName}</p>
-                    <p className="text-xs text-content-muted">
-                      Your bid: ${bid.myAmount}
-                      {!bid.isWinning && (
-                        <> - {bid.currentHighBidderName} leads at ${bid.currentHighAmount}</>
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {bid.isWinning ? (
-                    <Badge variant="success">Winning</Badge>
-                  ) : (
-                    <Button size="sm" onClick={() => setRaisingBid(bid)}>Raise</Button>
-                  )}
-                </div>
-              </Card>
-            ))}
-          </div>
-        )}
-
-      </div>
+      <TransferBids team={team} bids={initialBids} availableFunds={availableFunds} />
     </div>
 
     {biddingClaim && (
@@ -230,18 +185,6 @@ function WaiversTabInner({ team, initialClaims, initialBids, availableFunds }: P
       />
     )}
 
-    {raisingBid && (
-      <TransferBidModal 
-        playerId={raisingBid.playerId}
-        playerName={raisingBid.playerName}
-        fantasyTeamId={team.id}
-        rosterPlayers={team.players}
-        availableFunds={availableFunds + raisingBid.myAmount}
-        currentHighBid={raisingBid.currentHighAmount}
-        existingBidAmount={raisingBid.myAmount}
-        onClose={() => setRaisingBid(null)}
-      />
-    )}
     </div>
   )
 }
