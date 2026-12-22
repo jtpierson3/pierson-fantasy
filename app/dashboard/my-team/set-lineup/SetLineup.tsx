@@ -23,9 +23,7 @@ import {
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '@/app/dashboard/my-team/types'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
-import { Field } from '@/app/components/ui/Field'
 import { Notice } from '@/app/components/ui/Notice'
-import { Select } from '@/app/components/ui/Select'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
@@ -35,11 +33,11 @@ import { MAX_SUBS, MAX_RESERVES, MAX_IR } from '@/lib/leagueRules'
 import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
-import styles from './SetLineup.module.css'
 import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slot/LineupEmptySlot'
 import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupNotes'
 import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
+import LineupPlayerPanel from './lineup-player-panel/LineupPlayerPanel'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -63,10 +61,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
   const runSave = saveAction.run
 
   const [selectedPlayer, setSelectedPlayer] = useState<SelectedPlayer>(null)
-  const [targetSlot, setTargetSlot] = useState<string>('')
-  const [replaceId, setReplaceId] = useState<string>('')
-
-  const [targetSlotIndex, setTargetSlotIndex] = useState<number>(0)
 
   const dropAction = useAction()
   const runDrop = dropAction.run
@@ -117,8 +111,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
     if (isLocked) return
     e.stopPropagation()
     setSelectedPlayer({ fp })
-    setTargetSlot('')
-    setReplaceId('')
   }
 
   function movePlayers(
@@ -431,110 +423,18 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
 
           {/* Player Management Panel*/}
           {selectedPlayer && (
-            <Card padding="none" className="w-64 flex-shrink-0 overflow-hidden">
-                <div className={styles.panelHeader}>
-                    <p className="text-sm font-medium text-content">
-                        {selectedPlayer.fp.player.display_name}
-                    </p>
-                    <Button variant="ghost" size="sm" aria-label="Close" onClick={() => setSelectedPlayer(null)}>
-                      X
-                    </Button>
-                </div>
-
-                <div className="p-3 flex flex-col gap-2">
-                    <Field label="Move to">
-                      <Select
-                        value={targetSlot}
-                        onChange={e => {
-                          setTargetSlot(e.target.value) 
-                          setReplaceId('')
-                          if (e.target.value === 'STARTER') {
-                            const allSlots = getFormationSlots(formation)
-                            const usedIndices = new Set(
-                              players.filter(p => p.rosterSlot === 'STARTER').map(p => p.slotOrder)
-                            )
-                            const nextIdx = allSlots.findIndex((_, i) => !usedIndices.has(i))
-                            setTargetSlotIndex(nextIdx === -1 ? 0 : nextIdx)
-                          }
-                        }}
-                      >
-                        <option value="">Select slot...</option>
-                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'STARTER' && <option value="STARTER">Starter</option>}
-                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'SUB' && <option value="SUB">Sub</option>}
-                        {selectedPlayer.fp.rosterSlot !== 'RESERVE' && <option value="RESERVE">Reserve</option>}
-                        {isEligible(selectedPlayer.fp) && selectedPlayer.fp.rosterSlot !== 'IR' && sidelinedByPlayerId[selectedPlayer.fp.player.id] && <option value="IR">IR</option>}
-                      </Select>
-                    </Field>
-
-                    {/*Show replace dropdown if slot is full */}
-                    {targetSlot === 'STARTER' && starterCount >= 11 && (
-                        <Field label="Replace Starter">
-                            <Select value={replaceId} onChange={e => setReplaceId(e.target.value)}>
-                                <option value="">Select player...</option>
-                                {starters
-                                    .filter(fp => fp.id !== selectedPlayer.fp.id)
-                                    .map(fp => (
-                                        <option key={fp.id} value={fp.id}>
-                                            {fp.player.display_name}
-                                        </option>
-                                    ))}
-                            </Select>
-                        </Field>
-                    )}
-
-                    {targetSlot === 'SUB' && subCount >= 5 && (
-                        <Field label="Replace Sub">
-                            <Select value={replaceId} onChange={e => setReplaceId(e.target.value)}>
-                                <option value="">Select player...</option>
-                                {subs
-                                    .filter(fp => fp.id !== selectedPlayer.fp.id)
-                                    .map(fp => (
-                                        <option key={fp.id} value={fp.id}>
-                                            {fp.player.display_name}
-                                        </option>
-                                    ))}
-                            </Select>
-                        </Field>
-                    )}
-
-                    <Button
-                      className="w-full"
-                      onClick={() => {
-                        if (!targetSlot) return
-                        const needsReplace = 
-                          (targetSlot === 'STARTER' && starterCount >= 11) ||
-                          (targetSlot === 'SUB' && subCount >= 5)
-                        if (needsReplace && !replaceId) return
-                        movePlayers(
-                          selectedPlayer.fp.id, 
-                          targetSlot, 
-                          replaceId || undefined,
-                          targetSlot === 'STARTER' ? targetSlotIndex : undefined
-                        )
-                        setSelectedPlayer(null)
-                        setTargetSlot('')
-                        setReplaceId('')
-                      }}
-                      disabled={
-                        !targetSlot || 
-                          (targetSlot === 'STARTER' && starterCount >= 11 && !replaceId) ||
-                          (targetSlot === 'SUB' && subCount >= 5 && !replaceId)
-                      }
-                    >
-                      Confirm
-                    </Button>
-
-                    <Button
-                      variant="danger"
-                      onClick={handleDrop}
-                      disabled={dropAction.pending}
-                      className="w-full"
-                    >
-                      {dropAction.pending ? 'Dropping...' : 'Drop Player'}
-                    </Button>
-                    {dropAction.error && <p role="alert" className="text-xs text-danger">{dropAction.error}</p>}
-                </div>
-            </Card>
+            <LineupPlayerPanel
+              key={selectedPlayer.fp.id}
+              rosterPlayer={selectedPlayer.fp}
+              players={players}
+              formation={formation}
+              isSidelined={!!sidelinedByPlayerId[selectedPlayer.fp.player.id]}
+              onMove={movePlayers}
+              onClose={() => setSelectedPlayer(null)}
+              onDrop={handleDrop}
+              dropPending={dropAction.pending}
+              dropError={dropAction.error}
+            />
           )}
           
 
