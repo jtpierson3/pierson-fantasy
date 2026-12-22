@@ -1,5 +1,11 @@
-import { formatCountdown, isEligible, slotLabel } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
+import {
+    assignLineupRows,
+    formatCountdown,
+    isEligible,
+    slotLabel
+} from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 import { COMPETITIONS } from '@/lib/sportmonksConstants'
+import type { FormationSlot } from '@/lib/formations'
 
 const second = 1000
 const minute = 60 * second
@@ -56,5 +62,44 @@ describe('isEligible', () => {
 
     it('is false for a player with no club', () => {
         expect(isEligible({ player: { team: null } })).toBe(false)
+    })
+})
+
+const goalkeeper = { position_id: 24, detailed_position_id: null }
+const centerBack = { position_id: null, detailed_position_id: 148 }
+const winger = { position_id: null, detailed_position_id: 152 }
+const striker = { position_id: null, detailed_position_id: 151 }
+
+const rows: { label: string; slots: FormationSlot[] }[] = [
+    { label: 'GK', slots: [{ type: 'fixed', position: 'GK' }] },
+    { label: 'DEF', slots: [{ type: 'fixed', position: 'CB' }, { type: 'flexible', positions: ['W', 'FB'], label: 'W/FB' }] },
+]
+
+function starter(id: string, slotOrder: number, player: { position_id: number | null; detailed_position_id: number | null }) {
+    return {id, slotOrder, player}
+}
+
+function assignedIds(starters: ReturnType<typeof starter>[]) {
+    return assignLineupRows(rows, starters).result.map(row => row.assigned.map(assigned => assigned?.id ?? null))
+}
+
+describe('assignLineupRows', () => {
+    it('puts a player in the slot their slot order points at, even out of position', () => {
+        expect(assignedIds([starter('striker', 0, striker)])).toEqual([['striker'], [null, null]])
+    })
+
+    it('moves a player whose slot is taken into a free slot that fits their position', () => {
+        const starters = [starter('center-back', 1, centerBack), starter('keeper', 1, goalkeeper)]
+        expect(assignedIds(starters)).toEqual([['keeper'], ['center-back', null]])
+    })
+
+    it('fills a flexible slot with any of the positions it accepts', () => {
+        const starters = [starter('center-back', 1, centerBack), starter('winger', 1, winger)]
+        expect(assignedIds(starters)).toEqual([[null], ['center-back', 'winger']])
+    })
+
+    it('reports a player with no free slot that fits as overflow', () => {
+        const starters = [starter('center-back', 1, centerBack), starter('striker', 1, striker)]
+        expect(assignLineupRows(rows, starters).overflow.map(player => player.id)).toEqual(['striker'])
     })
 })

@@ -13,20 +13,13 @@ import {
 } from '@dnd-kit/core'
 import {
     FORMATIONS,
-    getFormationRows,
-    getPositionType,
-    canFillSlot,
     type Formation,
-    type FormationSlot,
     getFormationSlots,
 } from '@/lib/formations'
 import { FantasyTeamWithPlayers, PlayerWithDetails, TargetGameweek } from '@/app/dashboard/my-team/types'
 import { Button } from '@/app/components/ui/Button'
-import { Card } from '@/app/components/ui/Card'
 import { Notice } from '@/app/components/ui/Notice'
-import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
-import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES, MAX_IR } from '@/lib/leagueRules'
@@ -34,10 +27,10 @@ import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import { formatCountdown, isEligible } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
-import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slot/LineupEmptySlot'
 import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupNotes'
 import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
-import LineupPlayerPanel from './lineup-player-panel/LineupPlayerPanel'
+import LineupPlayerPanel from '@/app/dashboard/my-team/set-lineup/lineup-player-panel/LineupPlayerPanel'
+import LineupPitch from './lineup-pitch/LineupPitch'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -96,9 +89,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
       isSidelined: playerId => !!sidelinedByPlayerId[playerId],
     }))
   }
-  
-  const starterCount = starters.length
-  const subCount = subs.length
 
   const lockDate = targetGameweekLockTime ? new Date(targetGameweekLockTime) : null
   const isLocked = lockDate ? now >= lockDate: false
@@ -189,60 +179,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
       { onSuccess: () => onUpdate({ ...team, formation, players }), refresh: false }
     )
   }, [team, formation, players, onUpdate, isLocked, targetGameweek, runSave])
-
-  function assignAllRows(
-    rows: { label: string; slots: FormationSlot[] }[], 
-    availablePlayers: PlayerWithDetails[]
-) {
-    const allSlots = rows.flatMap(r => r.slots)
-    const slotCount = allSlots.length
-
-    //Initialize Slot Array
-    const slotAssignments: (PlayerWithDetails | null)[] = Array(slotCount).fill(null)
-
-    // Players not yet assigned
-    const remaining = [...availablePlayers]
-
-    // First Pass - Pin Players with a Valid slotOrder
-    availablePlayers.forEach(p => {
-        const idx = p.slotOrder
-        if (idx >= 0 && idx < slotCount && slotAssignments[idx] === null) {
-            slotAssignments[idx] = p
-            remaining.splice(remaining.findIndex(r => r.id === p.id), 1)
-        }
-    })
-
-    // Second Pass - fill empty slots by natural position
-    slotAssignments.forEach((assigned, idx) => {
-        if (assigned !== null) return
-        const slot = allSlots[idx]
-        const matchIdx = remaining.findIndex(p => {
-            const posType = getPositionType(
-                p.player.detailed_position_id,
-                p.player.position_id
-            )
-            return posType !== null && canFillSlot(slot, posType)
-        })
-        if (matchIdx !== -1) {
-            slotAssignments[idx] = remaining[matchIdx]
-            remaining.splice(matchIdx, 1)
-        }
-    })
-
-    // Map back to rows
-    let slotIdx = 0
-    const result = rows.map(row => ({
-        ...row,
-        assigned: row.slots.map(() => slotAssignments[slotIdx++])
-    }))
-
-    return { result, overflow: remaining}
-  }
-
-  const { result: assignedRows, overflow: overflowStarters } = assignAllRows(
-    getFormationRows(formation),
-    starters
-  )
 
   const handleDrop = useCallback(async () => {
     if (!selectedPlayer) return
@@ -336,83 +272,8 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
         <div className="flex gap-4">
           {/* Pitch */}
           <div className="flex-1">
-            <div className="pitch-surface relative rounded-xl overflow-hidden">
-              {/* Pitch markings */}
-              <svg
-                className="absolute inset-0 w-full h-full"
-                viewBox="0 0 400 500"
-                preserveAspectRatio="none"
-              >
-                <line x1="0" y1="250" x2="400" y2="250" className="stroke-pitch-content/20" strokeWidth="1" />
-                <circle cx="200" cy="250" r="50" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="100" y="20" width="200" height="100" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="150" y="20" width="100" height="40" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="10" y="10" width="380" height="480" fill="none" className="stroke-pitch-content/30" strokeWidth="1" />
-              </svg>
-
-              {/* Players / empty slots */}
-              <div className="relative z-10 py-4 px-2 min-h-[400px]">
-                {assignedRows.map(row => {
-                  return (
-                    <div key={row.label} className="flex justify-around items-center py-3">
-                        {row.slots.map((slot, i) => {
-                            const fp = row.assigned[i]
-                            const slotId = `pitch-${row.label}-${i}`
-                            const slotPositionLabel = slot.type === 'fixed' ? slot.position : slot.label
-                            
-                            const naturalPositionType = getPositionType(
-                                fp?.player.detailed_position_id,
-                                fp?.player.position_id
-                            )
-                            const slotPosType = slot.type === 'fixed' ? slot.position : null
-                            const outOfPosition = slotPosType !== null && naturalPositionType !== slotPosType
-
-                            return fp
-                                ? <DraggableWrapper
-                                    key={fp.id}
-                                    id={fp.id}
-                                    onClick={e => handlePlayerClick(fp, e)}
-                                >
-                                    <PlayerCard
-                                        player={fp.player}
-                                        positionLabel={slotPositionLabel}
-                                        outOfPosition={outOfPosition}
-                                        sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
-                                    />
-                                </DraggableWrapper>
-                                : <LineupEmptySlot key={slotId} slotId={slotId} variant="pitch" slot={slot}/>
-                        })}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Overflow Starters */}
-            {overflowStarters.length > 0 && (
-                <Card padding="none" className="mt-3 overflow-hidden">
-                    <div className="px-3 py-2 bg-warning border-b border-warning-content/30">
-                        <p className="text-xs font-medium text-warning-content uppercase tracking-wide">
-                            Does Not Fit Formation: ({overflowStarters.length})
-                        </p>
-                    </div>
-                    {overflowStarters.map(fp => (
-                        <DraggableWrapper
-                            key={fp.id}
-                            id={fp.id}
-                            onClick={e => handlePlayerClick(fp, e)}
-                        >
-                            <PlayerListRow 
-                                player={fp.player}
-                                team={fp.player.team}
-                                isIR={fp.rosterSlot === 'IR'}
-                                size="sm"
-                                sidelinedInfo={sidelinedByPlayerId[fp.player.id] ?? null}
-                            />
-                        </DraggableWrapper>
-                    ))}
-                </Card>
-            )}
+            <LineupPitch formation={formation} starters={starters}
+              sidelinedByPlayerId={sidelinedByPlayerId} onPlayerClick={handlePlayerClick}/>
 
             <LineupNotes
               teamId={team.id}
