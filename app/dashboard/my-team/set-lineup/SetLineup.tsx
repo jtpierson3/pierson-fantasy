@@ -31,7 +31,6 @@ import { TextArea } from '@/app/components/ui/TextArea'
 import DraggableWrapper from '@/app/components/DraggableWrapper'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
-import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
@@ -39,6 +38,7 @@ import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
+import { formatCountdown, isEligible, slotLabel } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -46,27 +46,6 @@ type Props = {
   targetGameweek: TargetGameweek
   targetGameweekLockTime: string | null
   sidelinedByPlayerId: SidelinedLookup
-}
-
-function isEligible(fp: PlayerWithDetails): boolean {
-  return isPremierLeagueEligible(fp.player.team?.leagueId)
-}
-
-// Slot ID format:
-// pitch: "pitch-GK-0", "pitch-DEF-0", "pitch-MID-2", etc.
-// subs: "sub-0" through "sub-4"
-// reserve: "reserve-0" through "reserve-6"
-// ir: "ir-0" through "ir-3"
-
-function slotLabel(slotId: string): string {
-  if (slotId.startsWith('pitch-GK')) return 'GK'
-  if (slotId.startsWith('pitch-DEF')) return 'DEF'
-  if (slotId.startsWith('pitch-MID')) return 'MID'
-  if (slotId.startsWith('pitch-ATT')) return 'ATT'
-  if (slotId.startsWith('sub')) return 'SUB'
-  if (slotId.startsWith('reserve')) return 'RES'
-  if (slotId.startsWith('ir')) return 'IR'
-  return '+'
 }
 
 // Droppable empty slot
@@ -370,18 +349,6 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
     const interval = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(interval)
   }, [])
-
-  function formatCountdown(target: Date, current: Date): string {
-    const diffMs = target.getTime() - current.getTime()
-    if (diffMs <= 0) return 'Locked'
-    const totalSeconds = Math.floor(diffMs / 1000)
-    const days = Math.floor(totalSeconds / 86400)
-    const hours = Math.floor((totalSeconds % 86400) / 3600)
-    const minutes = Math.floor((totalSeconds % 3600) / 60)
-    if (days > 0) return `${days}d ${hours}h`
-    if (hours > 0) return `${hours}h ${minutes}m`
-    return `${minutes}m`
-  }
 
   return (
     <DndContext
