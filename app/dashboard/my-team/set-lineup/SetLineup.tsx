@@ -35,6 +35,7 @@ import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import { MAX_SUBS, MAX_RESERVES } from '@/lib/leagueRules'
+import { applyLineupDrop } from '@/lib/lineupMoves'
 import { nextOpenOrder, normalizeSlotOrder } from '@/lib/slotOrder'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import styles from './SetLineup.module.css'
@@ -160,99 +161,15 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     setActiveId(null)
-    if (!over || active.id === over.id) return
+    if (!over) return
 
-    const overId = over.id as string
-    const activePlayerId = active.id as string
-
-    setPlayers(prev => {
-      const updated = [...prev]
-      const activeIndex = updated.findIndex(p => p.id === activePlayerId)
-      if (activeIndex === -1) return prev
-
-      const activePlayerData = updated[activeIndex]
-      const activeIsEligible = isPremierLeagueEligible(activePlayerData.player.team?.leagueId)
-      const activeIsSidelined = !!sidelinedByPlayerId[activePlayerData.player.id]
-
-      // Block non-eligible players from being dropped onto Starter/Sub/IR Targets
-      const targetsRestrictedZone = overId.startsWith('pitch-') || overId.startsWith('sub-') || overId.startsWith('ir-')
-
-      if (!activeIsEligible && targetsRestrictedZone) {
-        return prev
-      }
-
-      // Block non-sidelined players specifically from IR
-      if (overId.startsWith('ir-') && !activeIsSidelined) {
-        return prev
-      }
-
-      // Dropped onto another player — swap slots
-      const overPlayerIndex = updated.findIndex(p => p.id === overId)
-      if (overPlayerIndex !== -1) {
-        const overSlotType = updated[overPlayerIndex].rosterSlot
-        if (!activeIsEligible && ['STARTER', 'SUB', 'IR'].includes(overSlotType)) {
-          return prev
-        }
-        if (overSlotType === 'IR' && !activeIsSidelined) {
-          return prev
-        }
-
-        const activeSlot = updated[activeIndex].rosterSlot
-        const overSlot = updated[overPlayerIndex].rosterSlot
-        const activeOrder = updated[activeIndex].slotOrder
-        const overOrder = updated[overPlayerIndex].slotOrder
-
-        updated[activeIndex] = { ...updated[activeIndex], rosterSlot: overSlot, slotOrder: overOrder }
-        updated[overPlayerIndex] = { ...updated[overPlayerIndex], rosterSlot: activeSlot, slotOrder: activeOrder }
-        return updated
-      }
-
-      // Dropped onto an empty slot - extract slot index from slotId
-      if (overId.startsWith('pitch-')) {
-        // slotId format: "pitch-DEF-0" - need to find the global index
-        const allRows = getFormationRows(formation)
-        let globalIdx = 0
-        let found = false
-        allRows.forEach(row => {
-            row.slots.forEach((_, i) => {
-                const slotId = `pitch-${row.label}-${i}`
-                if (slotId === overId) found = true
-                if (!found) globalIdx++
-            })
-        })
-        updated[activeIndex] = { ...updated[activeIndex], rosterSlot: 'STARTER', slotOrder: globalIdx }
-        return updated
-      }
-
-      // Dropped onto empty sub slot
-      if (overId.startsWith('sub-')) {
-        const currentSubs = updated.filter(p => p.rosterSlot === 'SUB' && p.id !== activePlayerId)
-        updated[activeIndex] = {
-          ...updated[activeIndex],
-          rosterSlot: 'SUB',
-          slotOrder: nextOpenOrder(currentSubs.map(p => p.slotOrder), MAX_SUBS),
-        }
-        return updated
-      }
-
-      // Dropped onto empty reserve slot
-      if (overId.startsWith('reserve-')) {
-        const currentReserves = updated.filter(p => p.rosterSlot === 'RESERVE' && p.id !== activePlayerId)
-        updated[activeIndex] = {
-          ...updated[activeIndex],
-          rosterSlot: 'RESERVE',
-          slotOrder: nextOpenOrder(currentReserves.map(p => p.slotOrder), MAX_RESERVES),
-        }
-        return updated
-      }
-
-      if (overId.startsWith('ir-')) {
-        updated[activeIndex] = { ...updated[activeIndex], rosterSlot: 'IR', slotOrder: 0}
-        return updated
-      }
-
-      return updated
-    })
+    setPlayers(previous => applyLineupDrop({
+      players: previous,
+      activePlayerId: active.id as string,
+      overId: over.id as string,
+      formation,
+      isSidelined: playerId => !!sidelinedByPlayerId[playerId],
+    }))
   }
   
   const starterCount = starters.length
