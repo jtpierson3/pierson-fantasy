@@ -7,9 +7,10 @@ import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 type Props = {
     teamId: string
     initialNotes: string
+    onSaved: (notes: string) => void
 }
 
-export default function LineupNotes({ teamId, initialNotes }: Props) {
+export default function LineupNotes({teamId, initialNotes, onSaved}: Props) {
     const [notes, setNotes] = useState(initialNotes)
     const [savingNotes, setSavingNotes] = useState(false)
     const [notesDirty, setNotesDirty] = useState(false)
@@ -26,8 +27,9 @@ export default function LineupNotes({ teamId, initialNotes }: Props) {
             })
             if (!response.ok) throw new Error('Failed to save notes')
             setNotesDirty(false)
+            onSaved(notes)
         } catch (error) {
-            setNotesError('Failed to save = try again')
+            setNotesError('Failed to save - try again')
             console.error('Save Notes Error:', error)
         } finally {
             setSavingNotes(false)

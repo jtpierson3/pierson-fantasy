@@ -422,7 +422,11 @@ export default function SetLineup({ team, onUpdate, targetGameweek, targetGamewe
                 </Card>
             )}
 
-            <LineupNotes teamId={team.id} initialNotes={team.lineupNotes ?? ''} />
+            <LineupNotes
+              teamId={team.id}
+              initialNotes={team.lineupNotes ?? ''}
+              onSaved={savedNotes => onUpdate({ ...team, lineupNotes: savedNotes })}  
+            />
           </div>
 
           {/* Player Management Panel*/}
