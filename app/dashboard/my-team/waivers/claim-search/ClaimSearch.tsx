@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
 import ClaimModal from '@/app/components/ClaimModal'
 import FuturePlayerSearch from '@/app/components/future-player-search/FuturePlayerSearch'
+import { Avatar } from '@/app/components/ui/Avatar'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import { TextInput } from '@/app/components/ui/TextInput'
@@ -73,11 +73,7 @@ export default function ClaimSearch({ team }: Props) {
                             className="flex items-center justify-between px-3 py-2 border-b border-line last:border-0 hover:bg-surface-sunken"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="relative w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
-                                    {player.image_path && (
-                                        <Image src={player.image_path} alt={player.display_name} fill className="object-contain" />
-                                    )}
-                                </div>
+                                <Avatar src={player.image_path} alt={player.display_name} size="small" />
                                 <div>
                                     <p className="text-sm font-medium text-content">{player.display_name}</p>
                                     <p className="text-xs text-content-muted">{player.team?.name ?? '-'}</p>

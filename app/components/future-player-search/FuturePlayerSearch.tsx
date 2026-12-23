@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useCallback } from 'react'
-import Image from 'next/image'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
+import { Avatar } from '../ui/Avatar'
 import { Card } from '@/app/components/ui/Card'
 import { Button } from '@/app/components/ui/Button'
 import { TextInput } from '@/app/components/ui/TextInput'
@@ -135,11 +135,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
                                         : 'bg-warning border-warning-content/30 hover:bg-warning/70'
                                 }`}
                             >
-                                <div className="relative w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
-                                    {player.image_path && (
-                                        <Image src={player.image_path} alt={player.display_name} fill className="object-contain" />
-                                    )}
-                                </div>
+                                <Avatar src={player.image_path} alt={player.display_name} size="small" />
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-medium text-content truncate">{player.display_name}</p>
                                     <p className="text-xs text-content-muted truncate">

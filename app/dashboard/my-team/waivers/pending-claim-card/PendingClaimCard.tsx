@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Avatar } from '@/app/components/ui/Avatar'
 import { Badge } from '@/app/components/ui/Badge'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
@@ -66,11 +66,7 @@ export default function PendingClaimCard({
                     </div>
                 )}
                 <span className="text-xs font-medium text-content-muted w-4">{index + 1}</span>
-                <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
-                    {claim.player.image_path && (
-                        <Image src={claim.player.image_path} alt={claim.player.display_name} fill className="object-contain" />
-                    )}
-                </div>
+                <Avatar src={claim.player.image_path} alt={claim.player.display_name} />
                 <div>
                     <p className="text-sm font-medium text-content">{claim.player.display_name}</p>
                     {claim.playerToDrop && (

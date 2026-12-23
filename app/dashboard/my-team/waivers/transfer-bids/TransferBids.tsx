@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import Image from 'next/image'
 import TransferBidModal from '@/app/components/TransferBidModal'
+import { Avatar } from '@/app/components/ui/Avatar'
 import { Badge } from '@/app/components/ui/Badge'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
@@ -34,11 +34,7 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
                             className="flex items-center justify-between"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-sunken">
-                                    {bid.playerImage && (
-                                        <Image src={bid.playerImage} alt={bid.playerName} fill className="object-contain" />
-                                    )}
-                                </div>
+                                <Avatar src={bid.playerImage} alt={bid.playerName} />
                                 <div>
                                     <p className="text-sm font-medium text-content">{bid.playerName}</p>
                                     <p className="text-xs text-content-muted">

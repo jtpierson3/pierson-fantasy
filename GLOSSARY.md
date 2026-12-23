@@ -5,7 +5,7 @@ A family fantasy sports app (Premier League football and a Survivor league). Thi
 ## UI language
 
 **Primitive**:
-A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, TextInput, Select, TextArea, Card, Tabs, Badge, Notice) with no knowledge of fantasy concepts.
+A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, TextInput, Select, TextArea, Card, Tabs, Badge, Notice, Avatar) with no knowledge of fantasy concepts.
 _Avoid_: Base component, atom, widget
 
 **Token**:
@@ -91,6 +91,10 @@ _Avoid_: Loader, spinner, placeholder
 **LocalDate**:
 A **Primitive** that shows a date in the viewer's own locale and timezone.
 _Avoid_: Date formatter, formatted date
+
+**Avatar**:
+A **Primitive** for a smal round image of a perosn or thing, showing an empty circle when there is no image.
+_Avoid_: Profile picture, headshot, thumbnail
 
 ## Waivers
 

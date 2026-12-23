@@ -1,0 +1,13 @@
+@reference '../../globals.css';
+
+.avatar {
+    @apply relative flex-shrink-0 overflow-hidden rounded-full bg-surface-sunken;
+}
+
+.small {
+    @apply h-7 w-7;
+}
+
+.medium {
+    @apply h-8 w-8;
+}
