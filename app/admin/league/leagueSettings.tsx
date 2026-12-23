@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { toDraftOrder } from '@/app/admin/league/draft-order-modal/DraftOrderModal.helpers'
 
 type User = {
     id: string
@@ -21,6 +22,7 @@ type TeamWithUser = {
     id: string
     name: string
     user: { username: string }
+    draftPosition: number | null
 }
 
 type League = {
@@ -288,14 +290,7 @@ export default function LeagueSettings({
     const [draftOrderError, setDraftOrderError] = useState<string | null>(null)
 
     const openDraftOrder = useCallback((league: League) => {
-        // Initialize with current team order (admin will reorder)
-        setDraftOrder(
-            league.teams.map(t => ({
-                id: t.id,
-                name: t.name,
-                username: t.user.username
-            }))
-        )
+        setDraftOrder(toDraftOrder(league.teams))
         setDraftOrderError(null)
         setShowDraftOrder(league)
     }, [])
