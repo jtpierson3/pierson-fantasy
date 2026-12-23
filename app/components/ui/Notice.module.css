@@ -1,0 +1,5 @@
+@reference '../../globals.css';
+
+.notice {
+    @apply rounded-xl border px-4 py-3 text-sm;
+}

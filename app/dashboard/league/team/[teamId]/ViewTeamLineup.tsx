@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import LatestLineup from '@/app/dashboard/my-team/latestLineup'
+import LatestLineup from '@/app/dashboard/my-team/latest-lineup/LatestLineup'
 import type { Prisma } from '@prisma/client'
 
 type TeamWithLineup = Prisma.FantasyTeamGetPayload<{

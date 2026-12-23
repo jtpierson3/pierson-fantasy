@@ -18,6 +18,27 @@
   --injured-content: #b45309;
   --suspended: #fee2e2;
   --suspended-content: #b91c1c;
+  --warning: #fef3c7;
+  --warning-content: #b45309;
+  --info: #dbeafe;
+  --info-content: #1d4ed8;
+  --danger-soft: #fee2e2;
+  --danger-soft-content: #b91c1c;
+  --pitch-top: #2d7a3a;
+  --pitch-bottom: #1e5c29;
+  --position-goalkeeper: #fef9c3;
+  --position-goalkeeper-content: #a16207;
+  --position-defender: #dbeafe;
+  --position-defender-content: #1d4ed8;
+  --position-midfielder: #dcfce7;
+  --position-midfielder-content: #15803d;
+  --position-forward: #fee2e2;
+  --position-forward-content: #b91c1c;
+  --side-home: #fb923c;
+  --side-away: #60a5fa;
+  --pitch-content: #ffffff;
+  --success: #dcfce7;
+  --success-content: #15803d;
 
   /* Kept so existing code doesn't break */
   --background: var(--surface);
@@ -42,6 +63,27 @@
   --injured-content: #fcd34d;
   --suspended: #450a0a;
   --suspended-content: #fca5a5;
+  --warning: #451a03;
+  --warning-content: #fcd34d;
+  --info: #172554;
+  --info-content: #93c5fd;
+  --danger-soft: #450a0a;
+  --danger-soft-content: #fca5a5;
+  --pitch-top: #1f5a2a;
+  --pitch-bottom: #143d1c;
+  --position-goalkeeper: #422006;
+  --position-goalkeeper-content: #fde047;
+  --position-defender: #172554;
+  --position-defender-content: #93c5fd;
+  --position-midfielder: #052e16;
+  --position-midfielder-content: #86efac;
+  --position-forward: #450a0a;
+  --position-forward-content: #fca5a5;
+  --side-home: #fb923c;
+  --side-away: #60a5fa;
+  --pitch-content: #ffffff;
+  --success: #052e16;
+  --success-content: #86efac;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,6 +105,27 @@
     --injured-content: #fcd34d;
     --suspended: #450a0a;
     --suspended-content: #fca5a5;
+    --warning: #451a03;
+    --warning-content: #fcd34d;
+    --info: #172554;
+    --info-content: #93c5fd;
+    --danger-soft: #450a0a;
+    --danger-soft-content: #fca5a5;
+    --pitch-top: #1f5a2a;
+    --pitch-bottom: #143d1c;
+    --position-goalkeeper: #422006;
+    --position-goalkeeper-content: #fde047;
+    --position-defender: #172554;
+    --position-defender-content: #93c5fd;
+    --position-midfielder: #052e16;
+    --position-midfielder-content: #86efac;
+    --position-forward: #450a0a;
+    --position-forward-content: #fca5a5;
+    --side-home: #fb923c;
+    --side-away: #60a5fa;
+    --pitch-content: #ffffff;
+    --success: #052e16;
+    --success-content: #86efac;
   }
 }
 
@@ -84,6 +147,27 @@
   --color-injured-content: var(--injured-content);
   --color-suspended: var(--suspended);
   --color-suspended-content: var(--suspended-content);
+  --color-warning: var(--warning);
+  --color-warning-content: var(--warning-content);
+  --color-info: var(--info);
+  --color-info-content: var(--info-content);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-content: var(--danger-soft-content);
+  --color-pitch-top: var(--pitch-top);
+  --color-pitch-bottom: var(--pitch-bottom);
+  --color-position-goalkeeper: var(--position-goalkeeper);
+  --color-position-goalkeeper-content: var(--position-goalkeeper-content);
+  --color-position-defender: var(--position-defender);
+  --color-position-defender-content: var(--position-defender-content);
+  --color-position-midfielder: var(--position-midfielder);
+  --color-position-midfielder-content: var(--position-midfielder-content);
+  --color-position-forward: var(--position-forward);
+  --color-position-forward-content: var(--position-forward-content);
+  --color-side-home: var(--side-home);
+  --color-side-away: var(--side-away);
+  --color-pitch-content: var(--pitch-content);
+  --color-success: var(--success);
+  --color-success-content: var(--success-content);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -99,4 +183,56 @@ body {
 
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+@utility pitch-surface {
+  background: linear-gradient(180deg, var(--pitch-top), var(--pitch-bottom));
+}
+
+@utility section-label {
+  @apply text-xs font-medium uppercase tracking-wide text-content-muted;
+}
+
+@utility item-title {
+  @apply text-sm font-medium text-content;
+}
+
+@utility item-detail {
+  @apply text-xs text-content-muted;
+}
+
+@utility muted-text {
+  @apply text-sm text-content-muted;
+}
+
+@utility inline-row {
+  @apply flex items-center gap-2;
+}
+
+@utility split-row {
+  @apply flex items-center justify-between;
+}
+
+@utility sidelined-marker {
+  @apply h-2.5 w-2 rounded-sm bg-danger;
+}
+
+@utility item-detail-truncated {
+  @apply item-detail truncate;
+}
+
+@utility helper-text {
+  @apply item-detail mb-3;
+}
+
+@utility stacked-list {
+  @apply flex flex-col gap-2;
+}
+
+@utility fill-column {
+  @apply min-w-0 flex-1;
+}
+
+@utility error-text {
+  @apply text-xs text-danger;
 }

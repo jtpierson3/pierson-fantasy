@@ -16,6 +16,9 @@ describe('Badge', () => {
         ['neutral', 'bg-surface-sunken'],
         ['accent', 'bg-accent'],
         ['danger', 'bg-danger'],
+        ['success', 'bg-success'],
+        ['info', 'bg-info'],
+        ['danger-soft', 'bg-danger-soft'],
     ] as const)('applies the %s variant', (variant, expectedClass) => {
         render(<Badge variant={variant}>Active</Badge>)
         expect(screen.getByText('Active')).toHaveClass(expectedClass)

@@ -1,0 +1,31 @@
+@reference '../../../globals.css';
+
+.pitch {
+    @apply pitch-surface relative h-full overflow-hidden rounded-xl;
+}
+
+.formationBadgePosition {
+    @apply absolute left-6 top-6 z-20;
+}
+
+.formationBadge {
+    @apply rounded-lg border border-pitch-content/30 bg-pitch-content/20 px-3.5 py-1.5 text-sm font-bold
+        text-pitch-content backdrop-blur-sm;
+}
+
+.pitchPlayers {
+    @apply relative z-10 flex min-h-[500px] flex-col justify-around px-4 py-6;
+}
+
+.groupLabel {
+    @apply section-label px-1;
+}
+
+.benchCard {
+    @apply flex flex-col items-center;
+}
+
+.reserveNumber {
+    @apply absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-surface-sunken
+        text-xs font-medium text-content-muted;
+}

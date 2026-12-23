@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { isSupportedFormation, type Formation } from '@/lib/formations'
-import PlayerCard from '@/app/components/playerCard'
+import PlayerCard from '@/app/components/player-card/PlayerCard'
 import { assignRealMatchLineup } from '@/lib/realMatchLineupAssignment'
 import  PlayerScoringModal from '@/app/components/PlayerScoringModal'
 import { checkPositionAnomaly } from '@/lib/positionAnomaly'

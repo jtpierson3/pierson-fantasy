@@ -2,12 +2,14 @@
 
 import { useState, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import type { FantasyTeamWithPlayers, TargetGameweek } from './types'
-import LatestLineup from './latestLineup'
-import TeamStats from './teamStats'
-import SetLineup from './setLineup'
-import WaiversTab from './waiversTab'
-import { ClaimStatus, BidStatus } from './waiversTab'
+import type { FantasyTeamWithPlayers, TargetGameweek } from '@/app/dashboard/my-team/types'
+import LatestLineup from '@/app/dashboard/my-team/latest-lineup/LatestLineup'
+import TeamStats from '@/app/dashboard/my-team/team-stats/TeamStats'
+import SetLineupContainer from '@/app/dashboard/my-team/set-lineup/SetLineupContainer'
+import WaiversTab from '@/app/dashboard/my-team/waivers/WaiversTab'
+import type { BidStatus, ClaimStatus, SidelinedLookup } from '@/lib/myTeamView'
+import { Button } from '@/app/components/ui/Button'
+import { TextInput } from '@/app/components/ui/TextInput'
 import { Tabs, TabList, Tab, TabPanel } from '@/app/components/ui/Tabs'
 
 const TABS = [
@@ -30,10 +32,10 @@ type Props = {
     availableFunds: number
     targetGameweek: TargetGameweek
     targetGameweekLockTime: string | null
-    sidelinedByPlayerId: Record<number, { category: string; typeName: string; endDate: string | null }>
+    sidelinedByPlayerId: SidelinedLookup
 }
 
-export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
+export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFunds, targetGameweek, targetGameweekLockTime, sidelinedByPlayerId }: Props) {
     const router = useRouter()
     const searchParams = useSearchParams()
 
@@ -77,39 +79,37 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
             {/* Header */}
             <div className="mb-6">
                 {isEditingName ? (
-                    <div className="flex items-center gap-2">
-                        <input 
-                            type="text"
+                    <div className="inline-row">
+                        <TextInput
+                            aria-label="Team name"
                             value={nameInput}
                             onChange={e => setNameInput(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && handleSaveName()}
+                            invalid={Boolean(nameError)}
                             autoFocus
-                            className="text-xl font-medium text-gray-900 border-b-2 border-green-600 focus:outline-none bg-transparent"
                         />
-                        <button
-                            onClick={handleSaveName}
-                            disabled={savingName}
-                            className="px-3 py-1 text-xs rounded-lg bg-green-700 text-white hover:bg-green-600 transtition-colors disabled:opacity-50"
-                        >
+                        <Button size="sm" onClick={handleSaveName} disabled={savingName}>
                             {savingName ? 'Saving...' : 'Save'}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            size="sm"
                             onClick={() => {
                                 setIsEditingName(false)
                                 setNameInput(team.name)
                                 setNameError(null)
                             }}
-                            className="px-3 py-1 text-xs rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors"
                         >
                             Cancel
-                        </button>
+                        </Button>
                     </div>
                 ) : (
-                    <div className="flex items-center gap-2">
-                        <h1 className="text-xl font-medium text-gray-900">{team.name}</h1>
+                    <div className="inline-row">
+                        <h1 className="text-xl font-medium text-content">{team.name}</h1>
                         <button
                             onClick={() => setIsEditingName(true)}
-                            className="text-gray-400 hover:text-gray-600 transition-colors"
+                            className="text-content-muted hover:text-content transition-colors"
+                            aria-label="Rename team"
                             title="Rename team"
                         >
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -119,9 +119,9 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                     </div>
                 )}
                 {nameError && (
-                    <p className="text-xs text-red-500 mt-1">{nameError}</p>
+                    <p role="alert" className="error-text mt-1">{nameError}</p>
                 )}
-                <p className="text-sm text-gray-500 mt-1">{team.fantasyLeague.name}</p>
+                <p className="muted-text mt-1">{team.fantasyLeague.name}</p>
             </div>
 
             <Tabs
@@ -143,7 +143,7 @@ export default function MyTeam({ fantasyTeam, myClaims, myBids, availableFunds, 
                     <TeamStats team={team} />
                 </TabPanel>
                 <TabPanel value="set-lineup">
-                    <SetLineup
+                    <SetLineupContainer
                         team={team}
                         onUpdate={setTeam}
                         targetGameweek={targetGameweek}

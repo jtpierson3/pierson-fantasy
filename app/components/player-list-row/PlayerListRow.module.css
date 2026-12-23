@@ -1,0 +1,46 @@
+@reference '../../globals.css';
+
+.row {
+    @apply flex items-center gap-3 border-b border-line px-4 py-3 transition-colors last:border-0;
+}
+
+.jerseyNumber {
+    @apply item-detail w-6 flex-shrink-0 text-center;
+}
+
+.playerImage {
+    @apply relative h-8 w-8 flex-shrink-0;
+}
+
+.sidelinedBadge {
+    @apply absolute -bottom-1 -right-1 flex h-4 w-4 cursor-help items-center justify-center rounded-full
+        bg-surface shadow-sm;
+}
+
+.injuryMark {
+    @apply text-[20px] font-black leading-none text-danger;
+}
+
+.playerName {
+    @apply truncate text-sm font-medium;
+}
+
+.teamLine {
+    @apply mt-0.5 flex items-center gap-1;
+}
+
+.teamLineCompact {
+    @apply mt-0.5 flex items-center gap-1.5;
+}
+
+.teamLogo {
+    @apply relative h-3.5 w-3.5 flex-shrink-0;
+}
+
+.positionChip {
+    @apply rounded-full border py-0.5 text-xs font-medium;
+}
+
+.points {
+    @apply item-title w-12 flex-shrink-0 text-right;
+}

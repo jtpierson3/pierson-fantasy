@@ -1,7 +1,11 @@
 import Image from 'next/image'
+import { classNames } from '@/lib/classNames'
 import { getPositionShort, getPositionColor } from '@/lib/positions'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
 import type { DisplayPlayer, DisplayTeam } from '@/lib/playerTypes'
+import { Button } from '@/app/components/ui/Button'
+import { getStatusBadgeClass } from '@/app/components/player-list-row/PlayerListRow.helpers'
+import styles from '@/app/components/player-list-row/PlayerListRow.module.css'
 
 type SidelinedInfo = {
     category: string
@@ -36,18 +40,17 @@ export default function PlayerListRow({
     const eligible = isPremierLeagueEligible(team?.leagueId)
 
     return (
-        <div className={`flex items-center gap-3 px-4 py-3 border-b border-gray-50 last:border-0 transition-colors ${
-            isIR ? 'bg-red-50 hover:bg-red-100'
-            : !eligible ? 'bg-red-50 hover:bg-red-100'
-            : 'hover:bg-gray-50' 
-        }`}>
+        <div className={classNames(
+            styles.row,
+            isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-sunken' 
+        )}>
             {/* Jersey Number */}
-            <div className="w-6 text-xs text-gray-400 text-center flex-shrink-0">
+            <div className={styles.jerseyNumber}>
                 {player.jersey_number ?? '-'}
             </div>
 
             {/* Player Image */}
-            <div className="relative w-8 h-8 flex-shrink-0">
+            <div className={styles.playerImage}>
                 <Image 
                     src={player.image_path}
                     alt={player.display_name}
@@ -57,13 +60,13 @@ export default function PlayerListRow({
                 />
                 {sidelinedInfo && (
                     <div
-                        className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white flex items-center justify-center shadow-sm cursor-help"
+                        className={styles.sidelinedBadge}
                         title={`${sidelinedInfo.typeName}${sidelinedInfo.endDate ? ` (until ${new Date(sidelinedInfo.endDate).toLocaleDateString()})` : ''}`}
                     >
                         {sidelinedInfo.category === 'suspended' ? (
-                            <div className="w-2 h-2.5 bg-red-600 rounded-sm" />
+                            <div className="sidelined-marker" />
                         ) : (
-                            <span className="text-red-600 font-black leading-none" style={{ fontSize: '20px' }}>+</span>
+                            <span className={styles.injuryMark}>+</span>
                         )}
                     </div>
                 )}
@@ -71,17 +74,17 @@ export default function PlayerListRow({
 
             {/* Name and Team */}
 
-            <div className="flex-1 min-w-0">
-                <p className={`text-sm font-medium truncate ${isIR ? ' text-red-700' : 'text-gray-900'}`}>
+            <div className="fill-column">
+                <p className={classNames(styles.playerName, isIR ? 'text-danger-soft-content' : 'text-content')}>
                     {player.display_name}
                 </p>
 
                 {/* sm stacked layout - badge and position underneath name */}
                 {isCompact ? (
-                    <div className="flex items-center gap-1.5 mt-0.5">
+                    <div className={styles.teamLineCompact}>
                        {team && (
                             <>
-                                <div className="relative w-3.5 h-3.5 flex-shrink-0">
+                                <div className={styles.teamLogo}>
                                     <Image 
                                         src={team.image_path}
                                         alt={team.name}
@@ -90,23 +93,21 @@ export default function PlayerListRow({
                                         className="object-contain"
                                     />
                                 </div>
-                                <p className="text-xs text-gray-400 truncate">{team.name}</p>
-                                <span className="text-gray-300">-</span>
+                                <p className="item-detail-truncated">{team.name}</p>
+                                <span className="text-content-muted">-</span>
                             </>
                         )}
-                        <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium border ${
-                            isIR ? 'bg-red-100 text-red-600 border-red-200' 
-                            : !eligible ? 'bg-amber-100 text-amber-700 border-amber-300'
-                            : getPositionColor(player.position_id)
-                        }`}>
+                        <span className={classNames(styles.positionChip, 'px-1.5',
+                            getStatusBadgeClass(isIR, eligible, getPositionColor(player.position_id))
+                        )}>
                             {isIR ? 'IR' : !eligible ? 'NA' :  getPositionShort(player.position_id)}
                         </span>
                     </div>
                 ) : (
                     /* md: team name on second line, position separate */
                     team && (
-                        <div className="flex items-center gap-1 mt-0.5">
-                            <div className="relative w-3.5 h-3.5 flex-shrink-0">
+                        <div className={styles.teamLine}>
+                            <div className={styles.teamLogo}>
                                 <Image 
                                     src={team.image_path}
                                     alt={team.name}
@@ -115,28 +116,24 @@ export default function PlayerListRow({
                                     className="object-contain"
                                 />
                             </div>
-                            <p className="text-xs text-gray-400 truncate">{team.name}</p>
+                            <p className="item-detail-truncated">{team.name}</p>
                         </div>
                     )
                 )}
             </div>
 
             {/* POSITION BADGE */}
-            {!isCompact ? (
-                <span className={`text-xs px-2 py-0.5 rounded-full font-medium border flex-shrink-0 ${
-                    isIR ? 'bg-red-100 text-red-600 border-red-200' 
-                    : !eligible ? 'bg-amber-100 text-amber-700 border-amber-300'
-                    : getPositionColor(player.position_id)
-                }`}>
+            {!isCompact && (
+                <span className={classNames(styles.positionChip, 'flex-shrink-0 px-2',
+                    getStatusBadgeClass(isIR, eligible, getPositionColor(player.position_id))
+                )}>
                     { isIR? 'IR' : !eligible ? 'NA' : getPositionShort(player.position_id)}
                 </span>
-            ) : (
-                <></>
             )}
             
             {/* Points */}
             {showPoints && points !== undefined && (
-                <span className="text-sm font-medium text-gray-900 flex-shrink-0 w-12 text-right">
+                <span className={styles.points}>
                     {points ?? '0'}
                 </span>
             )}
@@ -144,20 +141,16 @@ export default function PlayerListRow({
 
             {/* IR Toggle Button */}
             {onIRToggle && (
-                <button
+                <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={onIRToggle}
                     disabled={!isIR && (!irSpotsAvailable || !eligible)}
                     title={!eligible ? 'This player is not yet eligible for IR' : undefined}
-                    className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors flex-shrink-0 ${
-                        isIR
-                            ? 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                            : irSpotsAvailable && eligible
-                            ? 'bg-red-50 text-red-600 hover:bg-red-100'
-                            : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                    }`}
+                    className="flex-shrink-0"
                 >
                     {isIR ? 'Remove IR' : 'Add IR'}
-                </button>
+                </Button>
             )}
         </div>
     )

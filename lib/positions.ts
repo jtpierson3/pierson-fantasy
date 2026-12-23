@@ -48,12 +48,12 @@ export function getPositionShort(positionId: number | null | undefined): string 
 }
 
 const POSITION_COLORS: Record<number, string> = {
-    [POSITION_ID.GK]: 'bg-yellow-100 text-yellow-700',
-    [POSITION_ID.DEF]: 'bg-blue-100 text-blue-700',
-    [POSITION_ID.MID]: 'bg-green-100 text-green-700',
-    [POSITION_ID.ATT]: 'bg-red-100 text-red-700',
+    [POSITION_ID.GK]: 'bg-position-goalkeeper text-position-goalkeeper-content',
+    [POSITION_ID.DEF]: 'bg-position-defender text-position-defender-content',
+    [POSITION_ID.MID]: 'bg-position-midfielder text-position-midfielder-content',
+    [POSITION_ID.ATT]: 'bg-position-forward text-position-forward-content',
 }
 
 export function getPositionColor(positionId: number): string {
-    return POSITION_COLORS[positionId] ?? 'bg-gray-100 text-gray-500'
+    return POSITION_COLORS[positionId] ?? 'bg-surface-sunken text-content-muted'
 }

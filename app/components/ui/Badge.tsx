@@ -9,6 +9,9 @@ const badgeVariants = cva(styles.badge, {
             neutral: 'bg-surface-sunken text-content-muted',
             accent: 'bg-accent text-accent-content',
             danger: 'bg-danger text-danger-content',
+            success: 'bg-success text-success-content',
+            info: 'bg-info text-info-content',
+            'danger-soft': 'bg-danger-soft text-danger-soft-content',
         },
     },
     defaultVariants: {

@@ -1,0 +1,61 @@
+@reference '../../globals.css';
+
+.stack {
+    @apply flex flex-col items-center gap-1;
+}
+
+.photo {
+    @apply rounded-full bg-surface object-contain shadow-sm;
+}
+
+.swapBadge {
+    @apply absolute -left-1 -top-1 flex h-4 w-4 cursor-help items-center justify-center rounded-full
+        bg-surface shadow-sm;
+}
+
+.statusBadge {
+    @apply absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 cursor-help items-center justify-center rounded-full
+        bg-surface shadow-sm;
+}
+
+.flagBadge {
+    @apply absolute -right-1 -top-1 flex h-3.5 w-3.5 cursor-help items-center justify-center rounded-full
+        bg-warning shadow-sm;
+}
+
+.noCoverOverlay {
+    @apply absolute inset-0 flex cursor-help items-center justify-center rounded-full bg-danger/70;
+}
+
+.injuryMark {
+    @apply text-[10px] font-bold leading-none text-danger;
+}
+
+.swapArrow {
+    @apply text-[8px] leading-none;
+}
+
+.swapSign {
+    @apply text-xs font-bold leading-none text-accent;
+}
+
+.flagMark {
+    @apply text-[9px] font-bold leading-none text-warning-content;
+}
+
+.playerName {
+    @apply truncate text-xs font-medium leading-tight text-content;
+}
+
+.positionChip {
+    @apply rounded border px-1 text-xs font-medium;
+}
+
+.pointsChip {
+    @apply rounded-md bg-content px-1.5 py-0.5 text-xs font-medium text-surface;
+}
+
+.outOfPositionMark {
+    @apply absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-warning text-[8px]
+        text-warning-content;
+}

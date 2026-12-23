@@ -1,11 +1,11 @@
 # Pierson Fantasy
 
-A family fantasy sports app (Premier League football and a Survivor league). This glossary currently covers UI structure terms only; fantasy-domain terms (gameweek, waiver, transfer fund, ...) are still to be added.
+A family fantasy sports app (Premier League football and a Survivor league). This glossary covers UI structure terms and, so far, the lineup terms of the fantasy game; the other fantasy-domain terms (waiver, transfer fund, ...) are still to be added.
 
 ## UI language
 
 **Primitive**:
-A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, TextInput, Select, TextArea, Card, Tabs, Badge) with no knowledge of fantasy concepts.
+A small, generic, reusable UI component in `app/components/ui/` (Button, Modal, Field, TextInput, Select, TextArea, Card, Tabs, Badge, Notice, Avatar) with no knowledge of fantasy concepts.
 _Avoid_: Base component, atom, widget
 
 **Token**:
@@ -60,6 +60,10 @@ _Avoid_: Input (too broad)
 A **Primitive** for a small rounded label that tags something with a short status or category, such as "Active" or "Out". It uses the theme's colors, so a color that comes from the database needs a **Color fill** instead.
 _Avoid_: Pill, chip, tag
 
+**Notice**:
+A **Primitive** for a short message placed in the page that tells the user something about its state, in a neutral, info, warning, or danger tone. It announces nothing on its own; a caller whose message must be announced, such as an error, sets the role.
+_Avoid_: Banner, alert, callout, toast
+
 **Card**:
 A **Primitive** for a bordered, rounded surface that groups related content, with a choice of inner padding. It has no header, footer, or click behavior of its own.
 _Avoid_: Panel, box
@@ -88,6 +92,10 @@ _Avoid_: Loader, spinner, placeholder
 A **Primitive** that shows a date in the viewer's own locale and timezone.
 _Avoid_: Date formatter, formatted date
 
+**Avatar**:
+A **Primitive** for a small round image of a person or thing, showing an empty circle when there is no image.
+_Avoid_: Profile picture, headshot, thumbnail
+
 ## Waivers
 
 **Waiver window**:
@@ -97,3 +105,25 @@ _Avoid_: Waiver period, processing window
 **Waiver run**:
 One completed processing of every league's pending transfer bids and waiver claims for a **Waiver window**, started either automatically or by a league admin. A window has at most one waiver run, and it counts as run even when nothing was pending.
 _Avoid_: Waiver processing job, waiver sweep
+
+## Fantasy language
+
+**Lineup**:
+The players a team fields for one gameweek, arranged by the chosen formation into starters and substitutes.
+_Avoid_: Squad, team sheet, XI
+
+**Roster slot**:
+The place a player holds on a team's roster: starter, substitute, reserve or injured reserve. Substitutes and reserves are numbered in order.
+_Avoid_: Spot, role, bench position
+
+**Target gameweek**:
+The upcoming gameweek that Set Lineup edits, chosen from the league's gameweeks by the current time.
+_Avoid_: Next gameweek, active gameweek
+
+**Lineup lock**:
+The moment a gameweek's lineup can no longer be changed: the first kickoff of that gameweek.
+_Avoid_: Deadline, cutoff
+
+**Transfer lock**:
+The moment waiver claims and transfer bids for a gameweek close, which opens the **Waiver window**. It comes before the **Lineup lock**.
+_Avoid_: Waiver deadline, bid deadline
