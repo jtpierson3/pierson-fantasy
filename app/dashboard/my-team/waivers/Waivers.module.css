@@ -1,0 +1,25 @@
+@reference '../../../globals.css';
+
+.tab {
+    @apply flex max-w-2xl flex-col gap-6;
+}
+
+.sectionHeading {
+    @apply item-title mb-2;
+}
+
+.sectionHeader {
+    @apply split-row mb-2;
+}
+
+.resultRow {
+    @apply split-row border-b border-line px-3 py-2 last:border-0 hover:bg-surface-sunken;
+}
+
+.moveButton {
+    @apply text-content-muted hover:text-content disabled:cursor-not-allowed disabled:opacity-20;
+}
+
+.rank {
+    @apply w-4 text-xs font-medium text-content-muted;
+}

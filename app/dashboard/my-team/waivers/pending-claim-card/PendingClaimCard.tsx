@@ -4,6 +4,7 @@ import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import { getClaimBadgeDisplay, getClaimBidAction } from '@/app/dashboard/my-team/waivers/WaiversTab.helpers'
 import type { ClaimStatus } from '@/lib/myTeamView'
+import styles from '@/app/dashboard/my-team/waivers/Waivers.module.css'
 
 type Props = {
     claim: ClaimStatus
@@ -51,7 +52,7 @@ export default function PendingClaimCard({
                             onClick={() => onMove(index, -1)}
                             disabled={index === 0}
                             aria-label="Move claim up"
-                            className="text-content-muted hover:text-content disabled:opacity-20 disabled:cursor-not-allowed"
+                            className={styles.moveButton}
                         >
                             ▲
                         </button>
@@ -59,13 +60,13 @@ export default function PendingClaimCard({
                             onClick={() => onMove(index, 1)}
                             disabled={index === claimCount - 1}
                             aria-label="Move claim down"
-                            className="text-content-muted hover:text-content disabled:opacity-20 disabled:cursor-not-allowed"
+                            className={styles.moveButton}
                         >
                             ▼
                         </button>
                     </div>
                 )}
-                <span className="text-xs font-medium text-content-muted w-4">{index + 1}</span>
+                <span className={styles.rank}>{index + 1}</span>
                 <Avatar src={claim.player.image_path} alt={claim.player.display_name} />
                 <div>
                     <p className="item-title">{claim.player.display_name}</p>

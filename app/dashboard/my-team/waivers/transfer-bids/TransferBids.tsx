@@ -6,6 +6,7 @@ import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import type { FantasyTeamWithPlayers } from '@/app/dashboard/my-team/types'
 import type { BidStatus } from '@/lib/myTeamView'
+import styles from '@/app/dashboard/my-team/waivers/Waivers.module.css'
 
 type Props = {
     team: FantasyTeamWithPlayers
@@ -18,9 +19,9 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
 
     return (
         <div>
-            <div className="split-row mb-2">
+            <div className={styles.sectionHeader}>
                 <h2 className="item-title">Transfer Fund Bids</h2>
-                <span className="item-details">${availableFunds} available</span>
+                <span className="item-detail">${availableFunds} available</span>
             </div>
 
             {bids.length === 0 ? (
@@ -37,7 +38,7 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
                                 <Avatar src={bid.playerImage} alt={bid.playerName} />
                                 <div>
                                     <p className="item-title">{bid.playerName}</p>
-                                    <p className="item-details">
+                                    <p className="item-detail">
                                         Your bid: ${bid.myAmount}
                                         {!bid.isWinning && (
                                             <> - {bid.currentHighBidderName} leads at ${bid.currentHighAmount}</>

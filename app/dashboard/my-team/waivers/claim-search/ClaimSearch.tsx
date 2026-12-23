@@ -6,6 +6,7 @@ import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import { TextInput } from '@/app/components/ui/TextInput'
 import type { FantasyTeamWithPlayers } from '@/app/dashboard/my-team/types'
+import styles from '@/app/dashboard/my-team/waivers/Waivers.module.css'
 
 type SearchPlayer = {
     id: number
@@ -54,7 +55,7 @@ export default function ClaimSearch({ team }: Props) {
 
     return (
         <div>
-            <h2 className="item-title mb-2">Submit a Claim</h2>
+            <h2 className={styles.sectionHeading}>Submit a Claim</h2>
             <TextInput
                 aria-label="Search for a player"
                 placeholder="Search for a player..."
@@ -70,7 +71,7 @@ export default function ClaimSearch({ team }: Props) {
                     {results.map(player => (
                         <div
                             key={player.id}
-                            className="split-row px-3 py-2 border-b border-line last:border-0 hover:bg-surface-sunken"
+                            className={styles.resultRow}
                         >
                             <div className="inline-row">
                                 <Avatar src={player.image_path} alt={player.display_name} size="small" />

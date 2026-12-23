@@ -65,7 +65,7 @@ export default function LatestLineup({ team }: Props) {
         </div>
 
         {/* Subs */}
-        <div className="w-1/4 flex flex-col gap-2">
+        <div className="w-1/4 stacked-list">
           <p className="section-label px-1 mb-1">Subs ({subs.length})</p>
           {subs
             .sort((a, b) => a.slotOrder - b.slotOrder)

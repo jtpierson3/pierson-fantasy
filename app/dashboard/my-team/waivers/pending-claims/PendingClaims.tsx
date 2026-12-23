@@ -7,6 +7,7 @@ import PendingClaimCard from '@/app/dashboard/my-team/waivers/pending-claim-card
 import { useAction } from '@/app/hooks/useAction'
 import { postJson } from '@/lib/clientApi'
 import type { ClaimStatus } from '@/lib/myTeamView'
+import styles from '@/app/dashboard/my-team/waivers/Waivers.module.css'
 
 type Props = {
     team: FantasyTeamWithPlayers
@@ -44,8 +45,8 @@ export default function PendingClaims({ team, initialClaims, availableFunds }: P
 
     return (
         <div>
-            <div className="split-row mb-2">
-                <h2 className="item-title mb-2">Your Pending Claims</h2>
+            <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionHeading}>Your Pending Claims</h2>
                 {(reorder.error || cancel.error) && (
                     <p role="alert" className="text-xs text-danger mb-2">{reorder.error ?? cancel.error}</p>
                 )}

@@ -42,7 +42,7 @@ export default function PlayerListRow({
             isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-raised' 
         }`}>
             {/* Jersey Number */}
-            <div className="w-6 item-detial text-center flex-shrink-0">
+            <div className="w-6 item-detail text-center flex-shrink-0">
                 {player.jersey_number ?? '-'}
             </div>
 

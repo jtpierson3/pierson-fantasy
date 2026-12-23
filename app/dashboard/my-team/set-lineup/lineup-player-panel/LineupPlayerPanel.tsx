@@ -76,7 +76,7 @@ export default function LineupPlayerPanel({
                 </Button>
             </div>
 
-            <div className="p-3 flex flex-col gap-2">
+            <div className="p-3 stacked-list">
                 <Field label="Move to">
                     <Select value={targetSlot} onChange={event => handleTargetChange(event.target.value)}>
                         <option value="">Select slot...</option>
