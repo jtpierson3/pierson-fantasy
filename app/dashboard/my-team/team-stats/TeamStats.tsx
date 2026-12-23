@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import type { FantasyTeamWithPlayers } from '../types'
+import type { FantasyTeamWithPlayers } from '@/app/dashboard/my-team/types'
 import PlayerListRow from '@/app/components/player-list-row/PlayerListRow'
 import { POSITION_ID } from '@/lib/positions'
 import { Button } from '@/app/components/ui/Button'

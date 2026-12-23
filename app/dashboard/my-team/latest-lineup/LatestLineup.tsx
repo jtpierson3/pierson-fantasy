@@ -1,6 +1,6 @@
 'use client'
 
-import type { PlayerWithDetails } from '../types'
+import type { PlayerWithDetails } from '@/app/dashboard/my-team/types'
 import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows } from '@/lib/lineupAssignment'
 import { Card } from '@/app/components/ui/Card'
