@@ -4,6 +4,7 @@ import { useState, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { Prisma } from '@prisma/client'
+import { applyScoreEdit } from '@/app/admin/league/[id]/matchups/matchup-card/MatchupCard.helpers'
 
 type LeagueWithSchedule = Prisma.FantasyLeagueGetPayload<{
   include: {
@@ -77,15 +78,15 @@ export default function MatchupManager({ league }: Props) {
     return scores[matchupId]?.[field] ?? fallback.toString()
   }, [scores])
 
-  const handleScoreChange = useCallback((matchupId: string, field: 'home' | 'away', value: string) => {
-    setScores(prev => ({
-      ...prev,
-      [matchupId]: {
-        home: prev[matchupId]?.home ?? '0',
-        away: prev[matchupId]?.away ?? '0',
-        [field]: value,
-      }
-    }))
+  const handleScoreChange = useCallback(
+    (
+      matchup: LeagueWithSchedule['gameweeks'][number]['matchups'][number],
+      field: 'home' | 'away', value: string
+    ) => {
+      setScores(previous => ({
+        ...previous,
+        [matchup.id]: applyScoreEdit(previous[matchup.id], matchup, field, value),
+      }))
   }, [])
 
   const handleSaveScore = useCallback(async (matchupId: string) => {
@@ -233,7 +234,7 @@ export default function MatchupManager({ league }: Props) {
                     type="number"
                     step="0.01"
                     value={getScoreInput(matchup.id, 'home', matchup.homePoints)}
-                    onChange={e => handleScoreChange(matchup.id, 'home', e.target.value)}
+                    onChange={e => handleScoreChange(matchup, 'home', e.target.value)}
                     className="w-full px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-600 text-center text-gray-900"
                   />
                 </div>
@@ -246,7 +247,7 @@ export default function MatchupManager({ league }: Props) {
                     type="number"
                     step="0.01"
                     value={getScoreInput(matchup.id, 'away', matchup.awayPoints)}
-                    onChange={e => handleScoreChange(matchup.id, 'away', e.target.value)}
+                    onChange={e => handleScoreChange(matchup, 'away', e.target.value)}
                     className="w-full px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-600 text-center"
                   />
                 </div>
