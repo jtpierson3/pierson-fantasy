@@ -178,7 +178,7 @@ export default function LeagueSettings({
             onConfirm: async () => {
                 setLoading(true)
                 try {
-                    const res = await fetch('/api/admin/users/remove-from/league', {
+                    const res = await fetch('/api/admin/users/remove-from-league', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
