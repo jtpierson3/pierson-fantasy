@@ -1,5 +1,6 @@
 import { useDroppable } from '@dnd-kit/core'
 import { slotLabel } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
+import { classNames } from '@/lib/classNames'
 import type { FormationSlot } from '@/lib/formations'
 import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 
@@ -22,7 +23,7 @@ export default function LineupEmptySlot({ slotId, variant, slot }: Props) {
         return (
             <div
                 ref={setNodeRef}
-                className={`${styles.pitchSlot} ${ isOver ? styles.pitchSlotOver : styles.pitchSlotIdle}`}
+                className={classNames(styles.pitchSlot, isOver ? styles.pitchSlotOver : styles.pitchSlotIdle)}
             >
                 <div className={styles.pitchSlotContent}>
                     <span className={styles.pitchSlotPlus}>+</span>
@@ -35,12 +36,14 @@ export default function LineupEmptySlot({ slotId, variant, slot }: Props) {
     return (
         <div
             ref={setNodeRef}
-            className={`${styles.listSlot} ${isOver ? 'bg-success' : 'bg-surface'}`}
+            className={classNames(styles.listSlot, isOver ? 'bg-success' : 'bg-surface')}
         >
             <div
-                className={`${styles.listSlotIcon} ${isOver ? 'border-accent' : 'border-content-muted/50'}`}
+                className={classNames(styles.listSlotIcon, isOver ? 'border-accent' : 'border-content-muted/50')}
             >
-                <span className={`text-xs leading-none ${isOver ? 'text-accent' : 'text-content-muted/50'}`}>+</span>
+                <span className={classNames('text-xs leading-none', isOver ? 'text-accent' : 'text-content-muted/50')}>
+                    +
+                </span>
             </div>
             <span className="text-xs text-content-muted/50">{label}</span>
         </div>

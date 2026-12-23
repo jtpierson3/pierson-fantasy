@@ -3,6 +3,7 @@
 import type { PlayerWithDetails } from '@/app/dashboard/my-team/types'
 import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows } from '@/lib/lineupAssignment'
+import { classNames } from '@/lib/classNames'
 import { Card } from '@/app/components/ui/Card'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PitchMarkings from '@/app/components/pitch/PitchMarkings'
@@ -67,7 +68,7 @@ export default function LatestLineup({ team }: Props) {
 
         {/* Subs */}
         <div className="w-1/4 stacked-list">
-          <p className={`${styles.groupLabel} mb-1`}>Subs ({subs.length})</p>
+          <p className={classNames(styles.groupLabel, 'mb-1')}>Subs ({subs.length})</p>
           {subs
             .sort((a, b) => a.slotOrder - b.slotOrder)
             .map(fp => (
@@ -80,12 +81,12 @@ export default function LatestLineup({ team }: Props) {
 
       {/* Reserves */}
       <div>
-        <p className={`${styles.groupLabel} mb-2`}>Reserves ({reserves.length})</p>
+        <p className={classNames(styles.groupLabel, 'mb-2')}>Reserves ({reserves.length})</p>
         <div className="grid grid-cols-7 gap-2">
           {reserves
             .sort((a,b) => a.slotOrder - b.slotOrder)
             .map(fp => (
-              <Card key={fp.id} className={`{styles.benchCard} relative`}>
+              <Card key={fp.id} className={classNames(styles.benchCard, 'relative')}>
                 <span className={styles.reserveNumber}>
                   {fp.slotOrder}
                 </span>
