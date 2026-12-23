@@ -1,0 +1,9 @@
+@reference '../../globals.css';
+
+.sectionStack {
+    @apply flex flex-col gap-4;
+}
+
+.pitchRow {
+    @apply flex items-center justify-around py-3;
+}

@@ -6,6 +6,7 @@ import { assignAllRows } from '@/lib/lineupAssignment'
 import { Card } from '@/app/components/ui/Card'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PitchMarkings from '@/app/components/pitch/PitchMarkings'
+import styles from '@/app/dashboard/my-team/MyTeam.module.css'
 
 type TeamForLineup = {
   formation: string
@@ -27,7 +28,7 @@ export default function LatestLineup({ team }: Props) {
   )
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className={styles.sectionStack}>
       <div className="flex gap-4 h-full">
         {/* Pitch */}
         <div className="w-3/4">
@@ -43,7 +44,7 @@ export default function LatestLineup({ team }: Props) {
 
             <div className="relative z-10 flex flex-col justify-around py-6 px-4 min-h-[500px]">
               {assignedRows.map(row => (
-                <div key={row.label} className="flex justify-around items-center py-3">
+                <div key={row.label} className={styles.pitchRow}>
                   {row.slots.map((slot, i) => {
                     const fp = row.assigned[i]
                     if (!fp) return <div key={i} className="w-14 h-14" />

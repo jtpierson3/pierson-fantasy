@@ -8,6 +8,7 @@ import type { PlayerWithDetails } from '@/app/dashboard/my-team/types'
 import { getFormationRows, getPositionType, type Formation } from '@/lib/formations'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import PitchMarkings from '@/app/components/pitch/PitchMarkings'
+import styles from '@/app/dashboard/my-team/MyTeam.module.css'
 
 type Props = {
     formation: Formation
@@ -31,7 +32,7 @@ export default function LineupPitch({ formation, starters, sidelinedByPlayerId, 
               <div className="relative z-10 py-4 px-2 min-h-[400px]">
                 {assignedRows.map(row => {
                   return (
-                    <div key={row.label} className="flex justify-around items-center py-3">
+                    <div key={row.label} className={styles.pitchRow}>
                         {row.slots.map((slot, i) => {
                             const fp = row.assigned[i]
                             const slotId = `pitch-${row.label}-${i}`

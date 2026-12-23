@@ -31,6 +31,7 @@ import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupN
 import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
 import LineupPlayerPanel from '@/app/dashboard/my-team/set-lineup/lineup-player-panel/LineupPlayerPanel'
 import LineupPitch from '@/app/dashboard/my-team/set-lineup/lineup-pitch/LineupPitch'
+import styles from '@/app/dashboard/my-team/MyTeam.module.css'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -213,7 +214,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
-      <div className="flex flex-col gap-4">
+      <div className={styles.sectionStack}>
         {/* Formation + Save */}
         <div className="split-row">
           <div className="inline-row flex-wrap">
