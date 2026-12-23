@@ -26,7 +26,7 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
             {bids.length === 0 ? (
                 <p className="muted-text">You have no active bids.</p>
             ) : (
-                <div className="flex flex-col gap-2">
+                <div className="stacked-list">
                     {bids.map(bid => (
                         <Card
                             key={bid.id}

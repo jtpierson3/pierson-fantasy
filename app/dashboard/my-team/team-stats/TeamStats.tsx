@@ -95,7 +95,7 @@ export default function TeamStats({ team }: Props) {
             </Expandable>
 
             {/* Player Count */}
-            <p className="item-detail mb-3">
+            <p className="helper-text">
                 {filtered.length} of {team.players.length} players
             </p>
 

@@ -216,3 +216,19 @@ body:has(dialog[open]) {
 @utility sidelined-marker {
   @apply h-2.5 w-2 rounded-sm bg-danger;
 }
+
+@utility item-detail-truncated {
+  @apply item-detail truncate;
+}
+
+@utility helper-text {
+  @apply item-detail mb-3;
+}
+
+@utility stacked-list {
+  @apply flex flex-col gap-2;
+}
+
+@utility fill-column {
+  @apply min-w-0 flex-1;
+}

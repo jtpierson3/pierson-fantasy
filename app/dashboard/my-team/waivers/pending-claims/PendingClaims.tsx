@@ -59,7 +59,7 @@ export default function PendingClaims({ team, initialClaims, availableFunds }: P
             {orderedClaims.length === 0 ? (
                 <p className="muted-text">You have no pending claims.</p>
             ) : (
-                <div className="flex flex-col gap-2">
+                <div className="stacked-list">
                     {orderedClaims.length > 1 && (
                         <p className="item-detail mb-1">
                             Rank your claims: Higher ranked claims process first

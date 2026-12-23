@@ -89,7 +89,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
 
     return (
         <Card>
-            <p className="item-detail mb-3">
+            <p className="helper-text">
                 Search for a player who has already been reserved by someone in the league, or add a new future transfer target below
             </p>
 
@@ -118,7 +118,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             )}
 
             {searched && !searching && results.length === 0 && (
-                <p className="item-detail mb-3">No existing reservations found for that search</p>
+                <p className="helper-text">No existing reservations found for that search</p>
             )}
 
             {results.length > 0 && (
@@ -136,9 +136,9 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
                                 }`}
                             >
                                 <Avatar src={player.image_path} alt={player.display_name} size="small" />
-                                <div className="flex-1 min-w-0">
+                                <div className="fill-column">
                                     <p className="item-title truncate">{player.display_name}</p>
-                                    <p className="item-detail truncate">
+                                    <p className="item-detail-truncated">
                                         {player.team?.name ?? player.currentClubName ?? 'No club'}
                                         {!eligible && <span className="text-warning-content ml-1">- NA</span>}
                                     </p>
@@ -159,7 +159,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             ) : (
                 <div className="border-t border-line pt-3 mt-1">
                     <p className="text-xs font-medium text-content mb-2">Reserve a new future transfer</p>
-                    <div className="flex flex-col gap-2">
+                    <div className="stacked-list">
                         <TextInput 
                             aria-label="Player name"
                             value={reserveName}

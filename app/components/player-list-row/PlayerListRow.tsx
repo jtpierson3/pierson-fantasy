@@ -71,7 +71,7 @@ export default function PlayerListRow({
 
             {/* Name and Team */}
 
-            <div className="flex-1 min-w-0">
+            <div className="fill-column">
                 <p className={`text-sm font-medium truncate ${isIR ? 'text-danger-soft-content' : 'text-content'}`}>
                     {player.display_name}
                 </p>
@@ -90,7 +90,7 @@ export default function PlayerListRow({
                                         className="object-contain"
                                     />
                                 </div>
-                                <p className="item-detail truncate">{team.name}</p>
+                                <p className="item-detail-truncated">{team.name}</p>
                                 <span className="text-content-muted">-</span>
                             </>
                         )}
@@ -113,7 +113,7 @@ export default function PlayerListRow({
                                     className="object-contain"
                                 />
                             </div>
-                            <p className="item-detail truncate">{team.name}</p>
+                            <p className="item-detail-truncated">{team.name}</p>
                         </div>
                     )
                 )}
