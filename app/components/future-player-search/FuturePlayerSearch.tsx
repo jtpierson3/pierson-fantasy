@@ -1,12 +1,13 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import { classNames } from '@/lib/classNames'
 import { isPremierLeagueEligible } from '@/lib/playerEligibility'
-import { Avatar } from '../ui/Avatar'
+import { Avatar } from '@/app/components/ui/Avatar'
 import { Card } from '@/app/components/ui/Card'
 import { Button } from '@/app/components/ui/Button'
 import { TextInput } from '@/app/components/ui/TextInput'
-import styles from './FuturePlayerSearch.module.css'
+import styles from '@/app/components/future-player-search/FuturePlayerSearch.module.css'
 
 type SearchResult = {
     id: number
@@ -73,6 +74,8 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             setReserveClub('')
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to reserve player')
+        } finally {
+            setReserving(false)
         }
     }, [reserveName, reserveClub, onSelect])
 
@@ -112,7 +115,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             </div>
 
             {error && (
-                <p role="alert" className="text-xs text-danger-soft-content bg-danger-soft border border-danger-soft-content/30 rounded-lg px-3 py-2 mb-3">
+                <p role="alert" className={styles.errorBox}>
                     {error}
                 </p>
             )}
@@ -122,18 +125,19 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             )}
 
             {results.length > 0 && (
-                <div className="flex flex-col gap-1.5 mb-3">
+                <div className={styles.results}>
                     {results.map(player => {
                         const eligible = isPremierLeagueEligible(player.team?.leagueId)
                         return (
                             <button
                                 key={player.id}
                                 onClick={() => onSelect(player)}
-                                className={`inline-row px-3 py-2 rounded-lg text-left transition-colors border ${
+                                className={classNames(
+                                    styles.result,
                                     eligible
                                         ? 'bg-surface border-line hover:bg-surface-sunken'
                                         : 'bg-warning border-warning-content/30 hover:bg-warning/70'
-                                }`}
+                                )}
                             >
                                 <Avatar src={player.image_path} alt={player.display_name} size="small" />
                                 <div className="fill-column">
@@ -157,8 +161,8 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
                     None of these - reserve a new player
                 </button>
             ) : (
-                <div className="border-t border-line pt-3 mt-1">
-                    <p className="text-xs font-medium text-content mb-2">Reserve a new future transfer</p>
+                <div className={styles.reserveForm}>
+                    <p className={styles.reserveHeading}>Reserve a new future transfer</p>
                     <div className="stacked-list">
                         <TextInput 
                             aria-label="Player name"

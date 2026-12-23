@@ -238,7 +238,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
           <Button onClick={handleSave} disabled={saveAction.pending}>
             {saveAction.pending ? 'Saving...' : 'Save Lineup'}
           </Button>
-          {saveAction.error && <p role="alert" className={styles.errorText}>{saveAction.error}</p>}
+          {saveAction.error && <p role="alert" className="error-text">{saveAction.error}</p>}
         </div>
 
         {targetGameweek && lockDate && (

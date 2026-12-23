@@ -8,6 +8,7 @@ import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import { Expandable } from '@/app/components/ui/Expandable'
 import { TextInput } from '@/app/components/ui/TextInput'
+import styles from '@/app/dashboard/my-team/team-stats/TeamStats.module.css'
 
 type Props = {
     team: FantasyTeamWithPlayers
@@ -54,7 +55,7 @@ export default function TeamStats({ team }: Props) {
             </div>
 
             {/* Filters */}
-            <div className="flex flex-wrap gap-3 mb-4">
+            <div className={styles.filters}>
                 {/* Search */}
                 <TextInput 
                     aria-label="Search team"
@@ -115,7 +116,7 @@ export default function TeamStats({ team }: Props) {
 
                 return (
                     <Card key={group.positionId} padding="none" className="overflow-hidden mb-4">
-                        <div className="px-4 py-2 bg-surface-sunken border-b border-line split-row">
+                        <div className={styles.groupHeader}>
                             <p className="section-label">{group.label}</p>
                             <p className="item-detail">{groupPlayers.length} players</p>
                         </div>

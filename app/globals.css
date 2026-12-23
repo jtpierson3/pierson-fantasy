@@ -232,3 +232,7 @@ body:has(dialog[open]) {
 @utility fill-column {
   @apply min-w-0 flex-1;
 }
+
+@utility error-text {
+  @apply text-xs text-danger;
+}

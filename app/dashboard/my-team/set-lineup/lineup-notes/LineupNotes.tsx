@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Button } from '@/app/components/ui/Button'
 import { Card } from '@/app/components/ui/Card'
 import { TextArea } from '@/app/components/ui/TextArea'
-import { classNames } from '@/lib/classNames'
 import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 
 type Props = {
@@ -59,7 +58,7 @@ export default function LineupNotes({teamId, initialNotes, onSaved}: Props) {
                 className="w-full resize-none rounded-none border-0"
             />
             {notesError && (
-                <p role="alert" className={classNames(styles.errorText, 'px-3 pb-2')}>{notesError}</p>
+                <p role="alert" className="error-text px-3 pb-2">{notesError}</p>
             )}
         </Card>
     )

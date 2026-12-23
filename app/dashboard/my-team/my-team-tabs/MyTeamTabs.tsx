@@ -119,7 +119,7 @@ export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFun
                     </div>
                 )}
                 {nameError && (
-                    <p role="alert" className="text-xs text-danger mt-1">{nameError}</p>
+                    <p role="alert" className="error-text mt-1">{nameError}</p>
                 )}
                 <p className="muted-text mt-1">{team.fantasyLeague.name}</p>
             </div>

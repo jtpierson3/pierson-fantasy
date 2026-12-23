@@ -1,0 +1,9 @@
+@reference '../../../globals.css';
+
+.filters {
+    @apply mb-4 flex flex-wrap gap-3;
+}
+
+.groupHeader {
+    @apply split-row border-b border-line bg-surface-sunken px-4 py-2;
+}

@@ -109,7 +109,7 @@ export default function LineupPlayerPanel({
                 <Button variant="danger" onClick={onDrop} disabled={dropPending} className="w-full">
                     {dropPending ? 'Dropping...' : 'Drop Player'}
                 </Button>
-                {dropError && <p role="alert" className={styles.errorText}>{dropError}</p>}
+                {dropError && <p role="alert" className="error-text">{dropError}</p>}
             </div>
         </Card>
     )

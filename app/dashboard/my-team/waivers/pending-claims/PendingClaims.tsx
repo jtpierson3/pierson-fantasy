@@ -48,7 +48,7 @@ export default function PendingClaims({ team, initialClaims, availableFunds }: P
             <div className={styles.sectionHeader}>
                 <h2 className={styles.sectionHeading}>Your Pending Claims</h2>
                 {(reorder.error || cancel.error) && (
-                    <p role="alert" className="text-xs text-danger mb-2">{reorder.error ?? cancel.error}</p>
+                    <p role="alert" className="error-text mb-2">{reorder.error ?? cancel.error}</p>
                 )}
                 {orderDirty && (
                     <Button size="sm" onClick={saveOrder} disabled={reorder.pending}>
