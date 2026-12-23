@@ -79,7 +79,7 @@ export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFun
             {/* Header */}
             <div className="mb-6">
                 {isEditingName ? (
-                    <div className="flex items-center gap-2">
+                    <div className="inline-row">
                         <TextInput
                             aria-label="Team name"
                             value={nameInput}
@@ -104,7 +104,7 @@ export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFun
                         </Button>
                     </div>
                 ) : (
-                    <div className="flex items-center gap-2">
+                    <div className="inline-row">
                         <h1 className="text-xl font-medium text-content">{team.name}</h1>
                         <button
                             onClick={() => setIsEditingName(true)}
@@ -121,7 +121,7 @@ export default function MyTeamTabs({ fantasyTeam, myClaims, myBids, availableFun
                 {nameError && (
                     <p role="alert" className="text-xs text-danger mt-1">{nameError}</p>
                 )}
-                <p className="text-sm text-content-muted mt-1">{team.fantasyLeague.name}</p>
+                <p className="muted-text mt-1">{team.fantasyLeague.name}</p>
             </div>
 
             <Tabs

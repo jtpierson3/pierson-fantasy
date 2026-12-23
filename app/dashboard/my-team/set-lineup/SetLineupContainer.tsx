@@ -215,9 +215,9 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
     >
       <div className="flex flex-col gap-4">
         {/* Formation + Save */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-sm text-content-muted">Formation:</p>
+        <div className="split-row">
+          <div className="inline-row flex-wrap">
+            <p className="muted-text">Formation:</p>
             <div className="flex gap-1 flex-wrap">
               {FORMATIONS.map(f => (
                 <Button
@@ -241,7 +241,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
 
         {targetGameweek && lockDate && (
           <Notice tone={isLocked ? 'danger' : 'info'} className="flex flex-col gap-1">
-            <div className="flex items-center justify-between">
+            <div className="split-row">
               <p className="font-medium">
                 Lineup for Gameweek {targetGameweek.gameweekNumber}
               </p>

@@ -192,3 +192,27 @@ body:has(dialog[open]) {
 @utility section-label {
   @apply text-xs font-medium uppercase tracking-wide text-content-muted;
 }
+
+@utility item-title {
+  @apply text-sm font-medium text-content;
+}
+
+@utility item-detail {
+  @apply text-xs text-content-muted;
+}
+
+@utility muted-text {
+  @apply text-sm text-content-muted;
+}
+
+@utility inline-row {
+  @apply flex items-center gap-2;
+}
+
+@utility split-row {
+  @apply flex items-center justify-between;
+}
+
+@utility sidelined-marker {
+  @apply h-2.5 w-2 rounded-sm bg-danger;
+}

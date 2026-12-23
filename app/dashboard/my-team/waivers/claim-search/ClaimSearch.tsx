@@ -54,7 +54,7 @@ export default function ClaimSearch({ team }: Props) {
 
     return (
         <div>
-            <h2 className="text-sm font-medium text-content mb-2">Submit a Claim</h2>
+            <h2 className="item-title mb-2">Submit a Claim</h2>
             <TextInput
                 aria-label="Search for a player"
                 placeholder="Search for a player..."
@@ -63,20 +63,20 @@ export default function ClaimSearch({ team }: Props) {
                 className="w-full"
             />
 
-            {searching && <p className="text-xs text-content-muted mt-2">Searching...</p>}
+            {searching && <p className="item-detail mt-2">Searching...</p>}
 
             {results.length > 0 && (
                 <Card padding="none" className="mt-2 overflow-hidden">
                     {results.map(player => (
                         <div
                             key={player.id}
-                            className="flex items-center justify-between px-3 py-2 border-b border-line last:border-0 hover:bg-surface-sunken"
+                            className="split-row px-3 py-2 border-b border-line last:border-0 hover:bg-surface-sunken"
                         >
-                            <div className="flex items-center gap-2">
+                            <div className="inline-row">
                                 <Avatar src={player.image_path} alt={player.display_name} size="small" />
                                 <div>
-                                    <p className="text-sm font-medium text-content">{player.display_name}</p>
-                                    <p className="text-xs text-content-muted">{player.team?.name ?? '-'}</p>
+                                    <p className="item-title">{player.display_name}</p>
+                                    <p className="item-detail">{player.team?.name ?? '-'}</p>
                                 </div>
                             </div>
                             <Button size="sm" onClick={() => setClaimingPlayer(player)}>Claim</Button>

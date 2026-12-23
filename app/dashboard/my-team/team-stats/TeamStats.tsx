@@ -49,8 +49,8 @@ export default function TeamStats({ team }: Props) {
     return (
         <div className="max-w-2xl">
             {/* Header */}
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-medium text-content">Team Stats</h2>
+            <div className="split-row mb-4">
+                <h2 className="item-title">Team Stats</h2>
             </div>
 
             {/* Filters */}
@@ -89,19 +89,19 @@ export default function TeamStats({ team }: Props) {
                     </span>
                 }
             >
-                <p className="text-xs text-content-muted">
+                <p className="item-detail">
                     Advanced filtering by points, goals, assists, and more will be available.
                 </p>
             </Expandable>
 
             {/* Player Count */}
-            <p className="text-xs text-content-muted mb-3">
+            <p className="item-detail mb-3">
                 {filtered.length} of {team.players.length} players
             </p>
 
             {/* No Results */}
             {filtered.length === 0 && (
-                <p className="text-sm text-content-muted text-center py-8">
+                <p className="muted-text text-center py-8">
                     No players found matching your search.
                 </p>
             )}
@@ -115,9 +115,9 @@ export default function TeamStats({ team }: Props) {
 
                 return (
                     <Card key={group.positionId} padding="none" className="overflow-hidden mb-4">
-                        <div className="px-4 py-2 bg-surface-sunken border-b border-line flex items-center justify-between">
+                        <div className="px-4 py-2 bg-surface-sunken border-b border-line split-row">
                             <p className="section-label">{group.label}</p>
-                            <p className="text-xs text-content-muted">{groupPlayers.length} players</p>
+                            <p className="item-detail">{groupPlayers.length} players</p>
                         </div>
                         {groupPlayers.map(fp => (
                             <PlayerListRow 

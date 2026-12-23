@@ -89,7 +89,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
 
     return (
         <Card>
-            <p className="text-xs text-content-muted mb-3">
+            <p className="item-detail mb-3">
                 Search for a player who has already been reserved by someone in the league, or add a new future transfer target below
             </p>
 
@@ -118,7 +118,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
             )}
 
             {searched && !searching && results.length === 0 && (
-                <p className="text-xs text-content-muted mb-3">No existing reservations found for that search</p>
+                <p className="item-detail mb-3">No existing reservations found for that search</p>
             )}
 
             {results.length > 0 && (
@@ -129,7 +129,7 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
                             <button
                                 key={player.id}
                                 onClick={() => onSelect(player)}
-                                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left transition-colors border ${
+                                className={`inline-row px-3 py-2 rounded-lg text-left transition-colors border ${
                                     eligible
                                         ? 'bg-surface border-line hover:bg-surface-sunken'
                                         : 'bg-warning border-warning-content/30 hover:bg-warning/70'
@@ -137,8 +137,8 @@ export default function FuturePlayerSearch({ onSelect }: Props) {
                             >
                                 <Avatar src={player.image_path} alt={player.display_name} size="small" />
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-medium text-content truncate">{player.display_name}</p>
-                                    <p className="text-xs text-content-muted truncate">
+                                    <p className="item-title truncate">{player.display_name}</p>
+                                    <p className="item-detail truncate">
                                         {player.team?.name ?? player.currentClubName ?? 'No club'}
                                         {!eligible && <span className="text-warning-content ml-1">- NA</span>}
                                     </p>

@@ -44,8 +44,8 @@ export default function PendingClaims({ team, initialClaims, availableFunds }: P
 
     return (
         <div>
-            <div className="flex items-center justify-between mb-2">
-                <h2 className="text-sm font-medium text-content mb-2">Your Pending Claims</h2>
+            <div className="split-row mb-2">
+                <h2 className="item-title mb-2">Your Pending Claims</h2>
                 {(reorder.error || cancel.error) && (
                     <p role="alert" className="text-xs text-danger mb-2">{reorder.error ?? cancel.error}</p>
                 )}
@@ -57,11 +57,11 @@ export default function PendingClaims({ team, initialClaims, availableFunds }: P
             </div>
 
             {orderedClaims.length === 0 ? (
-                <p className="text-sm text-content-muted">You have no pending claims.</p>
+                <p className="muted-text">You have no pending claims.</p>
             ) : (
                 <div className="flex flex-col gap-2">
                     {orderedClaims.length > 1 && (
-                        <p className="text-xs text-content-muted mb-1">
+                        <p className="item-detail mb-1">
                             Rank your claims: Higher ranked claims process first
                         </p>
                     )}

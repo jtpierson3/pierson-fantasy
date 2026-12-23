@@ -47,7 +47,7 @@ export default function PlayerCard({ player, size = 'md', showName = true, point
                         title={`${sidelinedInfo.typeName}${sidelinedInfo.endDate ? ` (until ${new Date(sidelinedInfo.endDate).toLocaleDateString()})`: ''}`}
                     >
                         {sidelinedInfo.category === 'suspended' ? (
-                            <div className="w-2 h-2.5 bg-danger rounded-sm"/>
+                            <div className="sidelined-marker"/>
                         ) : (
                             <span className="text-danger text-[10px] font-bold leading-none"></span>
                         )}
@@ -94,7 +94,7 @@ export default function PlayerCard({ player, size = 'md', showName = true, point
                         className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface flex items-center justify-center shadow-sm cursor-help"
                         title="No eligible replacement was available - moved to reserves"
                     >
-                        <div className="w-2 h-2.5 bg-danger rounded-sm" />
+                        <div className="sidelined-marker" />
                     </div>
                 )}
 

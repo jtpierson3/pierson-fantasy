@@ -43,8 +43,8 @@ export default function PendingClaimCard({
     }
 
     return (
-        <Card className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+        <Card className="split-row">
+            <div className="inline-row">
                 {claimCount > 1 && (
                     <div className="flex flex-col gap-0.5">
                         <button
@@ -68,13 +68,13 @@ export default function PendingClaimCard({
                 <span className="text-xs font-medium text-content-muted w-4">{index + 1}</span>
                 <Avatar src={claim.player.image_path} alt={claim.player.display_name} />
                 <div>
-                    <p className="text-sm font-medium text-content">{claim.player.display_name}</p>
+                    <p className="item-title">{claim.player.display_name}</p>
                     {claim.playerToDrop && (
-                        <p className="text-xs text-content-muted">Dropping: {claim.playerToDrop.display_name}</p>
+                        <p className="item-detail">Dropping: {claim.playerToDrop.display_name}</p>
                     )}
                 </div>
             </div>
-            <div className="text-right flex items-center gap-2">
+            <div className="text-right inline-row">
                 <Badge variant={badge.variant} title={badge.tooltip}>{badge.label}</Badge>
                 {renderBidAction()}
                 <Button variant="secondary" size="sm" onClick={() => onCancel(claim.id)} disabled={cancelling}>

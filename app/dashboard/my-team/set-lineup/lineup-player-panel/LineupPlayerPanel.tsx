@@ -70,7 +70,7 @@ export default function LineupPlayerPanel({
     return (
         <Card padding="none" className="w-64 flex-shrink-0 overflow-hidden">
             <div className={styles.panelHeader}>
-                <p className="text-sm font-medium text-content">{rosterPlayer.player.display_name}</p>
+                <p className="item-title">{rosterPlayer.player.display_name}</p>
                 <Button variant="ghost" size="sm" aria-label="Close" onClick={onClose}>
                     X
                 </Button>

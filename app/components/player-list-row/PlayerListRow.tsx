@@ -42,7 +42,7 @@ export default function PlayerListRow({
             isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-raised' 
         }`}>
             {/* Jersey Number */}
-            <div className="w-6 text-xs text-content-muted text-center flex-shrink-0">
+            <div className="w-6 item-detial text-center flex-shrink-0">
                 {player.jersey_number ?? '-'}
             </div>
 
@@ -61,7 +61,7 @@ export default function PlayerListRow({
                         title={`${sidelinedInfo.typeName}${sidelinedInfo.endDate ? ` (until ${new Date(sidelinedInfo.endDate).toLocaleDateString()})` : ''}`}
                     >
                         {sidelinedInfo.category === 'suspended' ? (
-                            <div className="w-2 h-2.5 bg-danger rounded-sm" />
+                            <div className="sidelined-marker" />
                         ) : (
                             <span className="text-danger font-black leading-none text-[20px]">+</span>
                         )}
@@ -90,7 +90,7 @@ export default function PlayerListRow({
                                         className="object-contain"
                                     />
                                 </div>
-                                <p className="text-xs text-content-muted truncate">{team.name}</p>
+                                <p className="item-detail truncate">{team.name}</p>
                                 <span className="text-content-muted">-</span>
                             </>
                         )}
@@ -113,7 +113,7 @@ export default function PlayerListRow({
                                     className="object-contain"
                                 />
                             </div>
-                            <p className="text-xs text-content-muted truncate">{team.name}</p>
+                            <p className="item-detail truncate">{team.name}</p>
                         </div>
                     )
                 )}
@@ -130,7 +130,7 @@ export default function PlayerListRow({
             
             {/* Points */}
             {showPoints && points !== undefined && (
-                <span className="text-sm font-medium text-content flex-shrink-0 w-12 text-right">
+                <span className="item-title flex-shrink-0 w-12 text-right">
                     {points ?? '0'}
                 </span>
             )}

@@ -18,26 +18,26 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
 
     return (
         <div>
-            <div className="flex items-center justify-between mb-2">
-                <h2 className="text-sm font-medium text-content">Transfer Fund Bids</h2>
-                <span className="text-xs text-content-muted">${availableFunds} available</span>
+            <div className="split-row mb-2">
+                <h2 className="item-title">Transfer Fund Bids</h2>
+                <span className="item-details">${availableFunds} available</span>
             </div>
 
             {bids.length === 0 ? (
-                <p className="text-sm text-content-muted">You have no active bids.</p>
+                <p className="muted-text">You have no active bids.</p>
             ) : (
                 <div className="flex flex-col gap-2">
                     {bids.map(bid => (
                         <Card
                             key={bid.id}
                             tone={bid.isWinning ? 'default' : 'danger'}
-                            className="flex items-center justify-between"
+                            className="split-row"
                         >
-                            <div className="flex items-center gap-2">
+                            <div className="inline-row">
                                 <Avatar src={bid.playerImage} alt={bid.playerName} />
                                 <div>
-                                    <p className="text-sm font-medium text-content">{bid.playerName}</p>
-                                    <p className="text-xs text-content-muted">
+                                    <p className="item-title">{bid.playerName}</p>
+                                    <p className="item-details">
                                         Your bid: ${bid.myAmount}
                                         {!bid.isWinning && (
                                             <> - {bid.currentHighBidderName} leads at ${bid.currentHighAmount}</>
@@ -45,7 +45,7 @@ export default function TransferBids({ team, bids, availableFunds }: Props) {
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="inline-row">
                                 {bid.isWinning ? (
                                     <Badge variant="success">Winning</Badge>
                                 ) : (
