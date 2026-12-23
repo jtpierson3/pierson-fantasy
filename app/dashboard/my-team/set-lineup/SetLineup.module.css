@@ -3,3 +3,59 @@
 .panelHeader {
     @apply flex items-center justify-between border-b border-line bg-surface-sunken px-3 py-2;
 }
+
+.errorText {
+    @apply text-xs text-danger;
+}
+
+.stackedCard {
+    @apply mt-3 overflow-hidden;
+}
+
+.sideColumn {
+    @apply flex w-56 flex-col gap-4;
+}
+
+.pitch {
+    @apply pitch-surface relative overflow-hidden rounded-xl;
+}
+
+.pitchPlayers {
+    @apply relative z-10 min-h-[400px] px-2 py-4;
+}
+
+.overflowHeader {
+    @apply border-b border-warning-content/30 bg-warning px-3 py-2;
+}
+
+.overflowTitle {
+    @apply text-xs font-medium uppercase tracking-wide text-warning-content;
+}
+
+.pitchSlot {
+    @apply flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed transition-colors;
+}
+
+.pitchSlotIdle {
+    @apply border-pitch-content/40 bg-pitch-content/10;
+}
+
+.pitchSlotOver {
+    @apply border-pitch-content bg-pitch-content/20;
+}
+
+.pitchSlotContent {
+    @apply flex flex-col items-center gap-0.5;
+}
+
+.pitchSlotPlus {
+    @apply text-lg leading-none text-pitch-content/60;
+}
+
+.listSlot {
+    @apply flex items-center gap-3 border-b border-line px-3 py-2 transition-colors;
+}
+
+.listSlotIcon {
+    @apply flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 border-dashed;
+}

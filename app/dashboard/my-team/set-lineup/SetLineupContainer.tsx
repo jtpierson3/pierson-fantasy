@@ -31,7 +31,8 @@ import LineupNotes from '@/app/dashboard/my-team/set-lineup/lineup-notes/LineupN
 import LineupSlotList from '@/app/dashboard/my-team/set-lineup/lineup-slot-list/LineupSlotList'
 import LineupPlayerPanel from '@/app/dashboard/my-team/set-lineup/lineup-player-panel/LineupPlayerPanel'
 import LineupPitch from '@/app/dashboard/my-team/set-lineup/lineup-pitch/LineupPitch'
-import styles from '@/app/dashboard/my-team/MyTeam.module.css'
+import myTeamStyles from '@/app/dashboard/my-team/MyTeam.module.css'
+import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 
 type Props = {
   team: FantasyTeamWithPlayers
@@ -214,7 +215,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
-      <div className={styles.sectionStack}>
+      <div className={myTeamStyles.sectionStack}>
         {/* Formation + Save */}
         <div className="split-row">
           <div className="inline-row flex-wrap">
@@ -237,7 +238,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
           <Button onClick={handleSave} disabled={saveAction.pending}>
             {saveAction.pending ? 'Saving...' : 'Save Lineup'}
           </Button>
-          {saveAction.error && <p role="alert" className="text-xs text-danger">{saveAction.error}</p>}
+          {saveAction.error && <p role="alert" className={styles.errorText}>{saveAction.error}</p>}
         </div>
 
         {targetGameweek && lockDate && (
@@ -301,7 +302,7 @@ export default function SetLineupContainer({ team, onUpdate, targetGameweek, tar
           
 
           {/* Subs + Reserves + IR */}
-          <div className="w-56 flex flex-col gap-4">
+          <div className={styles.sideColumn}>
             <LineupSlotList title="Subs" slotPrefix="sub" maxPlayers={MAX_SUBS} players={subs}
               sidelinedByPlayerId={sidelinedByPlayerId} onPlayerClick={handlePlayerClick} />
             <LineupSlotList title="Reserves" slotPrefix="reserve" maxPlayers={MAX_RESERVES} players={reserves}

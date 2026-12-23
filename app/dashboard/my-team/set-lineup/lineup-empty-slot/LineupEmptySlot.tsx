@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
 import { slotLabel } from '@/app/dashboard/my-team/set-lineup/SetLineup.helpers'
 import type { FormationSlot } from '@/lib/formations'
+import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 
 type Props = {
     slotId: string
@@ -21,14 +22,10 @@ export default function LineupEmptySlot({ slotId, variant, slot }: Props) {
         return (
             <div
                 ref={setNodeRef}
-                className={`w-14 h-14 rounded-full border-2 border-dashed flex items-center justify-center transition-colors ${
-                    isOver
-                        ? 'border-pitch-content bg-pitch-content/20'
-                        : 'border-pitch-content/40 bg-pitch-content/10'
-                }`}
+                className={`${styles.pitchSlot} ${ isOver ? styles.pitchSlotOver : styles.pitchSlotIdle}`}
             >
-                <div className="flex flex-col items-center gap-0.5">
-                    <span className="text-pitch-content/60 text-lg leading-none">+</span>
+                <div className={styles.pitchSlotContent}>
+                    <span className={styles.pitchSlotPlus}>+</span>
                     <span className="text-pitch-content/40 text-xs">{label}</span>
                 </div>
             </div>
@@ -38,14 +35,10 @@ export default function LineupEmptySlot({ slotId, variant, slot }: Props) {
     return (
         <div
             ref={setNodeRef}
-            className={`flex items-center gap-3 px-3 py-2 border-b border-line transition-colors ${
-                isOver ? 'bg-success' : 'bg-surface'
-            }`}
+            className={`${styles.listSlot} ${isOver ? 'bg-success' : 'bg-surface'}`}
         >
             <div
-                className={`w-6 h-6 rounded-full border-2 border-dashed flex items-center justify-center flex-shrink-0 ${
-                    isOver ? 'border-accent' : 'border-content-muted/50'
-                }`}
+                className={`${styles.listSlotIcon} ${isOver ? 'border-accent' : 'border-content-muted/50'}`}
             >
                 <span className={`text-xs leading-none ${isOver ? 'text-accent' : 'text-content-muted/50'}`}>+</span>
             </div>

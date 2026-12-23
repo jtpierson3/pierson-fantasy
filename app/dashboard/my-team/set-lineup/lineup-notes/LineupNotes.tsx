@@ -37,7 +37,7 @@ export default function LineupNotes({teamId, initialNotes, onSaved}: Props) {
     }
 
     return (
-        <Card padding="none" className="mt-3 overflow-hidden">
+        <Card padding="none" className={styles.stackedCard}>
             <div className={styles.panelHeader}>
                 <p className="section-label">Notes</p>
                 {notesDirty && (
@@ -58,7 +58,7 @@ export default function LineupNotes({teamId, initialNotes, onSaved}: Props) {
                 className="w-full resize-none rounded-none border-0"
             />
             {notesError && (
-                <p role="alert" className="text-xs text-danger px-3 pb-2">{notesError}</p>
+                <p role="alert" className={`${styles.errorText} px-3 pb-2`}>{notesError}</p>
             )}
         </Card>
     )

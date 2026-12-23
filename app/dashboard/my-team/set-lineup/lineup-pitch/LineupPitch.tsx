@@ -8,7 +8,8 @@ import type { PlayerWithDetails } from '@/app/dashboard/my-team/types'
 import { getFormationRows, getPositionType, type Formation } from '@/lib/formations'
 import type { SidelinedLookup } from '@/lib/myTeamView'
 import PitchMarkings from '@/app/components/pitch/PitchMarkings'
-import styles from '@/app/dashboard/my-team/MyTeam.module.css'
+import myTeamStyles from '@/app/dashboard/my-team/MyTeam.module.css'
+import styles from '@/app/dashboard/my-team/set-lineup/SetLineup.module.css'
 
 type Props = {
     formation: Formation
@@ -25,14 +26,14 @@ export default function LineupPitch({ formation, starters, sidelinedByPlayerId, 
 
     return(
         <>
-        <div className="pitch-surface relative rounded-xl overflow-hidden">
+        <div className={styles.pitch}>
               <PitchMarkings />
 
               {/* Players / empty slots */}
-              <div className="relative z-10 py-4 px-2 min-h-[400px]">
+              <div className={styles.pitchPlayers}>
                 {assignedRows.map(row => {
                   return (
-                    <div key={row.label} className={styles.pitchRow}>
+                    <div key={row.label} className={myTeamStyles.pitchRow}>
                         {row.slots.map((slot, i) => {
                             const fp = row.assigned[i]
                             const slotId = `pitch-${row.label}-${i}`
@@ -68,9 +69,9 @@ export default function LineupPitch({ formation, starters, sidelinedByPlayerId, 
 
             {/* Overflow Starters */}
             {overflowStarters.length > 0 && (
-                <Card padding="none" className="mt-3 overflow-hidden">
-                    <div className="px-3 py-2 bg-warning border-b border-warning-content/30">
-                        <p className="text-xs font-medium text-warning-content uppercase tracking-wide">
+                <Card padding="none" className={styles.stackedCard}>
+                    <div className={styles.overflowHeader}>
+                        <p className={styles.overflowTitle}>
                             Does Not Fit Formation: ({overflowStarters.length})
                         </p>
                     </div>
