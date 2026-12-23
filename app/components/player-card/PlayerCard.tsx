@@ -1,8 +1,10 @@
-import Image from "next/image"
-import { getPositionColor, getPositionShort } from "@/lib/positions"
-import { isPremierLeagueEligible } from "@/lib/playerEligibility"
-import { DisplayPlayer } from "@/lib/playerTypes"
-import { getSideBorderClass } from "./PlayerCard.helpers"
+import Image from 'next/image'
+import { classNames } from '@/lib/classNames'
+import { getPositionColor, getPositionShort } from '@/lib/positions'
+import { isPremierLeagueEligible } from '@/lib/playerEligibility'
+import { DisplayPlayer } from '@/lib/playerTypes'
+import { getSideBorderClass } from '@/app/components/player-card/PlayerCard.helpers'
+import styles from '@/app/components/player-card/PlayerCard.module.css'
 
 type SubRule = 'NONE' | 'STANDARD_SUB' | 'RESERVE_UPGRADE' | 'NOBODY_ELIGIBLE'
 
@@ -32,66 +34,66 @@ export default function PlayerCard({ player, size = 'md', showName = true, point
     const eligible = isPremierLeagueEligible(player.team?.leagueId)
 
     return (
-        <div className={`flex flex-col items-center gap-1 ${didNotPlay ? 'opacity-40' : ''}`}>
-            <div className={`relative ${imageSize}`}>
+        <div className={classNames(styles.stack, didNotPlay && 'opacity-40')}>
+            <div className={classNames('relative', imageSize)}>
                 <Image 
                     src={player.image_path}
                     alt={player.display_name}
                     fill
                     sizes="32px"
-                    className={`object-contain rounded-full bg-surface ${borderWidth} ${getSideBorderClass(isHomeTeam)} shadow-sm`}
+                    className={classNames(styles.photo, borderWidth, getSideBorderClass(isHomeTeam))}
                 />
                 {sidelinedInfo && (
                     <div
-                        className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface flex items-center justify-center shadow-sm group cursor-help"
+                        className={styles.statusBadge}
                         title={`${sidelinedInfo.typeName}${sidelinedInfo.endDate ? ` (until ${new Date(sidelinedInfo.endDate).toLocaleDateString()})`: ''}`}
                     >
                         {sidelinedInfo.category === 'suspended' ? (
                             <div className="sidelined-marker"/>
                         ) : (
-                            <span className="text-danger text-[10px] font-bold leading-none"></span>
+                            <span className={styles.injuryMark}>+</span>
                         )}
                     </div>
                 )}
 
                 {subResultInfo && subResultInfo.rule === 'STANDARD_SUB' && (
                     <div
-                        className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-surface shadow-sm flex flex-col items-center justify-center cursor-help"
+                        className={classNames(styles.swapBadge, 'flex-col')}
                         title={subResultInfo.otherPlayerName ? `Auto-sub: ${subResultInfo.otherPlayerName}` : 'Auto-substitution'}
                     >
-                        <span className="text-accent text-[8px] leading-none">→</span>
-                        <span className="text-danger text-[8px] leading-none">←</span>
+                        <span className={classNames(styles.swapArrow, 'text-accent')}>→</span>
+                        <span className={classNames(styles.swapArrow, 'text-danger')}>←</span>
                     </div>
                 )}
 
                 {subResultInfo && subResultInfo.rule === 'RESERVE_UPGRADE' && subResultInfo.role === 'IN' && (
                     <div
-                        className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-surface shadow-sm flex items-center justify-center cursor-help"
+                        className={styles.swapBadge}
                         title={subResultInfo.otherPlayerName ? `Promoted from reserves for ${subResultInfo.otherPlayerName}` : 'Promoted from reserves'}
                     >
-                        <span className="text-accent text-xs font-bold leading-none">+</span>
+                        <span className={styles.swapSign}>+</span>
                     </div>
                 )}
 
                 {subResultInfo && subResultInfo.rule === 'RESERVE_UPGRADE' && subResultInfo.role === 'OUT' && (
                     <div
-                        className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-surface shadow-sm flex items-center justify-center cursor-help"
+                        className={styles.swapBadge}
                         title={subResultInfo.otherPlayerName ? `Replaced by ${subResultInfo.otherPlayerName}` : 'Moved to reserves'}
                     >
-                        <span className="text-accent text-xs font-bold leading-none">-</span>
+                        <span className={styles.swapSign}>-</span>
                     </div>
                 )}
 
                 {subResultInfo && subResultInfo.rule === 'NOBODY_ELIGIBLE' && subResultInfo.role === 'IN' && (
                     <div 
-                        className="absolute inset-0 rounded-full bg-danger/70 flex items-center justify-center cursor-help"
+                        className={styles.noCoverOverlay}
                         title="No eligible replacement - this slot scored 0"
                     />
                 )}
 
                 {subResultInfo && subResultInfo.rule === 'NOBODY_ELIGIBLE' && subResultInfo.role === 'OUT' && (
                     <div 
-                        className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface flex items-center justify-center shadow-sm cursor-help"
+                        className={styles.statusBadge}
                         title="No eligible replacement was available - moved to reserves"
                     >
                         <div className="sidelined-marker" />
@@ -100,33 +102,34 @@ export default function PlayerCard({ player, size = 'md', showName = true, point
 
                 {flagReason && (
                     <div
-                        className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-warning flex items-center justify-center shadow-sm cursor-help"
+                        className={styles.flagBadge}
                         title={flagReason === 'unexpected-position'
                             ? 'Played a different position than expected - may need review'
                             : 'No position recorded for this match - needs review'
                         }
                     >
-                        <span className="text-warning-content text-[9px] font-bold leading-none">!</span>
+                        <span className={styles.flagMark}>!</span>
                     </div>
                 )}
             </div>
             {showName && (
-                <div className="flex flex-col items-center gap-1 mt-0.5">
-                    <p className="text-xs font-medium text-content truncate leading-tight">
+                <div className={classNames(styles.stack, 'mt-0.5')}>
+                    <p className={styles.playerName}>
                         {player.display_name.split(' ').pop()}
                     </p>
-                    <span className={`text-xs px-1 rounded font-medium border ${eligible ? getPositionColor(player.position_id) : 'bg-warning text-warning-content border-warning-content/30'}`}>
+                    <span className={classNames(styles.positionChip, eligible
+                        ? getPositionColor(player.position_id)
+                        : 'bg-warning text-warning-content border-warning-content/30')}
+                    >
                         {eligible ? (positionLabel ?? getPositionShort(player.position_id)) : 'NA'}
                     </span>
                     {points !== undefined && (
-                        <span className="text-xs font-medium bg-content text-surface px-1.5 py-0.5 rounded-md">
+                        <span className={styles.pointsChip}>
                             {points}pts
                         </span>
                     )}
                     {outOfPosition && (
-                        <div className="absolute top-0 right-0 w-4 h-4 bg-warning text-warning-content rounded-full flex items-center justify-center text-[8px]">
-                            !
-                        </div>
+                        <div className={styles.outOfPositionMark}>!</div>
                     )}
                 </div>
             )}
