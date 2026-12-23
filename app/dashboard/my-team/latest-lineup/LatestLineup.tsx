@@ -6,7 +6,8 @@ import { assignAllRows } from '@/lib/lineupAssignment'
 import { Card } from '@/app/components/ui/Card'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
 import PitchMarkings from '@/app/components/pitch/PitchMarkings'
-import styles from '@/app/dashboard/my-team/MyTeam.module.css'
+import myTeamStyles from '@/app/dashboard/my-team/MyTeam.module.css'
+import styles from '@/app/dashboard/my-team/latest-lineup/LatestLineup.module.css'
 
 type TeamForLineup = {
   formation: string
@@ -28,23 +29,23 @@ export default function LatestLineup({ team }: Props) {
   )
 
   return (
-    <div className={styles.sectionStack}>
+    <div className={myTeamStyles.sectionStack}>
       <div className="flex gap-4 h-full">
         {/* Pitch */}
         <div className="w-3/4">
-          <div className="pitch-surface relative rounded-xl overflow-hidden h-full">
+          <div className={styles.pitch}>
             <PitchMarkings />
 
             {/* Formation Badge */}
-            <div className="absolute top-6 left-6 z-20">
-              <span className="text-sm font-bold bg-pitch-content/20 text-pitch-content px-3.5 py-1.5 rounded-lg backdrop-blur-sm border border-pitch-content/30">
+            <div className={styles.formationBadgePosition}>
+              <span className={styles.formationBadge}>
                 {team.formation}
               </span>
             </div>
 
-            <div className="relative z-10 flex flex-col justify-around py-6 px-4 min-h-[500px]">
+            <div className={styles.pitchPlayers}>
               {assignedRows.map(row => (
-                <div key={row.label} className={styles.pitchRow}>
+                <div key={row.label} className={myTeamStyles.pitchRow}>
                   {row.slots.map((slot, i) => {
                     const fp = row.assigned[i]
                     if (!fp) return <div key={i} className="w-14 h-14" />
@@ -66,11 +67,11 @@ export default function LatestLineup({ team }: Props) {
 
         {/* Subs */}
         <div className="w-1/4 stacked-list">
-          <p className="section-label px-1 mb-1">Subs ({subs.length})</p>
+          <p className={`${styles.groupLabel} mb-1`}>Subs ({subs.length})</p>
           {subs
             .sort((a, b) => a.slotOrder - b.slotOrder)
             .map(fp => (
-              <Card key={fp.id} className="flex flex-col items-center">
+              <Card key={fp.id} className={styles.benchCard}>
                 <PlayerCard player={fp.player} points={0} size="sm" />
               </Card>
             ))}
@@ -79,13 +80,13 @@ export default function LatestLineup({ team }: Props) {
 
       {/* Reserves */}
       <div>
-        <p className="section-label px-1 mb-2">Reserves ({reserves.length})</p>
+        <p className={`${styles.groupLabel} mb-2`}>Reserves ({reserves.length})</p>
         <div className="grid grid-cols-7 gap-2">
           {reserves
             .sort((a,b) => a.slotOrder - b.slotOrder)
             .map(fp => (
-              <Card key={fp.id} className="flex flex-col items-center relative">
-                <span className="absolute top-1.5 left-1.5 text-xs font-medium text-content-muted bg-surface-sunken rounded-full w-5 h-5 flex items-center justify-center">
+              <Card key={fp.id} className={`{styles.benchCard} relative`}>
+                <span className={styles.reserveNumber}>
                   {fp.slotOrder}
                 </span>
                 <PlayerCard player={fp.player} points={0} size="sm" />
