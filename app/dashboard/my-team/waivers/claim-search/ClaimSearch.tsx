@@ -34,7 +34,7 @@ export default function ClaimSearch({ team }: Props) {
             setSearching(true)
             try {
                 const response = await fetch(
-                    `/api/waivers/serach-players?q=${encodeURIComponent(search)}&fantasyLeagueId=${team.fantasyLeagueId}`
+                    `/api/waivers/search-players?q=${encodeURIComponent(search)}&fantasyLeagueId=${team.fantasyLeagueId}`
                 )
                 const data = await response.json()
                 setResults(data.players ?? [])

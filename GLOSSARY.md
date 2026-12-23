@@ -93,7 +93,7 @@ A **Primitive** that shows a date in the viewer's own locale and timezone.
 _Avoid_: Date formatter, formatted date
 
 **Avatar**:
-A **Primitive** for a smal round image of a perosn or thing, showing an empty circle when there is no image.
+A **Primitive** for a small round image of a person or thing, showing an empty circle when there is no image.
 _Avoid_: Profile picture, headshot, thumbnail
 
 ## Waivers

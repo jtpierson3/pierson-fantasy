@@ -55,7 +55,7 @@ export default function LineupNotes({teamId, initialNotes, onSaved}: Props) {
                 }}
                 placeholder="Jot down notes about your lineup - injuries to watch, players to consider swapping in..."
                 rows={4}
-                className="w-full resize-none rounded-none border-0"
+                className="w-full resize-none rounded-none! border-0!"
             />
             {notesError && (
                 <p role="alert" className="error-text px-3 pb-2">{notesError}</p>

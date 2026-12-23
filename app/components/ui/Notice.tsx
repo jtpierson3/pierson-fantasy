@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'react'
 import { classNames } from '@/lib/classNames'
-import styles from './Notice.module.css'
+import styles from '@/app/components/ui/Notice.module.css'
 
 const noticeVariants = cva(styles.notice, {
     variants: {

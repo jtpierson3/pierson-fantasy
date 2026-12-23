@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { Notice } from './Notice'
+import { Notice } from '@/app/components/ui/Notice'
 
 describe('Notice', () => {
     it('renders its children', () => {

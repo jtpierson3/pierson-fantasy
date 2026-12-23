@@ -1,4 +1,4 @@
-import { getStatusBadgeClass } from './PlayerListRow.helpers'
+import { getStatusBadgeClass } from '@/app/components/player-list-row/PlayerListRow.helpers'
 
 const positionColor = 'bg-position-defender text-position-defender-content'
 

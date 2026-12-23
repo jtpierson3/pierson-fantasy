@@ -1,5 +1,5 @@
 import type { WaiverClaimBadge } from '@/lib/waiverClaimStatus'
-import { getClaimBadgeDisplay, getClaimBidAction, moveItem } from './WaiversTab.helpers'
+import { getClaimBadgeDisplay, getClaimBidAction, moveItem } from '@/app/dashboard/my-team/waivers/WaiversTab.helpers'
 import { minBidFor } from '@/lib/leagueRules'
 
 type ExpectedDisplay = { label: string; variant: 'neutral' | 'success' | 'danger-soft' }

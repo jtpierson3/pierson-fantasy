@@ -42,7 +42,7 @@ export default function PlayerListRow({
     return (
         <div className={classNames(
             styles.row,
-            isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-raised' 
+            isIR || !eligible ? 'bg-danger-soft hover:bg-danger-soft/70' : 'hover:bg-surface-sunken' 
         )}>
             {/* Jersey Number */}
             <div className={styles.jerseyNumber}>

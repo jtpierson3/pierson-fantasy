@@ -1,7 +1,7 @@
 import type { ActiveSidelinedInfo } from '@/lib/playerSidelined'
 import { summarizePlayerCompetition, type LeagueBid, type LeagueClaim } from '@/lib/waiverContext'
 import { getWaiverClaimBadge, type WaiverClaimBadge } from '@/lib/waiverClaimStatus';
-import { COMPETITION_TO_FIXTURE_KEY, type GameweekForLockTime } from './gameweekSelection';
+import { COMPETITION_TO_FIXTURE_KEY, type GameweekForLockTime } from '@/lib/gameweekSelection';
 import { mergeLineupWithSnapshot, type SnapshotPlayer } from '@/lib/lineupSnapshot';
 
 export type SidelinedLookup = Record<

@@ -1,4 +1,4 @@
-import { getSideBorderClass } from './PlayerCard.helpers'
+import { getSideBorderClass } from '@/app/components/player-card/PlayerCard.helpers'
 
 describe('getSideBorderClass', () => {
     it('uses the home and away colors', () => {
