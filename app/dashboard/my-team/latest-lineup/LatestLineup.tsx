@@ -5,6 +5,7 @@ import { getFormationRows, type Formation } from '@/lib/formations'
 import { assignAllRows } from '@/lib/lineupAssignment'
 import { Card } from '@/app/components/ui/Card'
 import PlayerCard from '@/app/components/player-card/PlayerCard'
+import PitchMarkings from '@/app/components/pitch/PitchMarkings'
 
 type TeamForLineup = {
   formation: string
@@ -31,17 +32,7 @@ export default function LatestLineup({ team }: Props) {
         {/* Pitch */}
         <div className="w-3/4">
           <div className="pitch-surface relative rounded-xl overflow-hidden h-full">
-            <svg
-              className="absolute inset-0 w-full h-full"
-              viewBox="0 0 400 500"
-              preserveAspectRatio="none"
-            >
-              <line x1="0" y1="250" x2="400" y2="250" className="stroke-pitch-content/20" strokeWidth="1" />
-              <circle cx="200" cy="250" r="50" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-              <rect x="100" y="20" width="200" height="100" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-              <rect x="150" y="20" width="100" height="40" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-              <rect x="10" y="10" width="380" height="480" fill="none" className="stroke-pitch-content/30" strokeWidth="1" />
-            </svg>
+            <PitchMarkings />
 
             {/* Formation Badge */}
             <div className="absolute top-6 left-6 z-20">

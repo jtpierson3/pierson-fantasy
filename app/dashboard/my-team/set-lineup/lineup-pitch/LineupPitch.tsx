@@ -7,6 +7,7 @@ import LineupEmptySlot from '@/app/dashboard/my-team/set-lineup/lineup-empty-slo
 import type { PlayerWithDetails } from '@/app/dashboard/my-team/types'
 import { getFormationRows, getPositionType, type Formation } from '@/lib/formations'
 import type { SidelinedLookup } from '@/lib/myTeamView'
+import PitchMarkings from '@/app/components/pitch/PitchMarkings'
 
 type Props = {
     formation: Formation
@@ -24,18 +25,7 @@ export default function LineupPitch({ formation, starters, sidelinedByPlayerId, 
     return(
         <>
         <div className="pitch-surface relative rounded-xl overflow-hidden">
-              {/* Pitch markings */}
-              <svg
-                className="absolute inset-0 w-full h-full"
-                viewBox="0 0 400 500"
-                preserveAspectRatio="none"
-              >
-                <line x1="0" y1="250" x2="400" y2="250" className="stroke-pitch-content/20" strokeWidth="1" />
-                <circle cx="200" cy="250" r="50" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="100" y="20" width="200" height="100" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="150" y="20" width="100" height="40" fill="none" className="stroke-pitch-content/20" strokeWidth="1" />
-                <rect x="10" y="10" width="380" height="480" fill="none" className="stroke-pitch-content/30" strokeWidth="1" />
-              </svg>
+              <PitchMarkings />
 
               {/* Players / empty slots */}
               <div className="relative z-10 py-4 px-2 min-h-[400px]">
