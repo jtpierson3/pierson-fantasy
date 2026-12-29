@@ -24,7 +24,12 @@ type FinalizeResponse = {
   newCurrentGameweek: number | null
 }
 
-export default function MatchupManager({ league }: { league: LeagueWithSchedule }) {
+type Props = {
+  league: LeagueWithSchedule
+  isSiteAdmin: boolean
+}
+
+export default function MatchupManager({ league, isSiteAdmin }: Props) {
   const router = useRouter()
   const [selectedWeek, setSelectedWeek] = useState<number>(
     league.gameweeks.find(gameweek => gameweek.isCurrent)?.gameweekNumber ?? 1
@@ -130,13 +135,15 @@ export default function MatchupManager({ league }: { league: LeagueWithSchedule 
                 <Badge variant={selectedGameweek.isComplete ? 'neutral' : 'info'}>
                   {selectedGameweek.isComplete ? 'Complete' : 'In Progress'}
                 </Badge>
-                <Button
-                  size="sm"
-                  onClick={() => handleFinalizeWeek(selectedGameweek)}
-                  disabled={selectedGameweek.isComplete}
-                >
-                  {selectedGameweek.isComplete ? 'Finalized' : 'Finalize Week'}
-                </Button>
+                {isSiteAdmin && (
+                  <Button
+                    size="sm"
+                    onClick={() => handleFinalizeWeek(selectedGameweek)}
+                    disabled={selectedGameweek.isComplete}
+                  >
+                    {selectedGameweek.isComplete ? 'Finalized' : 'Finalize Week'}
+                  </Button>
+                )}
               </div>
             </div>
 
@@ -155,6 +162,7 @@ export default function MatchupManager({ league }: { league: LeagueWithSchedule 
                 onScoreChange={(field, value) => handleScoreChange(matchup, field, value)}
                 onToggleComplete={() => handleToggleComplete(matchup)}
                 onSave={() => handleSaveScore(matchup.id)}
+                canScore={isSiteAdmin}
               />
             ))}
           </TabPanel>

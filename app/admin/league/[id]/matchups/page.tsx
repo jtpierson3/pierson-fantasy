@@ -42,5 +42,5 @@ export default async function MatchupsPage({
 
   if (!league) notFound()
 
-  return <MatchupManager league={league} />
+  return <MatchupManager league={league} isSiteAdmin={currentUser.isSiteAdmin} />
 }
