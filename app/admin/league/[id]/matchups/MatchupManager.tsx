@@ -18,6 +18,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@/app/components/ui/Tabs'
 import { useConfirmAction } from '@/app/hooks/useConfirmAction'
 import { classNames } from '@/lib/classNames'
 import { postJson } from '@/lib/clientApi'
+import { getGameweekStatus } from '@/app/admin/league/[id]/matchups/MatchupManager.helpers'
 
 type FinalizeResponse = {
   finalizedGameweek: number
@@ -41,6 +42,7 @@ export default function MatchupManager({ league, isSiteAdmin }: Props) {
   const { ask: askConfirm, dialogProps: confirmDialogProps } = useConfirmAction()
 
   const selectedGameweek = league.gameweeks.find(gameweek => gameweek.gameweekNumber === selectedWeek)
+  const status = selectedGameweek && getGameweekStatus(selectedGameweek)
 
   function handleFinalizeWeek(gameweek: LeagueWithSchedule['gameweeks'][number]) {
     setFinalizeNotice(null)
@@ -132,9 +134,7 @@ export default function MatchupManager({ league, isSiteAdmin }: Props) {
             <div className="split-row">
               <h2 className="item-title">Gameweek {selectedGameweek.gameweekNumber}</h2>
               <div className="inline-row">
-                <Badge variant={selectedGameweek.isComplete ? 'neutral' : 'info'}>
-                  {selectedGameweek.isComplete ? 'Complete' : 'In Progress'}
-                </Badge>
+                {status && <Badge variant={status.variant}>{status.label}</Badge>}
                 {isSiteAdmin && (
                   <Button
                     size="sm"
