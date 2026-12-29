@@ -25,7 +25,7 @@ export default function MemberRow({ member, isCurrentUser, isSiteAdmin, onToggle
                     {member.isAdmin ? 'Admin' : 'Member'}
                 </Badge>
             </div>
-            <div className="col-span-3 flex justify-end gap-2">
+            <div className={styles.memberActions}>
                 {!isCurrentUser && (
                     <>
                         {isSiteAdmin && (

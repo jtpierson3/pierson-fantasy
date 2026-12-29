@@ -80,7 +80,7 @@ export default function LeagueCard({
                     </div>
                 </div>
 
-                <div className={styles.actions}>
+                <div className={styles.memberActions}>
                     <Link
                         href={`/admin/league/${league.id}/matchups`}
                         className={classNames(buttonVariants({ variant: 'secondary', size: 'sm' }))}
@@ -128,7 +128,7 @@ export default function LeagueCard({
 
             {syncResult && <p className="item-detail px-4 py-2" role="status">{syncResult}</p>}
 
-            <div className={classNames(styles.memberGird, styles.columnHeadings, 'section-label')}>
+            <div className={classNames(styles.memberGrid, styles.columnHeadings, 'section-label')}>
                 <div className="col-span-3">Username</div>
                 <div className="col-span-4">Email</div>
                 <div className="col-span-2">Role</div>

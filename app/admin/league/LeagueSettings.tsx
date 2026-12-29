@@ -102,7 +102,7 @@ export default function LeagueSettings({
         <div>
             <div className="split-row mb-6">
                 <div>
-                    <h1 className="text-xl font-medium text-content">League Settings</h1>
+                    <h1 className="page-title">League Settings</h1>
                     <p className="muted-text mt-1">{showAllLeagues ? 'All Leagues' : 'Your Leagues'}</p>
                 </div>
                 {isSiteAdmin && (

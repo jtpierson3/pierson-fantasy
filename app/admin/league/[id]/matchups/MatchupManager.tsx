@@ -102,16 +102,16 @@ export default function MatchupManager({ league, isSiteAdmin }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className={styles.container}>
       <div className="mb-6">
-        <div className="inline-row muted-text-mb-1">
+        <div className="inline-row muted-text mb-1">
           <Link href="/admin/league" className="transition-colors hover:text-content">
               League Settings
           </Link>
           <span>/</span>
           <span className="text-content">Matchups</span>
         </div>
-        <h1 className="text-xl font-medium text-content">{league.name} — Matchups</h1>
+        <h1 className="page-title">{league.name} — Matchups</h1>
       </div>
 
       {error && <Notice tone="danger" role="alert" className="mb-4">{error}</Notice>}

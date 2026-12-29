@@ -51,7 +51,7 @@ export default function MatchupCard({
         <Card>
             <div className={styles.teams}>
                 <div className="col-span-3">
-                    <p className="item-title truncate">{matchup.homeTeam.name}</p>
+                    <p className="item-title-truncated">{matchup.homeTeam.name}</p>
                     <p className="item-detail-truncated">{matchup.homeTeam.user.username}</p>
                 </div>
                 <div className="col-span-2">
@@ -72,7 +72,7 @@ export default function MatchupCard({
                     />
                 </div>
                 <div className="col-span-3 text-right">
-                    <p className="item-title truncate">{matchup.awayTeam.name}</p>
+                    <p className="item-title-truncated">{matchup.awayTeam.name}</p>
                     <p className="item-detail-truncated">{matchup.awayTeam.user.username}</p>
                 </div>
             </div>

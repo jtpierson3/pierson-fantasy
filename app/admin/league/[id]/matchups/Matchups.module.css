@@ -23,3 +23,7 @@
 .cardActions {
     @apply mt-3 flex justify-end gap-2 border-t border-line pt-3;
 }
+
+.container {
+    @apply mx-auto max-w-4xl;
+}

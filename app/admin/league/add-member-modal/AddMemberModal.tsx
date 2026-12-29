@@ -9,6 +9,7 @@ import { ModalActions } from '@/app/components/ui/ModalActions'
 import { Notice } from '@/app/components/ui/Notice'
 import { Select } from '@/app/components/ui/Select'
 import { postJson } from '@/lib/clientApi'
+import styles from '@/app/admin/league/LeagueSettings.module.css'
 
 type Props = {
     league: { id: string; members: { user: { id: string } }[] }
@@ -56,7 +57,7 @@ export default function AddMemberModal({ league, users, onClose }: Props) {
                 />
             }
         >
-            <p className="muted-text mb-4">Add an existing site user to this league.</p>
+            <p className={styles.modalIntro}>Add an existing site user to this league.</p>
             <Field label="Select user">
                 <Select className="w-full" value={userId} onChange={event => setUserId(event.target.value)}>
                     <option value="">Select a user...</option>

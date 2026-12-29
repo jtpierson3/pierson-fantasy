@@ -9,6 +9,7 @@ import { Notice } from '@/app/components/ui/Notice'
 import { TextArea } from '@/app/components/ui/TextArea'
 import { TextInput } from '@/app/components/ui/TextInput'
 import { postJson } from '@/lib/clientApi'
+import styles from '@/app/admin/league/LeagueSettings.module.css'
 
 type Props = {
     league?: { id: string; name: string; description: string | null }
@@ -58,7 +59,7 @@ export default function LeagueFormModal({ league, onClose }: Props) {
                 />
             }
         >
-            <p className="muted-text mb-4">
+            <p className={styles.modalIntro}>
                 {league ? 'Update league details.' : 'You will be automatically added as a league admin.'}
             </p>
             <Field label="League name">

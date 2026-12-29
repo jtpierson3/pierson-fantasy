@@ -8,6 +8,7 @@ import {
     type TeamInDraft
 } from '@/app/admin/league/draft-order-modal/DraftOrderModal.helpers'
 import styles from '@/app/admin/league/draft-order-modal/DraftOrderModal.module.css'
+import sharedStyles from '@/app/admin/league/LeagueSettings.module.css'
 import { Button } from '@/app/components/ui/Button'
 import { Modal } from '@/app/components/ui/Modal'
 import { ModalActions } from '@/app/components/ui/ModalActions'
@@ -58,7 +59,7 @@ export default function DraftOrderModal({ league, onClose}: Props) {
                 />
             }
         >
-            <p className="muted-text mb-4">
+            <p className={sharedStyles.modalIntro}>
                 Order teams from the first pick to last pick. This sets each team&apos;s draft position, which seeds the waiver order before the season starts and breaks ties once standings begin.
             </p>
             <ol className="stacked-list mb-4">
@@ -66,7 +67,7 @@ export default function DraftOrderModal({ league, onClose}: Props) {
                     <li key={entry.id} className={styles.row}>
                         <span className={styles.position}>{index + 1}</span>
                         <div className="fill-column">
-                            <p className="item-title truncate">{entry.name}</p>
+                            <p className="item-title-truncated">{entry.name}</p>
                             <p className="item-detail-truncated">{entry.username}</p>
                         </div>
                         <Button
