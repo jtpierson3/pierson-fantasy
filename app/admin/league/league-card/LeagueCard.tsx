@@ -132,7 +132,7 @@ export default function LeagueCard({
                 <div className="col-span-3">Username</div>
                 <div className="col-span-4">Email</div>
                 <div className="col-span-2">Role</div>
-                <div className="col-span-3 text-right">Actions</div>
+                <div className={styles.memberActions}>Actions</div>
             </div>
 
             {league.members.map(member => (
