@@ -1,4 +1,4 @@
-type TeamInDraft = {
+export type TeamInDraft = {
     id: string
     name: string
     draftPosition: number | null
@@ -15,4 +15,13 @@ export function toDraftOrder(teams: TeamInDraft[]): DraftOrderEntry[] {
             name: team.name,
             username: team.user.username,
         }))
+}
+
+export function moveEntry(order: DraftOrderEntry[], index: number, direction: -1 | 1): DraftOrderEntry[] {
+    const target = index + direction
+    if (target < 0 || target >= order.length) return order
+
+    const moved = [...order]
+    ;[moved[index], moved[target]] = [moved[target], moved[index]]
+    return moved
 }

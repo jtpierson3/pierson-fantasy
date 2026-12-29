@@ -6,7 +6,9 @@ import Link from 'next/link'
 import ConfirmDialog from '@/app/components/ConfirmDialog'
 import { useConfirmAction } from '@/app/hooks/useConfirmAction'
 import { postJson } from '@/lib/clientApi'
-import { toDraftOrder } from '@/app/admin/league/draft-order-modal/DraftOrderModal.helpers'
+import AddMemberModal from '@/app/admin/league/add-member-modal/AddMemberModal'
+import DraftOrderModal from '@/app/admin/league/draft-order-modal/DraftOrderModal'
+import LeagueFormModal from '@/app/admin/league/league-form-modal/LeagueFormModal'
 
 type User = {
     id: string
@@ -56,111 +58,15 @@ export default function LeagueSettings({
     const router = useRouter()
     const [showAllLeagues, setShowAllLeagues] = useState(false)
     const [showCreateLeague, setShowCreateLeague] = useState(false)
-    const [showAddMember, setShowAddMember] = useState<string | null>(null)
     const [editingLeague, setEditingLeague] = useState<League | null>(null)
     const { ask: askConfirm, dialogProps: confirmDialogProps } = useConfirmAction()
-
-    //Create league form
-    const [createForm, setCreateForm] = useState({ name: '', description: '' })
-    const [createError, setCreateError] = useState<string | null>(null)
-    const [createLoading, setCreateLoading] = useState(false)
-
-    // Edit League Form
-    const [editForm, setEditForm] = useState({ name: '', description: '' })
-    const [editError, setEditError] = useState<string | null>(null)
-    const [editLoading, setEditLoading] = useState(false)
-
-    // Add member Form
-    const [selectedUserId, setSelectedUserId] = useState('')
-    const [addMemberError, setAddMemberError] = useState<string | null>(null)
-    const [addMemberLoading, setAddMemberLoading] = useState(false)
+    const [addingMemberTo, setAddingMemberTo] = useState<League | null>(null)
 
     const displayedLeagues = showAllLeagues ? allLeagues : adminLeagues
 
     // Syncing Schedule
     const [syncingDates, setSyncingDates] = useState<string | null>(null)
     const [syncDatesResult, setSyncDatesResult] = useState<string | null>(null)
-
-    const handleCreateLeague = useCallback(async () => {
-        if (!createForm.name) {
-            setCreateError('League name is required')
-            return
-        }
-        setCreateLoading(true)
-        setCreateError(null)
-        try{
-            const res = await fetch('/api/admin/league/create', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(createForm)
-            })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.error ?? 'Failed to create league')
-            setShowCreateLeague(false)
-            setCreateForm({ name: '', description: '' })
-            router.refresh()
-        } catch (err) {
-            setCreateError(err instanceof Error ? err.message : 'Failed to create league')
-        } finally {
-            setCreateLoading(false)
-        }
-    }, [createForm, router])
-
-    const handleEditLeague = useCallback(async () => {
-        if (!editingLeague) return
-        if (!editForm.name) {
-            setEditError('League name is required')
-            return
-        }
-        setEditLoading(true)
-        setEditError(null)
-        try {
-            const res = await fetch('/api/admin/league/update', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    leagueId: editingLeague.id,
-                    ...editForm
-                })
-            })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.error ?? 'Failed to update league')
-            setEditingLeague(null)
-            router.refresh()
-        } catch (err) {
-            setEditError(err instanceof Error ? err.message : 'Failed to update league')
-        } finally {
-            setEditLoading(false)
-        }
-    }, [editingLeague, editForm, router])
-
-    const handleAddMember = useCallback(async () => {
-        if (!showAddMember || !selectedUserId) {
-            setAddMemberError('Please select a user')
-            return
-        }
-        setAddMemberLoading(true)
-        setAddMemberError(null)
-        try {
-           const res = await fetch('/api/admin/league/add-member', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    leagueId: showAddMember,
-                    userId: selectedUserId
-                })
-           })
-           const data = await res.json()
-           if (!res.ok) throw new Error(data.error ?? 'Failed to add member')
-           setShowAddMember(null)
-           setSelectedUserId('')
-           router.refresh()
-        } catch (err) {
-            setAddMemberError(err instanceof Error ? err.message : 'Failed to add member')
-        } finally {
-            setAddMemberLoading(false)
-        }
-    }, [showAddMember, selectedUserId, router])
 
     function handleRemoveMember(league: League, member: LeagueMember) {
         askConfirm({
@@ -209,49 +115,6 @@ export default function LeagueSettings({
 
     // Set Draft Order
     const [showDraftOrder, setShowDraftOrder] = useState<League | null>(null)
-    const [draftOrder, setDraftOrder] = useState<{ id: string; name: string; username: string }[]>([])
-    const [draftOrderSaving, setDraftOrderSaving] = useState(false)
-    const [draftOrderError, setDraftOrderError] = useState<string | null>(null)
-
-    const openDraftOrder = useCallback((league: League) => {
-        setDraftOrder(toDraftOrder(league.teams))
-        setDraftOrderError(null)
-        setShowDraftOrder(league)
-    }, [])
-
-    const moveTeam = useCallback((index: number, direction: -1 | 1) => {
-        setDraftOrder(prev => {
-            const updated = [...prev]
-            const targetIndex = index + direction
-            if (targetIndex < 0 || targetIndex >= updated.length) return prev
-            ;[updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]]
-            return updated
-        })
-    }, [])
-
-    const handleSaveDraftOrder = useCallback(async () => {
-        if (!showDraftOrder) return
-        setDraftOrderSaving(true)
-        setDraftOrderError(null)
-        try {
-            const res = await fetch('/api/admin/league/set-draft-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    leagueId: showDraftOrder.id,
-                    orderedTeamIds: draftOrder.map(t => t.id)
-                })
-            })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.error ?? 'Failed to save draft order')
-            setShowDraftOrder(null)
-            router.refresh()
-        } catch (err) {
-            setDraftOrderError(err instanceof Error ? err.message : 'Failed to save draft order ')
-        } finally {
-            setDraftOrderSaving(false)
-        }
-    }, [showDraftOrder, draftOrder, router])
 
     function handleToggleDraftComplete(league: League) {
         const label = league.draftComplete ? 'Reopen draft' : 'Complete draft'
@@ -369,7 +232,7 @@ export default function LeagueSettings({
                                     {league.draftComplete ? 'Draft Cmomplete' : 'Mark Draft Complete'}
                                 </button>
                                 <button
-                                    onClick={() => openDraftOrder(league)}
+                                    onClick={() => setShowDraftOrder(league)}
                                     disabled={league.teams.length < 1}
                                     className="px-3 py-1.5 text-xs rounded-lg bg-yellow-900/30 text-yellow-400 hover:bg-yellow-900/60 border border-yellow-800 transition-colors disabled:opacity-50"
                                 >
@@ -396,7 +259,7 @@ export default function LeagueSettings({
                                         : 'Generate Schedule'}
                                 </button>
                                 <button
-                                    onClick={() => setShowAddMember(league.id)}
+                                    onClick={() => setAddingMemberTo(league)}
                                     className="px-3 py-1.5 text-xs rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700 transition-colors"
                                 >
                                     + Add Member
@@ -404,10 +267,6 @@ export default function LeagueSettings({
                                 <button
                                     onClick={() => {
                                         setEditingLeague(league)
-                                        setEditForm({
-                                            name: league.name,
-                                            description: league.description ?? '',
-                                        })
                                     }}
                                     className="px-3 py=1.5 text-xs rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700 transition-colors"
                                 >
@@ -483,258 +342,19 @@ export default function LeagueSettings({
                 ))}
             </div>
 
-            {/* Create League Modal*/}
-            {showCreateLeague && (
-                <div className="fixed inset-0 bg-black/60 flex items/center justify-center z-50 p-4">
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 max-w-md w-full shadow-xl">
-                        <h3 className="text-base font-medium text-white mb-1">Create League</h3>
-                        <p className="text-sm text-gray-400 mb-6">
-                            You will be automatically added as a league admin.
-                        </p>
+            {showCreateLeague && <LeagueFormModal onClose={() => setShowCreateLeague(false)} />}
 
-                        <div className="flex flex-col gap-4">
-                            <div>
-                                <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                                    League Name
-                                </label>
-                                <input 
-                                    type="text"
-                                    value={createForm.name}
-                                    onChange={e => setCreateForm(prev => ({ ...prev, name: e.target.value}))}
-                                    placeholder="My Fantasy League"
-                                    className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-green-600"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                                    Description <span className="text-gray-600">optional</span>
-                                </label>
-                                <textarea 
-                                    value={createForm.description}
-                                    onChange={e => setCreateForm(prev => ({ ...prev, description: e.target.value }))}
-                                    placeholder="A brief description of your league"
-                                    rows={3}
-                                    className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-green-600 resize-none"
-                                />
-                            </div>
-                            {createError && (
-                                <p className="text-xs text-red-400 bg-red-900/30 border border-red-800 rounded-lg px-3 py-2">
-                                    {createError}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="flex gap-3 justify-end mt-6">
-                            <button
-                                onClick={() => {
-                                    setShowCreateLeague(false)
-                                    setCreateForm({ name: '', description: ''})
-                                    setCreateError(null)
-                                }}
-                                disabled={createLoading}
-                                className="px-4 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleCreateLeague}
-                                disabled={createLoading}
-                                className="px-4 py-2 text-sm rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-                            >
-                                {createLoading ? 'Creating...' : 'Create League'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* Edit League Modal */}
             {editingLeague && (
-                <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 maw-w-md w-full shadow-xl">
-                        <h3 className="text-base font-medium text-white mb-1">Edit League</h3>
-                        <p className="text-sm text-gray-400 mb-6">Update League Details</p>
-
-                        <div className="flex flex-col gap-4">
-                            <div>
-                                <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                                    League Name
-                                </label>
-                                <input 
-                                    type="text"
-                                    value={editForm.name}
-                                    onChange={e => setEditForm(prev => ({ ...prev, name: e.target.value}))}
-                                    className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-green-600"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                                    Description <span className="text-gray-600">optional</span>
-                                </label>
-                                <textarea 
-                                    value={editForm.description}
-                                    onChange={e => setEditForm(prev => ({ ...prev, description: e.target.value }))}
-                                    rows={3}
-                                    className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-green-600 resize-none"
-                                />
-                            </div>
-                            {editError && (
-                                <p className="text-xs text-red-400 bg-red-900/30 border border-red-800 rounded-lg px-3 py-2">
-                                    {editError}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="flex gap-3 justify-end mt-6">
-                            <button
-                                onClick={() => {
-                                    setEditingLeague(null)
-                                    setEditError(null)
-                                }}
-                                disabled={editLoading}
-                                className="px-4 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleEditLeague}
-                                disabled={editLoading}
-                                className="px-4 py-2 text-sm rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-                            >
-                                {editLoading ? 'Creating...' : 'Create League'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <LeagueFormModal league={editingLeague} onClose={() => setEditingLeague(null)} />
             )}
 
-            {/* Add Member Modal */}
-            {showAddMember && (
-                <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 max-w-md w-full shadow-xl">
-                        <h3 className="text-base font-medium text-white mb-1">Add Member</h3>
-                        <p className="text-sm text-gray-400 mb-6">
-                            Add an existing site user to this league.
-                        </p>
-
-                        <div>
-                            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                                Select User
-                            </label>
-                            <select
-                                value={selectedUserId}
-                                onChange={e => setSelectedUserId(e.target.value)}
-                                className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-1 focus:ring-green-600"
-                            >
-                                <option value="">Select a user...</option>
-                                {allUsers
-                                    .filter(u => {
-                                        const league = displayedLeagues.find(l => l.id === showAddMember)
-                                        return !league?.members.some(m => m.user.id === u.id)
-                                    })
-                                    .map(u => (
-                                        <option key={u.id} value={u.id}>
-                                            {u.username} ({u.email})
-                                        </option>
-                                    ))
-                                }
-                            </select>
-                        </div>
-
-                        {addMemberError && (
-                            <p className="text-xs text-red-400 bg-red-900/30 border border-red-800 rounded-lg px-3 py-2 mt-3">
-                                {addMemberError}
-                            </p>
-                        )}
-
-                        <div className="flex gap-3 justify-end mt-6">
-                            <button
-                                onClick={() => {
-                                    setShowAddMember(null)
-                                    setSelectedUserId('')
-                                    setAddMemberError(null)
-                                }}
-                                disabled={addMemberLoading}
-                                className="px-4 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleAddMember}
-                                disabled={addMemberLoading}
-                                className="px-4 py-2 text-sm rounded-lg br-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-                            >
-                                {addMemberLoading ? 'Adding...' : 'Add Member' }
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            {addingMemberTo && (
+                <AddMemberModal league={addingMemberTo} users={allUsers} onClose={() => setAddingMemberTo(null)} />
             )}
 
             {/* SHOW DRAFT ORDER MODAL */}
             {showDraftOrder && (
-                <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 max-w-md w-full shadow-xl max-h-[85vh] overflow-y-auto">
-                        <h3 className="text-base font-medium text-white mb-1">Set Draft Order</h3>
-                        <p className="text-sm text-gray-400 mb-6">
-                            Order teams from 1st pick to last pick. This sets each team&apos;s draft position, which seeds the waiver order before the season starts and breaks ties once standings begin.
-                        </p>
-
-                        <div className="flex flex-col gap-2 mb-4">
-                            {draftOrder.map((team, i) => (
-                                <div
-                                    key={team.id}
-                                    className="flex items-center gap-3 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2"
-                                >
-                                    <span className="text-xs font-medium text-gray-500 w-6">{i + 1}</span>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm text-white truncate">{team.name}</p>
-                                        <p className="text-xs text-gray-500 truncate">{team.username}</p>
-                                    </div>
-                                    <div className="flex flex-col gap-0.5">
-                                        <button
-                                            onClick={() => moveTeam(i, -1)}
-                                            disabled={i === 0}
-                                            className="text-gray-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
-                                        >
-                                            ▲
-                                        </button>
-                                        <button
-                                            onClick={() => moveTeam(i, 1)}
-                                            disabled={i === draftOrder.length - 1}
-                                            className="text-gray-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
-                                        >
-                                            ▼
-                                        </button>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        {draftOrderError && (
-                            <p className="text-xs text-red-400 bg-red-900/30 border border-red-800 rounded-lg px-3 py-2 mb-4">
-                                {draftOrderError}
-                            </p>
-                        )}
-
-                        <div className="flex gap-3 justify-end">
-                            <button
-                                onClick={() => setShowDraftOrder(null)}
-                                disabled={draftOrderSaving}
-                                className="px-4 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleSaveDraftOrder}
-                                disabled={draftOrderSaving}
-                                className="px-4 py-2 text-sm rounded-lg bg-green-700 text-white hover:bg-green-600 transition-colors disabled:opacity-50 font-medium"
-                            >
-                                {draftOrderSaving ? 'Saving...' : 'Save Draft Order'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <DraftOrderModal league={showDraftOrder} onClose={() => setShowDraftOrder(null)} />
             )}
 
             <ConfirmDialog {...confirmDialogProps} />
