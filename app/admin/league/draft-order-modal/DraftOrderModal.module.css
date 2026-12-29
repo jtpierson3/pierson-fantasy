@@ -1,4 +1,4 @@
-@reference '../../../globals.cs';
+@reference '../../../globals.css';
 
 .row {
     @apply flex items-center gap-3 rounded-lg border border-line bg-surface px-3 py-2;
