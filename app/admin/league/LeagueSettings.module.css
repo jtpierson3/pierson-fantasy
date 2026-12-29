@@ -1,0 +1,21 @@
+@reference '../../globals.css';
+
+.cardHeader {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3;
+}
+
+.actions {
+    @apply flex flex-wrap items-center gap-2;
+}
+
+.memberGrid {
+    @apply grid grid-cols-12 items-center gap-4 px-4;
+}
+
+.columnHeadings {
+    @apply bg-surface-sunken py-2;
+}
+
+.memberRow {
+    @apply border-t border-line py-3 transition-colors hover:bg-surface-sunken;
+}
