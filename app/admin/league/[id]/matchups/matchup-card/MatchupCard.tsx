@@ -77,7 +77,7 @@ export default function MatchupCard({
                 </div>
             </div>
 
-            {(canScore || matchup.isComplete && (
+            {(canScore || matchup.isComplete) && (
                 <div className={styles.cardActions}>
                     {matchup.isComplete && <Badge variant="success">Complete</Badge>}
                     {canScore && (
@@ -91,7 +91,7 @@ export default function MatchupCard({
                         </>
                     )}
                 </div>
-            ))}
+            )}
         </Card>
     )
 }

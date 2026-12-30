@@ -53,7 +53,7 @@ export default function LeagueSettings({
             title: promoting ? 'Make league admin' : 'Remove league admin',
             message: promoting
                 ? `Make ${member.user.username} a league admin? They will be able to manage league settings and users.`
-                : `Remove league admin access from ${member.user.username}`,
+                : `Remove league admin access from ${member.user.username}?`,
             confirmLabel: promoting ? 'Make admin' : 'Remove admin',
             action: () => postJson('/api/admin/league/toggle-admin', {
                 memberId: member.id,

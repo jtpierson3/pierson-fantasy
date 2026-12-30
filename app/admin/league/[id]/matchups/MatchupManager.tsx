@@ -56,7 +56,7 @@ export default function MatchupManager({ league, isSiteAdmin }: Props) {
         })
         if (result.ok) {
           const { finalizedGameweek, newCurrentGameweek } = result.data
-          const next = newCurrentGameweek ? ` Gameweek ${newCurrentGameweek} is not current.` : ''
+          const next = newCurrentGameweek ? ` Gameweek ${newCurrentGameweek} is now current.` : ''
           setFinalizeNotice(`Gameweek ${finalizedGameweek} finalized.${next}`)
         }
         return result

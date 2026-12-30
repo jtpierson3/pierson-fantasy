@@ -1,27 +1,12 @@
-export type User = {
-    id: string
-    username: string
-    email: string
-    isSiteAdmin: boolean
-}
+import type { Prisma } from '@prisma/client'
 
-export type LeagueMember = {
-    id: string
-    isAdmin: boolean
-    user: User
-}
+export type League = Prisma.FantasyLeagueGetPayload<{
+    include: {
+        members: { include: { user: true } }
+        teams: { include: { user: true } }
+    }
+}>
 
-export type League = {
-    id: string
-    name: string
-    description: string | null
-    scheduleGenerated: boolean
-    draftComplete: boolean
-    members: LeagueMember[]
-    teams: {
-        id: string
-        name: string
-        user: { username: string }
-        draftPosition: number | null
-    }[]
-}
+export type LeagueMember = League['members'][number]
+
+export type User = LeagueMember['user']

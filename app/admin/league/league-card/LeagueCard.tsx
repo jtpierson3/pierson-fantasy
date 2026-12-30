@@ -80,7 +80,7 @@ export default function LeagueCard({
                     </div>
                 </div>
 
-                <div className={styles.memberActions}>
+                <div className={styles.actions}>
                     <Link
                         href={`/admin/league/${league.id}/matchups`}
                         className={classNames(buttonVariants({ variant: 'secondary', size: 'sm' }))}

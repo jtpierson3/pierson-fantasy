@@ -32,7 +32,7 @@ export default function LeagueFormModal({ league, onClose }: Props) {
         setError(null)
         const result = league
             ? await postJson('/api/admin/league/update', { leagueId: league.id, name, description })
-            : await postJson('/api/admin/league/create', { name: description })
+            : await postJson('/api/admin/league/create', { name, description })
         setSaving(false)
 
         if (!result.ok) {
