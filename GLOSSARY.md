@@ -127,3 +127,23 @@ _Avoid_: Deadline, cutoff
 **Transfer lock**:
 The moment waiver claims and transfer bids for a gameweek close, which opens the **Waiver window**. It comes before the **Lineup lock**.
 _Avoid_: Waiver deadline, bid deadline
+
+**League admin**:
+A league member who can manage that league's settings, members and draft.
+_Avoid_: Commissioner, owner, moderator
+
+**Site admin**:
+A user who can manage every league and the site itself. Some league actions, such as scoring and finalizing, belong only to a site admin.
+_Avoid_: Superuser, global admin
+
+**Draft order**:
+The order teams pick in a league's draft, from first pick to last. Its reverse seeds the waiver order before the season starts.
+_Avoid_: Pick order
+
+**Matchup**:
+Two teams in a league facing each other in one gameweek. A matchup is _complete_ once its scores are settled.
+_Avoid_: Fixture (a real Premier League match), game
+
+**Finalize**:
+Closing a gameweek once every **Matchup** in it is complete, which counts its results in the standings. A gameweek is then _finalized_; before that it is _in progress_ (the current one) or _upcoming_.
+_Avoid_: Complete (for a gameweek), close out

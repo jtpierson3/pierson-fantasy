@@ -236,3 +236,11 @@ body:has(dialog[open]) {
 @utility error-text {
   @apply text-xs text-danger;
 }
+
+@utility page-title {
+  @apply text-xl font-medium text-content;
+}
+
+@utility item-title-truncated {
+  @apply item-title truncate;
+}

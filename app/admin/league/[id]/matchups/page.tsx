@@ -1,46 +1,22 @@
-import { auth } from '@clerk/nextjs/server'
-import { prisma } from '@/lib/prisma'
-import { notFound } from 'next/navigation'
-import MatchupManager from './MatchupManager'
+import { Suspense } from 'react'
+import MatchupsContainer from '@/app/admin/league/[id]/matchups/MatchupsContainer'
+import { Skeleton } from '@/app/components/ui/Skeleton'
+import styles from '@/app/admin/league/[id]/matchups/Matchups.module.css'
 
-export default async function MatchupsPage({
-  params,
-}: {
-  params: Promise<{ id: string }>
-}) {
-  const { id: leagueId } = await params
-  const { userId } = await auth()
-  if (!userId) notFound()
-
-  const currentUser = await prisma.user.findUnique({
-    where: { clerkId: userId },
-    include: { leagues: true }
-  })
-  if (!currentUser) notFound()
-
-  const isLeagueAdmin = currentUser.leagues.some(
-    m => m.fantasyLeagueId === leagueId && m.isAdmin
+function MatchupSkeleton() {
+  return (
+    <div className={styles.container} role="status">
+      <span className="sr-only">Loading matchups</span>
+      <Skeleton className="mb-6 h-6 w-48" />
+      <Skeleton className="h-64 rounded-xl" />
+    </div>
   )
-  if (!currentUser.isSiteAdmin && !isLeagueAdmin) notFound()
+}
 
-  const league = await prisma.fantasyLeague.findUnique({
-    where: { id: leagueId },
-    include: {
-      gameweeks: {
-        include: {
-          matchups: {
-            include: {
-              homeTeam: { include: { user: true } },
-              awayTeam: { include: { user: true } },
-            }
-          }
-        },
-        orderBy: { gameweekNumber: 'asc' }
-      }
-    }
-  })
-
-  if (!league) notFound()
-
-  return <MatchupManager league={league} />
+export default function MatchupsPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<MatchupSkeleton />}>
+      {params.then(({ id }) => <MatchupsContainer leagueId={id} />)}
+    </Suspense>
+  )
 }

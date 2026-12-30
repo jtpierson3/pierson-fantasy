@@ -1,0 +1,29 @@
+@reference '../../../../globals.css';
+
+.weeks {
+    @apply mb-6 max-w-full overflow-x-auto;
+}
+
+.week {
+    @apply shrink-0;
+}
+
+.finalizedWeek:not([aria-selected='true']) {
+    @apply opacity-50;
+}
+
+.teams {
+    @apply grid grid-cols-12 items-center gap-3;
+}
+
+.scoreInput {
+    @apply w-full text-center;
+}
+
+.cardActions {
+    @apply mt-3 flex justify-end gap-2 border-t border-line pt-3;
+}
+
+.container {
+    @apply mx-auto max-w-4xl;
+}
